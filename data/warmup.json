@@ -1,0 +1,83 @@
+{
+  "f399774fddeb470bbff095be7d1d7912": {
+    "start_ts": 1796412804.158279,
+    "persona": "persona_001",
+    "history": [
+      {
+        "ts": 1796412804.2,
+        "event": "warmup_started",
+        "detail": "persona_001"
+      },
+      {
+        "ts": 1796412804.2,
+        "event": "stage_transition",
+        "detail": "None->settle day=0"
+      }
+    ],
+    "last_day": 0,
+    "done_today": [],
+    "windows": {
+      "day0": [
+        62648.1,
+        71224.8,
+        81685.7
+      ]
+    },
+    "fails": {},
+    "stage": "settle"
+  },
+  "35bc7c9bbf1147e6be67214b36121df2": {
+    "start_ts": 1796412804.158279,
+    "persona": "persona_002",
+    "history": [
+      {
+        "ts": 1796412804.2,
+        "event": "warmup_started",
+        "detail": "persona_002"
+      },
+      {
+        "ts": 1796412804.2,
+        "event": "stage_transition",
+        "detail": "None->settle day=0"
+      }
+    ],
+    "last_day": 0,
+    "done_today": [],
+    "windows": {
+      "day0": [
+        48224.2,
+        79661.2
+      ]
+    },
+    "fails": {},
+    "stage": "settle"
+  },
+  "4efa3b5fd67d4fa3a3386e71331bebad": {
+    "start_ts": 1796412840.5578282,
+    "persona": "persona_000",
+    "history": [
+      {
+        "ts": 1796412840.6,
+        "event": "warmup_started",
+        "detail": "persona_000"
+      },
+      {
+        "ts": 1796412840.6,
+        "event": "stage_transition",
+        "detail": "None->settle day=0"
+      }
+    ],
+    "last_day": 0,
+    "done_today": [],
+    "windows": {
+      "day0": [
+        27616.9,
+        66525.4,
+        73557.4,
+        83188.4
+      ]
+    },
+    "fails": {},
+    "stage": "settle"
+  }
+}

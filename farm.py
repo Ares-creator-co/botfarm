@@ -98,6 +98,11 @@ async def run(run_once: bool = False, max_bots: int | None = None,
     if max_bots:
         bots = bots[:max_bots]
 
+    from warmup import tick as warmup_tick
+    warm_ran = await warmup_tick(bots)
+    if warm_ran:
+        log.info("warmup executed %d task(s) this cycle", warm_ran)
+
     tasks: list[tuple[Any, str, Callable[[Page], Awaitable[Any]]]] = []
     for bot in bots:
         if isinstance(bot, GmailBot):
@@ -130,6 +135,28 @@ async def run(run_once: bool = False, max_bots: int | None = None,
         w.cancel()
 
 
+async def serve() -> None:
+    import uvicorn
+    from server import app
+
+    config = uvicorn.Config(app, host="0.0.0.0", port=8000, log_level="info")
+    server = uvicorn.Server(config)
+    uvicorn_task = asyncio.create_task(server.serve())
+    try:
+        while server.should_exit is False:
+            try:
+                await run(run_once=True)
+            except Exception:
+                log.exception("farm pass failed")
+            for _ in range(60):
+                if server.should_exit:
+                    break
+                await asyncio.sleep(1)
+    finally:
+        server.should_exit = True
+        await uvicorn_task
+
+
 def setup_logging() -> None:
     handlers: list[logging.Handler] = [logging.StreamHandler()]
     try:
@@ -145,9 +172,14 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="botfarm orchestrator")
     parser.add_argument("--once", action="store_true", help="run one pass then exit")
     parser.add_argument("--max-bots", type=int, default=None)
+    parser.add_argument("--serve", action="store_true",
+                        help="run the farm loop and the dashboard server in one process")
     args = parser.parse_args()
     try:
-        asyncio.run(run(run_once=args.once, max_bots=args.max_bots))
+        if args.serve:
+            asyncio.run(serve())
+        else:
+            asyncio.run(run(run_once=args.once, max_bots=args.max_bots))
     except OctoError as exc:
         log.error("octo error: %s", exc)
 

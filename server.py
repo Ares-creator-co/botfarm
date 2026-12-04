@@ -85,10 +85,18 @@ def get_bots() -> list[dict[str, Any]]:
             "persona": persona.name if persona else None,
             "persona_id": persona.id if persona else None,
             "role": bot_classes[i % len(bot_classes)],
-            "warm": p.uuid in _warm_uuids(),
+            "warm": _bot_warm(p.uuid),
             "last_action": last_actions.get(p.uuid, "never"),
         })
     return out
+
+
+def _bot_warm(uuid: str) -> bool:
+    import warmup
+    st = warmup.get_warm_state(uuid)
+    if st["started"]:
+        return st["warm"]
+    return uuid in _warm_uuids()
 
 
 def _warm_uuids() -> set[str]:
@@ -97,6 +105,29 @@ def _warm_uuids() -> set[str]:
         return {p.get("uuid") for p in OctoLocalClient().active_profiles() if p.get("uuid")}
     except Exception:
         return set()
+
+
+@app.get("/api/warmup")
+def get_warmup() -> list[dict[str, Any]]:
+    import warmup
+    out = []
+    for p in load_profile_registry():
+        st = warmup.get_warm_state(p.uuid)
+        st["label"] = p.label
+        out.append(st)
+    return out
+
+
+@app.post("/api/warmup/reset/{uuid}")
+def post_warmup_reset(uuid: str) -> dict[str, Any]:
+    import warmup
+    profiles = {p.uuid for p in load_profile_registry()}
+    if uuid not in profiles:
+        raise HTTPException(status_code=404, detail=f"profile {uuid} not in registry")
+    state = warmup.load_state()
+    existed = state.pop(uuid, None) is not None
+    warmup.save_state(state)
+    return {"reset": uuid, "existed": existed}
 
 
 def _last_actions(farm_log: Path) -> dict[str, str]:

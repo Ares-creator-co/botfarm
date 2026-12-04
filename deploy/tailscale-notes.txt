@@ -1,0 +1,4 @@
+Tailscale (easiest way to reach the dashboard remotely):
+1. Install Tailscale on the Windows PC (winget install tailscale.tailscale) and sign in.
+2. Install Tailscale on your phone/laptop and sign in with the same account.
+3. Open http://<pc-tailscale-name>:8000 (e.g. http://botfarm:8000) from your other device — no router port-forwarding needed.

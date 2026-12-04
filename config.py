@@ -23,12 +23,12 @@ class Settings:
     action_interval_max_s: int = 3600
     max_concurrent_bots: int = 6
 
-    llm_provider: str = "openai"
+    llm_provider: str = "ollama"
     openai_base_url: str = "https://api.openai.com/v1"
     openai_api_key: str = ""
     openai_model: str = "gpt-4o-mini"
     ollama_base_url: str = "http://localhost:11434"
-    ollama_model: str = "llama3.1"
+    ollama_model: str = "gemma3:27b"
 
     proxy_file: Path = DATA_DIR / "proxies.txt"
     personas_file: Path = DATA_DIR / "personas.json"

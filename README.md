@@ -54,6 +54,35 @@ Run directly with `venv/bin/python factory.py` to smoke-test on the first 3 acco
 
 `venv/bin/python server.py` serves a dark-theme single-page dashboard at http://localhost:8000 (tabs: Campaigns, Bots, Accounts, Settings; polls status every 3s). API: `GET /api/campaigns`, `POST /api/campaign` (prompt, target_company, stance hype/trash/neutral, platforms, posts_per_bot, days), `GET /api/bots`, `POST /api/bots/{uuid}/test` (runs a Gmail check through the real Octo profile via CDP), `POST /api/accounts`, `POST /api/settings` (persists `OCTO_API_TOKEN`/`BYTEFUL_PROXY_KEY` to `.env`).
 
+## Warm-up pipeline
+
+`warmup.py` gives each account a "fake life" before it is allowed into campaigns. Per-account state lives in `data/warmup.json` (start timestamp, current stage, per-day activity windows, done/failed task keys, event history with stage-transition timestamps).
+
+Stages (state machine driven by account age in days):
+
+| Days | Stage | Activity |
+|------|-------|----------|
+| 0–2 | settle | login checks only, read-only Gmail (open 2–4 mails, no clicks), light browsing on safe sites (bbc.co.uk, wikipedia, reddit.com read-only) |
+| 3–7 | seed | Gmail activity (star/archive/search), Reddit browsing of persona-interest subreddits, upvote 1–3 posts, no comments |
+| 8–13 | soft | first 1–2 short generic comments (AskReddit/AskUK via `reddit_bot.post_comment`), Gmail draft-to-self or open promotional mail |
+| 14+ | ready | `warm=True`, eligible for campaigns |
+
+Rules enforced by the pipeline:
+- 2–4 randomized activity windows per day, drawn from the persona's `posting_hours` schedule quirk.
+- Tasks execute one at a time (proxy-lock + busy-uuid set), so two bots sharing a proxy are never active simultaneously.
+- All actions go through `BaseBot` helpers (`human_type`, `human_click`, `random_scroll`, `human_pause`) for humanized timing.
+- Failures are logged in state and retried on the next window, max 2 retries per task key, then skipped for the day.
+- Stage transitions are recorded with timestamps.
+
+Entry points:
+- `WarmupPlanner` — computes today's due tasks per bot from the persisted state.
+- `warmup.execute_task(task, bot, dry=True)` — runs one task via `OctoSession` + bots (`--dry` plans and logs only).
+- `warmup.get_warm_state(uuid)` — current stage/day/progress for a profile.
+- `farm.run()` calls `warmup.tick(bots)` each cycle: warm-up tasks are checked and executed **before** campaign/login tasks (warm-up takes priority).
+- `venv/bin/python warmup.py --dry` — plan + log today's tasks without touching Octo.
+
+Dashboard API: `GET /api/warmup` (per-bot warm state/progress) and `POST /api/warmup/reset/{uuid}` (restart an account's warm-up clock). The Bots tab shows each bot's warm-up stage and a progress bar with a reset button; a bot counts as "warm" once it reaches the `ready` stage.
+
 ## Campaign expansion
 
 `campaign.create_campaign()` expands a spec into a persisted task list in `data/campaigns.json`:

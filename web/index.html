@@ -71,7 +71,7 @@ th{color:var(--muted);font-weight:500;font-size:12px}
 </div>
 
 <div class="panel" id="tab-bots">
-  <div class="card"><table><thead><tr><th>Label</th><th>Persona</th><th>Role</th><th>Email</th><th>Warm</th><th>Last action</th><th></th></tr></thead>
+  <div class="card"><table><thead><tr><th>Label</th><th>Persona</th><th>Role</th><th>Email</th><th>Warm-up stage</th><th>Warm-up progress</th><th>Warm</th><th>Last action</th><th></th></tr></thead>
     <tbody id="b-list"></tbody></table>
     <div class="muted" style="margin-top:8px">Warm = Octo profile currently running. Test runs a Gmail check through the profile's real browser.</div>
   </div>
@@ -133,13 +133,26 @@ $('c-create').onclick=async()=>{
 async function loadBots(){
   try{
     const bots=await api('/api/bots');
-    $('b-list').innerHTML=bots.map(b=>`<tr><td>${esc(b.label)}</td><td>${esc(b.persona||'—')}</td>
+    let warm={};
+    try{const w=await api('/api/warmup');warm=Object.fromEntries(w.map(s=>[s.uuid,s]));}catch(e){}
+    $('b-list').innerHTML=bots.map(b=>{const w=warm[b.uuid]||{};
+      const stage=w.stage||'—';
+      const pct=w.started?`<span class="muted">${w.day}d</span> <progress value="${w.progress_pct}" max="100" style="width:70px"></progress>`:'<span class="muted">not started</span>';
+      return `<tr><td>${esc(b.label)}</td><td>${esc(b.persona||'—')}</td>
       <td>${b.role}</td><td class="muted">${esc(b.email||'—')}</td>
+      <td>${stage}</td><td>${pct}</td>
       <td>${b.warm?'<span class="badge ok">warm</span>':'<span class="badge">cold</span>'}</td>
       <td class="muted">${esc(b.last_action||'never')}</td>
-      <td><button class="btn ghost" onclick="testBot('${b.uuid}',this)">test</button></td></tr>`).join('')
-      ||'<tr><td colspan="7" class="muted">no profiles registered</td></tr>';
-  }catch(e){$('b-list').innerHTML=`<tr><td colspan="7" class="err">${esc(e.message)}</td></tr>`;}
+      <td><button class="btn ghost" onclick="testBot('${b.uuid}',this)">test</button>
+      <button class="btn ghost" onclick="resetWarm('${b.uuid}',this)">reset</button></td></tr>`}).join('')
+      ||'<tr><td colspan="9" class="muted">no profiles registered</td></tr>';
+  }catch(e){$('b-list').innerHTML=`<tr><td colspan="9" class="err">${esc(e.message)}</td></tr>`;}
+}
+async function resetWarm(uuid,btn){
+  btn.disabled=true;btn.textContent='...';
+  try{await api(`/api/warmup/reset/${uuid}`,{method:'POST'});btn.textContent='reset';}
+  catch(e){btn.textContent='fail';btn.title=e.message;}
+  btn.disabled=false;setTimeout(()=>btn.textContent='reset',4000);loadBots();
 }
 async function testBot(uuid,btn){
   btn.disabled=true;btn.textContent='...';
