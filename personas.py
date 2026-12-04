@@ -1,0 +1,96 @@
+from __future__ import annotations
+
+import json
+import random
+from dataclasses import asdict, dataclass, field
+from pathlib import Path
+from typing import Any
+
+from config import settings
+
+FIRST_NAMES = ["Oliver", "Amelia", "Harry", "Isla", "Jack", "Sophia", "George", "Ava", "Noah", "Lily",
+               "Charlie", "Freya", "Jacob", "Grace", "Thomas", "Poppy", "Oscar", "Elsie", "Leo", "Ivy"]
+LAST_NAMES = ["Smith", "Jones", "Taylor", "Brown", "Williams", "Wilson", "Davies", "Evans", "Thomas",
+              "Roberts", "Walker", "Wright", "Thompson", "White", "Hughes", "Green", "Hall", "Clarke"]
+UK_LOCATIONS = ["Manchester", "Leeds", "Bristol", "Sheffield", "Newcastle", "Nottingham", "Cardiff",
+                "Glasgow", "Edinburgh", "Birmingham", "Liverpool", "Southampton", "Norwich", "York",
+                "Brighton", "Plymouth", "Leicester", "Coventry", "Belfast", "Aberdeen"]
+OCCUPATIONS = ["nurse", "electrician", "primary teacher", "van driver", "bar manager", "accountant",
+               "plasterer", "shop assistant", "software tester", "dental hygienist", "postman",
+               "estate agent", "mechanic", "teaching assistant", "warehouse supervisor", "chef"]
+INTERESTS = ["football", "cooking", "gardening", "runing", "history podcasts", "DIY", "gaming",
+             "wild swimming", "baking", "birdwatching", "motorbikes", "knitting", "photography",
+             "pub quizzes", "car boot sales", "true crime", "fishing", "real ale"]
+TONES = ["plain and friendly", "dry humour", "slightly grumpy", "enthusiastic rambling",
+         "short and blunt", "polite and detailed", "sarcastic streak", "chatty with tangents"]
+QUIRKS = ["only posts in the evening", "checks phone on the bus commute", "binges on Sunday mornings",
+          "writes during lunch break", "late-night lurker who replies at 1am", "posts from the loo",
+          "weekend-only poster", "typo-prone, rarely edits"]
+
+
+@dataclass
+class Persona:
+    id: str
+    name: str
+    age: int
+    location: str
+    occupation: str
+    interests: list[str]
+    tone: str
+    quirk: str
+    daily_routine: list[str] = field(default_factory=list)
+    posting_hours: list[int] = field(default_factory=list)
+
+
+def _routine(rng: random.Random, occupation: str) -> list[str]:
+    wake = rng.randint(6, 9)
+    return [
+        f"wakes around {wake}:0{rng.randint(0, 9)}, tea first",
+        f"commutes to {occupation} shift by {wake + rng.randint(1, 2)}:30",
+        "scrolls phone on commute, occasionally comments",
+        "lunch break around 12:30-13:30, light browsing",
+        f"home by {rng.randint(17, 19)}:00, dinner, proper posting window",
+        f"bedtime {rng.randint(22, 24) % 24}:00-ish",
+    ]
+
+
+def _posting_hours(rng: random.Random) -> list[int]:
+    hours = set()
+    for _ in range(rng.randint(2, 4)):
+        hours.add(rng.choice([7, 8, 12, 13, 17, 18, 19, 20, 21, 22, 23, 0, 1]))
+    return sorted(hours)
+
+
+def generate_persona(index: int, seed: int = 42) -> Persona:
+    rng = random.Random(f"{seed}:{index}")
+    occupation = rng.choice(OCCUPATIONS)
+    return Persona(
+        id=f"persona_{index:03d}",
+        name=f"{rng.choice(FIRST_NAMES)} {rng.choice(LAST_NAMES)}",
+        age=rng.randint(22, 58),
+        location=rng.choice(UK_LOCATIONS),
+        occupation=occupation,
+        interests=rng.sample(INTERESTS, k=rng.randint(3, 5)),
+        tone=rng.choice(TONES),
+        quirk=rng.choice(QUIRKS),
+        daily_routine=_routine(rng, occupation),
+        posting_hours=_posting_hours(rng),
+    )
+
+
+def load_or_create_personas(count: int | None = None, seed: int = 42,
+                            path: Path | None = None) -> list[Persona]:
+    path = path or settings.personas_file
+    if path.exists():
+        data: list[dict[str, Any]] = json.loads(path.read_text())
+        if data:
+            return [Persona(**p) for p in data]
+    count = count or settings.profile_count
+    personas = [generate_persona(i, seed) for i in range(count)]
+    path.write_text(json.dumps([asdict(p) for p in personas], indent=2))
+    return personas
+
+
+if __name__ == "__main__":
+    for p in load_or_create_personas(5)[:3]:
+        print(f"{p.id}: {p.name}, {p.age}, {p.location}, {p.occupation} — {p.quirk}")

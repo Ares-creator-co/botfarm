@@ -1,0 +1,2 @@
+# host:port:user:pass  (one Byteful UK static residential proxy per line)
+# e.g. gb-static-01.byteful.net:8000:user1:pass1
