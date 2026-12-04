@@ -2,86 +2,154 @@ from __future__ import annotations
 
 import argparse
 import asyncio
+import json
 import logging
 import random
+from dataclasses import dataclass
+from pathlib import Path
+from typing import Any, Awaitable, Callable
 
 from bots.gmail_bot import GmailBot
 from bots.google_review_bot import GoogleReviewBot
 from bots.reddit_bot import RedditBot
 from bots.trustpilot_bot import TrustpilotBot
-from campaign import distribute_tasks
-from config import settings
-from octo_client import OctoAPIError, OctoClient
+from config import settings, DATA_DIR
+from octo_session import OctoError, OctoSession
 from personas import Persona, load_or_create_personas
-from proxies import ProxyPool
+from playwright.async_api import Page
 
 log = logging.getLogger("farm")
 
-BOT_TYPES = {
-    "reddit": RedditBot,
-    "gmail": GmailBot,
-    "trustpilot": TrustpilotBot,
-    "google_reviews": GoogleReviewBot,
-}
+PROFILES_FILE = DATA_DIR / "profiles.json"
+FARM_LOG = DATA_DIR / "farm.log"
 
 
-def build_bots(personas: list[Persona], pool: ProxyPool) -> list:
+@dataclass
+class ProfileRecord:
+    uuid: str
+    label: str
+    note: str = ""
+    email: str | None = None
+
+
+def load_profile_registry(path: Path | None = None) -> list[ProfileRecord]:
+    path = path or PROFILES_FILE
+    if not path.exists():
+        return []
+    raw: list[dict[str, Any]] = json.loads(path.read_text())
+    return [ProfileRecord(uuid=p["uuid"], label=p.get("label", p["uuid"][:8]),
+                          note=p.get("note", ""), email=p.get("email")) for p in raw]
+
+
+def build_bots(personas: list[Persona], profiles: list[ProfileRecord]) -> list[Any]:
+    bot_classes = [RedditBot, GmailBot, TrustpilotBot, GoogleReviewBot]
     bots = []
-    for persona in personas:
-        bot_type = random.choice(list(BOT_TYPES.keys()))
-        cls = BOT_TYPES[bot_type]
-        bot = cls(persona, profile_uuid=f"pending:{persona.id}", proxy=pool.next())
-        bots.append(bot)
+    for i, (persona, profile) in enumerate(zip(personas, profiles)):
+        cls = bot_classes[i % len(bot_classes)]
+        bots.append(cls(persona, profile.uuid, username=profile.email))
     return bots
 
 
-async def launch_profiles(client: OctoClient, bots: list) -> None:
-    for bot in bots:
+async def run_bot_task(uuid: str, coro_fn: Callable[[Page], Awaitable[Any]],
+                       *, keep_running: bool = True) -> Any:
+    async with OctoSession(uuid, keep_running=keep_running) as ses:
+        page = await ses.new_page()
         try:
-            data = await asyncio.to_thread(client.start_profile, bot.profile_uuid.removeprefix("pending:"))
-            port = data.get("debug_port") if isinstance(data, dict) else None
-            bot.cdp_port = port or (await asyncio.to_thread(client.get_cdp_port,
-                                                            bot.profile_uuid.removeprefix("pending:")))
-        except (OctoAPIError, ValueError) as exc:
-            log.warning("profile launch failed for %s: %s", bot.persona.id, exc)
+            return await coro_fn(page)
+        finally:
+            try:
+                await page.close()
+            except Exception:
+                pass
 
 
-async def run_bot_loop(bot, run_once: bool = False) -> None:
+async def _queue_loop(queue: asyncio.Queue, worker_id: int, sem: asyncio.Semaphore) -> None:
     while True:
-        try:
-            await bot.run_session()
-        except Exception:
-            log.exception("bot %s iteration failed", bot.persona.id)
-        if run_once:
-            break
-        await asyncio.sleep(random.randint(settings.action_interval_min_s,
-                                           settings.action_interval_max_s))
+        bot, task_name, coro_fn = await queue.get()
+        async with sem:
+            try:
+                log.info("worker%d running %s task=%s", worker_id, bot.persona.id, task_name)
+                await run_bot_task(bot.profile_uuid, coro_fn)
+                log.info("worker%d done %s task=%s", worker_id, bot.persona.id, task_name)
+            except Exception as exc:
+                log.exception("worker%d bot %s task=%s failed: %s",
+                              worker_id, bot.persona.id, task_name, exc)
+        queue.task_done()
 
 
-async def run(run_once: bool = False, max_bots: int | None = None) -> None:
-    personas = load_or_create_personas()
-    pool = ProxyPool()
-    bots = build_bots(personas, pool)
+def next_run_delay(bot: Any, rng: random.Random) -> float:
+    if bot.persona.posting_hours:
+        now_hour = random.randint(0, 23)
+        candidates = bot.persona.posting_hours
+        hour = rng.choice(candidates)
+        offset = (hour - now_hour) % 24
+        return offset * 3600.0 + rng.uniform(0, 900)
+    return rng.uniform(settings.action_interval_min_s, settings.action_interval_max_s)
+
+
+async def run(run_once: bool = False, max_bots: int | None = None,
+              max_concurrent: int | None = None) -> None:
+    profiles = load_profile_registry()
+    if not profiles:
+        log.error("no profiles in %s", PROFILES_FILE)
+        return
+    personas = load_or_create_personas(count=len(profiles))
+    bots = build_bots(personas, profiles)
     if max_bots:
         bots = bots[:max_bots]
-    client = OctoClient()
-    await launch_profiles(client, bots)
-    sem = asyncio.Semaphore(settings.max_concurrent_bots)
 
-    async def guarded(bot) -> None:
-        async with sem:
-            await run_bot_loop(bot, run_once=run_once)
+    tasks: list[tuple[Any, str, Callable[[Page], Awaitable[Any]]]] = []
+    for bot in bots:
+        if isinstance(bot, GmailBot):
+            tasks.append((bot, "gmail_check", bot.check_login))
+        elif isinstance(bot, RedditBot):
+            tasks.append((bot, "reddit_login_check", lambda p, b=bot: b.is_logged_in(p)))
+        elif isinstance(bot, TrustpilotBot):
+            tasks.append((bot, "trustpilot_status", bot.check_login_status))
+        else:
+            tasks.append((bot, "google_status", bot.check_login))
 
-    await asyncio.gather(*(guarded(b) for b in bots))
+    if run_once:
+        sem = asyncio.Semaphore(max_concurrent or settings.max_concurrent_bots)
+        for bot, name, fn in tasks:
+            try:
+                await run_bot_task(bot.profile_uuid, fn)
+                log.info("PASS %s task=%s", bot.persona.id, name)
+            except Exception as exc:
+                log.error("FAIL %s task=%s: %s", bot.persona.id, name, exc)
+        return
+
+    queue: asyncio.Queue = asyncio.Queue()
+    for bot, name, fn in tasks:
+        queue.put_nowait((bot, name, fn))
+    sem = asyncio.Semaphore(max_concurrent or settings.max_concurrent_bots)
+    workers = [asyncio.create_task(_queue_loop(queue, i, sem))
+               for i in range(min(len(bots), settings.max_concurrent_bots))]
+    await queue.join()
+    for w in workers:
+        w.cancel()
+
+
+def setup_logging() -> None:
+    handlers: list[logging.Handler] = [logging.StreamHandler()]
+    try:
+        handlers.append(logging.FileHandler(FARM_LOG))
+    except OSError:
+        pass
+    logging.basicConfig(level=logging.INFO, format="%(asctime)s %(name)s %(levelname)s %(message)s",
+                        handlers=handlers)
 
 
 def main() -> None:
-    logging.basicConfig(level=logging.INFO, format="%(asctime)s %(name)s %(levelname)s %(message)s")
+    setup_logging()
     parser = argparse.ArgumentParser(description="botfarm orchestrator")
     parser.add_argument("--once", action="store_true", help="run one pass then exit")
     parser.add_argument("--max-bots", type=int, default=None)
     args = parser.parse_args()
-    asyncio.run(run(run_once=args.once, max_bots=args.max_bots))
+    try:
+        asyncio.run(run(run_once=args.once, max_bots=args.max_bots))
+    except OctoError as exc:
+        log.error("octo error: %s", exc)
 
 
 if __name__ == "__main__":

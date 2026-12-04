@@ -6,29 +6,61 @@ A "dead internet" style bot farm: aged Gmail + Reddit accounts operated through 
 
 ```
                 +---------------------+
-   prompt ----->|  server.py (FastAPI)|  future dashboard backend
+   prompt ----->|  server.py (FastAPI)|  dashboard backend (campaigns, status)
                 +----------+----------+
                            |
                     campaign.py        campaign spec -> task distribution
                            |
-                      farm.py           orchestrator: N bots, asyncio loops
+                      farm.py           orchestrator: profile registry + personas,
+                           |            asyncio worker queue, randomized schedules
         +---------------+---------------+
         |               |               |
    reddit_bot.py  gmail_bot.py  trustpilot_bot.py / google_review_bot.py
         |               |               |
-        +------- Playwright (per profile) -------+
+        +---- BaseBot (bots/base.py): human_type / human_click / random_scroll ----+
                         |
-              octo_client.py  Octo Browser API v2 (profile lifecycle, proxy, CDP)
+              octo_session.py   OctoSession (async ctx mgr): start/reuse profile,
+                        |        auto debug-port allocation, CDP attach, optional stop
+              octo_client.py
+                ├── OctoLocalClient   http://127.0.0.1:58888  (primary, no token)
+                └── OctoCloudClient   app.octobrowser.net     (optional; token-based)
                         |
               proxies.py      Byteful UK static residential pool
 ```
 
-- **Proxies**: 30 Byteful UK static residential entries in `data/proxies.txt` (`host:port:user:pass`), assigned round-robin, one per Octo profile.
-- **Octo Browser**: one antidetect profile per persona; started/stopped via the automation API, bots connect through the local CDP endpoint (localhost:58888).
-- **Personas**: deterministic (seeded) fake humans with UK location, occupation, interests, writing tone and posting-schedule quirks; persisted to `data/personas.json`.
+- **Octo Browser local API** (`http://127.0.0.1:58888`) is the primary control plane: `POST /api/profiles/start` (with `debug_port`), `POST /api/profiles/stop`, `GET /api/profiles/active`. `OctoSession` reuses already-running profiles, restarts them with a debug port if needed, attaches Playwright via `connect_over_cdp(http://127.0.0.1:<port>)`, and by default leaves the profile warm on exit (`keep_running=True`).
+- **Cloud API** is optional; the current token is invalid, so `OctoCloudClient` returns a helpful "token invalid" error. The farm runs entirely off the local API + `data/profiles.json` registry of known profile UUIDs/labels.
+- **Profiles**: 3 real Octo profiles registered in `data/profiles.json` (monster-001/monster-002/third); personas map onto them by index.
+- **Proxies**: managed inside the Octo profiles (connection_data shows UK exit IPs); `data/proxies.txt`/`proxies.py` kept for future rotation tooling.
+- **Personas**: deterministic (seeded) fake humans with UK location, occupation, interests, tone and posting-schedule quirks; persisted to `data/personas.json`.
 - **LLM**: pluggable `llm.py` — OpenAI-compatible HTTP API or local Ollama, selected by env var.
-- **Bots**: each bot is a Playwright skeleton with TODO actions for the site-specific logic.
+- **Bots**: each bot extends `BaseBot` (persona + profile uuid + session/page helpers, human-like typing/clicking/scrolling with 300-1500ms action jitter). Reddit uses old.reddit.com; Gmail reads inbox/verification codes; Trustpilot and Google Maps review flows are best-effort with per-step status reporting (`NeedsLogin` raised when a session isn't logged in and no creds exist).
 - **Deployment**: designed for headless Docker on a Linux/Windows host (16GB VRAM / 64GB RAM / i9); development happens on macOS.
+
+## Profile factory
+
+`factory.py` creates Octo profiles from accounts in `data/accounts.csv` (format: `platform,email,password,imap_pass,proxy,extra`):
+
+1. **Cloud API path** — if `OCTO_API_TOKEN` is valid, profiles are created via `POST /api/v2/automation/profiles` (`{"title","fingerprint","proxy",...}`) and auto-registered into `data/profiles.json`. Proxies can be attached later with `factory.attach_proxies({uuid: "host:port:user:pass"})`.
+2. **CSV fallback** — cloud is currently broken, so when the token check fails, `create_profiles()` writes `data/octo_import_<timestamp>.csv` (columns: name, notes, proxy_type, proxy_host, proxy_port, proxy_user, proxy_password, folder) and returns manual steps. To import by hand:
+   - Open the Octo desktop app → Profiles → Import (Bulk import).
+   - Drag the generated CSV into the import dialog.
+   - Map columns (name → Name, notes → Notes, proxy_* → Proxy, folder → Folder) and confirm; profiles land in the `botfarm` folder.
+   - New UUIDs must then be added to `data/profiles.json` (label/email already known from the CSV).
+
+Run directly with `venv/bin/python factory.py` to smoke-test on the first 3 accounts.
+
+## Dashboard
+
+`venv/bin/python server.py` serves a dark-theme single-page dashboard at http://localhost:8000 (tabs: Campaigns, Bots, Accounts, Settings; polls status every 3s). API: `GET /api/campaigns`, `POST /api/campaign` (prompt, target_company, stance hype/trash/neutral, platforms, posts_per_bot, days), `GET /api/bots`, `POST /api/bots/{uuid}/test` (runs a Gmail check through the real Octo profile via CDP), `POST /api/accounts`, `POST /api/settings` (persists `OCTO_API_TOKEN`/`BYTEFUL_PROXY_KEY` to `.env`).
+
+## Campaign expansion
+
+`campaign.create_campaign()` expands a spec into a persisted task list in `data/campaigns.json`:
+- For **reddit**, it asks `llm.py` (OpenAI-compatible or Ollama) for topic-relevant subreddits, falling back to template subs (AskUK, AskReddit, ...) on any error.
+- Each bot gets `posts_per_bot` **opener posts** spread across the chosen subreddits; each opener spawns 0–N **reply tasks** from other bots in the farm (conversation pairs sharing a `conversation_id`, replies scheduled 1–24h after the opener).
+- Tasks are staggered evenly over `days` with jitter; trustpilot/google get plain review tasks.
+- `campaign.next_due_task()` / `pending_tasks()` drive one-at-a-time execution with humanized delays; `progress()` feeds the dashboard.
 
 ## Setup
 
@@ -37,7 +69,8 @@ python3 -m venv venv
 venv/bin/pip install -r requirements.txt
 cp .env.example .env   # fill in tokens
 # put Byteful proxy lines in data/proxies.txt (host:port:user:pass per line)
-venv/bin/python farm.py --once   # single dry pass
+venv/bin/python farm.py --once   # single pass over registered profiles
+venv/bin/python scripts/live_test.py  # end-to-end check against the live Octo app
 venv/bin/python server.py        # dashboard API on :8000
 ```
 
