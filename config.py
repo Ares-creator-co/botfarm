@@ -13,12 +13,15 @@ load_dotenv(BASE_DIR / ".env")
 class Settings:
     octo_api_token: str = ""
     byteful_proxy_key: str = ""
+    capsolver_api_key: str = ""
+    captcha_provider: str = "capsolver"
 
     octo_base_url: str = "https://app.octobrowser.net/api/v2/automation"
     octo_local_url: str = "http://localhost:58888"
     octo_rate_limit_rpm: int = 50
 
     profile_count: int = 30
+    gmail_mode: str = "imap"
     action_interval_min_s: int = 300
     action_interval_max_s: int = 3600
     max_concurrent_bots: int = 6
@@ -44,6 +47,8 @@ class Settings:
         env = os.environ
         self.octo_api_token = env.get("OCTO_API_TOKEN", self.octo_api_token)
         self.byteful_proxy_key = env.get("BYTEFUL_PROXY_KEY", self.byteful_proxy_key)
+        self.capsolver_api_key = env.get("CAPSOLVER_API_KEY", self.capsolver_api_key)
+        self.captcha_provider = env.get("CAPTCHA_PROVIDER", self.captcha_provider)
         self.llm_provider = env.get("LLM_PROVIDER", self.llm_provider)
         self.openai_base_url = env.get("OPENAI_BASE_URL", self.openai_base_url)
         self.openai_api_key = env.get("OPENAI_API_KEY", self.openai_api_key)
@@ -51,6 +56,7 @@ class Settings:
         self.ollama_base_url = env.get("OLLAMA_BASE_URL", self.ollama_base_url)
         self.ollama_model = env.get("OLLAMA_MODEL", self.ollama_model)
         self.profile_count = int(env.get("PROFILE_COUNT", self.profile_count))
+        self.gmail_mode = env.get("GMAIL_MODE", self.gmail_mode)
 
 
 settings = Settings()

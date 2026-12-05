@@ -1,0 +1,126 @@
+[
+  {
+    "email": "njcnhdihdvxidnx@gmail.com",
+    "platform": "gmail",
+    "ok": false,
+    "detail": "no password prompt (state: https://accounts.google.com/v3/signin/challenge/recaptcha?TL=ACai2WAR0-iPZwnkR--pgOO3mFFj4qzio-pOAz8)",
+    "timestamp": "2026-12-05T20:06:15.167909+00:00"
+  },
+  {
+    "email": "njhyfredw625@gmail.com",
+    "platform": "gmail",
+    "ok": false,
+    "detail": "no password prompt (state: https://accounts.google.com/v3/signin/challenge/recaptcha?TL=ACai2WATz8CoFgz4ya7jwFUZsaCSBK-JTzizelq)",
+    "timestamp": "2026-12-05T20:08:05.392116+00:00"
+  },
+  {
+    "email": "njcnhdihdvxidnx@gmail.com",
+    "platform": "gmail",
+    "ok": false,
+    "detail": "no password prompt (state: https://accounts.google.com/v3/signin/challenge/recaptcha?TL=ACai2WCFCS5LOYOOztsoYQuQWXUbhLK9ejb8SEQ)",
+    "timestamp": "2026-12-05T20:09:15.811026+00:00"
+  },
+  {
+    "email": "njhyfredw625@gmail.com",
+    "platform": "gmail",
+    "ok": false,
+    "detail": "no password prompt (state: https://accounts.google.com/v3/signin/challenge/recaptcha?TL=ACai2WDQwJq5JdyilamGBH6B5q79OjkKD1o2FeU)",
+    "timestamp": "2026-12-05T20:11:20.785510+00:00"
+  },
+  {
+    "email": "njimiko10@gmail.com",
+    "platform": "gmail",
+    "ok": false,
+    "detail": "no password prompt (state: https://accounts.google.com/v3/signin/challenge/recaptcha?TL=ACai2WAGx8fmEupdyMb40QB8XiVZ-YidrsUFU03)",
+    "timestamp": "2026-12-05T20:13:20.564737+00:00"
+  },
+  {
+    "email": "njiopmaui8@gmail.com",
+    "platform": "gmail",
+    "ok": false,
+    "detail": "no password prompt (state: https://accounts.google.com/v3/signin/challenge/recaptcha?TL=ACai2WANzb70EoaxAkoFzTKNwYCAzkcDmYmMRQe)",
+    "timestamp": "2026-12-05T20:15:10.666176+00:00"
+  },
+  {
+    "email": "njkioresw@gmail.com",
+    "platform": "gmail",
+    "ok": false,
+    "detail": "no password prompt (state: https://accounts.google.com/v3/signin/challenge/recaptcha?TL=ACai2WAzE7Xr2CP6GTXIMwMxyrqthhQc9lty_IJ)",
+    "timestamp": "2026-12-05T20:16:41.367073+00:00"
+  },
+  {
+    "email": "njcnhdihdvxidnx@gmail.com",
+    "platform": "gmail",
+    "ok": true,
+    "detail": "imap login ok",
+    "source": "imap",
+    "timestamp": "2026-12-05T20:19:14.132705+00:00"
+  },
+  {
+    "email": "njhyfredw625@gmail.com",
+    "platform": "gmail",
+    "ok": false,
+    "detail": "error: [ALERT] Invalid credentials (Failure)",
+    "source": "imap",
+    "timestamp": "2026-12-05T20:19:14.669699+00:00"
+  },
+  {
+    "email": "njimiko10@gmail.com",
+    "platform": "gmail",
+    "ok": false,
+    "detail": "error: [ALERT] Invalid credentials (Failure)",
+    "source": "imap",
+    "timestamp": "2026-12-05T20:19:15.389766+00:00"
+  },
+  {
+    "email": "njiopmaui8@gmail.com",
+    "platform": "gmail",
+    "ok": false,
+    "detail": "error: [ALERT] Invalid credentials (Failure)",
+    "source": "imap",
+    "timestamp": "2026-12-05T20:19:15.869192+00:00"
+  },
+  {
+    "email": "njkioresw@gmail.com",
+    "platform": "gmail",
+    "ok": false,
+    "detail": "error: [ALERT] Invalid credentials (Failure)",
+    "source": "imap",
+    "timestamp": "2026-12-05T20:19:16.388302+00:00"
+  },
+  {
+    "email": "jonathanduncan79437",
+    "platform": "reddit",
+    "ok": false,
+    "detail": "error: Page.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"#user_login input[name='user']\")\n",
+    "timestamp": "2026-12-05T20:21:03.710163+00:00"
+  },
+  {
+    "email": "marco6499074",
+    "platform": "reddit",
+    "ok": false,
+    "detail": "error: Page.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"#user_login input[name='user']\")\n",
+    "timestamp": "2026-12-05T20:23:59.962565+00:00"
+  },
+  {
+    "email": "gilbertguichard1614",
+    "platform": "reddit",
+    "ok": false,
+    "detail": "error: Page.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"#user_login input[name='user']\")\n",
+    "timestamp": "2026-12-05T20:26:23.005658+00:00"
+  },
+  {
+    "email": "nicocalgari9811",
+    "platform": "reddit",
+    "ok": false,
+    "detail": "error: Page.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"#user_login input[name='user']\")\n",
+    "timestamp": "2026-12-05T20:28:41.545756+00:00"
+  },
+  {
+    "email": "kevinburke16821",
+    "platform": "reddit",
+    "ok": false,
+    "detail": "error: Page.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"#user_login input[name='user']\")\n",
+    "timestamp": "2026-12-05T20:30:51.978626+00:00"
+  }
+]

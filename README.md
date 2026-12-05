@@ -37,6 +37,14 @@ A "dead internet" style bot farm: aged Gmail + Reddit accounts operated through 
 - **Bots**: each bot extends `BaseBot` (persona + profile uuid + session/page helpers, human-like typing/clicking/scrolling with 300-1500ms action jitter). Reddit uses old.reddit.com; Gmail reads inbox/verification codes; Trustpilot and Google Maps review flows are best-effort with per-step status reporting (`NeedsLogin` raised when a session isn't logged in and no creds exist).
 - **Deployment**: designed for headless Docker on a Linux/Windows host (16GB VRAM / 64GB RAM / i9); development happens on macOS.
 
+## Gmail via IMAP
+
+Gmail browser logins regularly hit reCAPTCHA, so Gmail validation and warm-up default to IMAP using the account's 16-character app password (stored in the `imap_pass` column, spaces stripped). No browser or Octo profile is needed for Gmail-only work.
+
+- Validation: `venv/bin/python scripts/validate_accounts.py --imap` checks every Gmail via `accounts.imap_check` (`imaplib.IMAP4_SSL`, `imap.gmail.com:993`) and records results with `"source": "imap"`. Browser mode remains for Reddit.
+- Warm-up: `GMAIL_MODE` in config/`.env` defaults to `imap`. Gmail warm-up tasks are tagged with their mode; in `imap` mode a login check is `imap_check` and read/activity tasks are a read-only `imap_daily_touch` (select INBOX, fetch the last 3 subjects, no \\Seen changes). `GMAIL_MODE=browser` falls back to the Playwright Gmail flows.
+- AccsMarket `extra` (`rec_email|rec_pass|totp|codes`) is decoded by `accounts.parsed_extra`.
+
 ## Profile factory
 
 `factory.py` creates Octo profiles from accounts in `data/accounts.csv` (format: `platform,email,password,imap_pass,proxy,extra`):
@@ -70,7 +78,8 @@ Stages (state machine driven by account age in days):
 Rules enforced by the pipeline:
 - 2–4 randomized activity windows per day, drawn from the persona's `posting_hours` schedule quirk.
 - Tasks execute one at a time (proxy-lock + busy-uuid set), so two bots sharing a proxy are never active simultaneously.
-- All actions go through `BaseBot` helpers (`human_type`, `human_click`, `random_scroll`, `human_pause`) for humanized timing.
+- All actions go through `BaseBot` helpers (`human_type`, `human_click`, `random_scroll`, `human_pause`) for humanized timing, except Gmail tasks in `imap` mode which run read-only over IMAP.
+- Tasks carry a `mode` tag; Gmail tasks route by `GMAIL_MODE` (see Gmail via IMAP).
 - Failures are logged in state and retried on the next window, max 2 retries per task key, then skipped for the day.
 - Stage transitions are recorded with timestamps.
 

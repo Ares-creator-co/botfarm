@@ -100,6 +100,11 @@ class OctoSession:
     async def new_page(self) -> Page:
         return await self.context.new_page()
 
+    async def new_context(self, **kwargs) -> BrowserContext:
+        if self.browser is None:
+            raise OctoError(f"no browser attached for profile {self.uuid}")
+        return await self.browser.new_context(**kwargs)
+
     async def _shutdown_pw(self) -> None:
         if self.browser:
             try:

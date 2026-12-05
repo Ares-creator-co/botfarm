@@ -3,3 +3,4 @@ playwright
 python-dotenv
 fastapi
 uvicorn
+aiohttp

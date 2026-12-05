@@ -11,7 +11,8 @@ from typing import Any
 from bots.base import BaseBot
 from bots.gmail_bot import GmailBot
 from bots.reddit_bot import RedditBot
-from config import DATA_DIR
+from accounts import imap_check, imap_daily_touch, load_accounts
+from config import DATA_DIR, settings
 from farm import load_profile_registry
 from personas import Persona, load_or_create_personas
 from playwright.async_api import Page
@@ -164,8 +165,9 @@ class WarmupPlanner:
                     key = f"day{day}:w{w_idx}:{act}"
                     if key in done_keys or st.get("fails", {}).get(key, 0) > MAX_RETRIES:
                         continue
+                    mode = settings.gmail_mode if act.startswith("gmail") else "browser"
                     tasks.append({"uuid": uuid, "persona_id": persona.id, "action": act,
-                                  "day": day, "window": w_idx, "key": key,
+                                  "mode": mode, "day": day, "window": w_idx, "key": key,
                                   "scheduled_at": due_at, "stage": stage})
         tasks.sort(key=lambda t: t["scheduled_at"])
         return tasks
@@ -346,6 +348,28 @@ EXECUTORS = {
 
 _proxy_lock = asyncio.Lock()
 _busy_uuids: set[str] = set()
+_imap_lookup: dict[str, tuple[str, str]] | None = None
+
+
+def _imap_creds(email: str) -> tuple[str, str] | None:
+    global _imap_lookup
+    if _imap_lookup is None:
+        _imap_lookup = {a.email: (a.email, a.imap_pass) for a in load_accounts() if a.imap_pass}
+    return _imap_lookup.get((email or "").lower())
+
+
+def _run_gmail_imap(bot: BaseBot, action: str) -> str:
+    creds = _imap_creds(bot.username or "")
+    if not creds:
+        return "no imap app password"
+    email, app_password = creds
+    if action == "gmail_login_check":
+        ok, detail = imap_check(email, app_password)
+        return detail if ok else f"imap fail: {detail}"
+    ok, subjects = imap_daily_touch(email, app_password)
+    if not ok:
+        return "imap touch failed"
+    return f"inbox subjects={len(subjects)}" + (f" last={subjects[-1][:40]!r}" if subjects else "")
 
 
 async def execute_task(task: dict[str, Any], bot: BaseBot, *, dry: bool = False) -> dict[str, Any]:
@@ -354,9 +378,16 @@ async def execute_task(task: dict[str, Any], bot: BaseBot, *, dry: bool = False)
     if fn is None:
         return {"ok": False, "detail": f"unknown action {action}"}
     if dry:
-        log.info("[dry] %s %s stage=%s day=%s", bot.persona.id, action,
-                 task["stage"], task["day"])
+        log.info("[dry] %s %s stage=%s day=%s mode=%s", bot.persona.id, action,
+                 task["stage"], task["day"], task.get("mode", "browser"))
         return {"ok": True, "dry": True, "detail": "dry-run"}
+    if task.get("mode") == "imap" and action.startswith("gmail"):
+        try:
+            detail = _run_gmail_imap(bot, action)
+            return {"ok": not detail.startswith(("no imap", "imap fail", "imap touch failed")),
+                    "detail": detail}
+        except Exception as exc:
+            return {"ok": False, "detail": f"{type(exc).__name__}: {exc}"[:200]}
     async with _proxy_lock:
         _busy_uuids.add(bot.profile_uuid)
         try:

@@ -102,11 +102,14 @@ def create_profiles(account_batch: list[Account], label_prefix: str = "bot") -> 
         w.writerow(OCTO_CSV_COLUMNS)
         for i, acct in enumerate(account_batch):
             name = f"{label_prefix}-{i + 1:03d}"
+            notes = acct.email
+            notes += f" | app_pw={'yes' if acct.imap_pass else 'no'}"
+            notes += f" | 2fa={'yes' if acct.extra else 'no'}"
             if acct.proxy:
                 host, port, user, password = _split_proxy(acct.proxy)
-                w.writerow([name, acct.email, "http", host, port, user, password, "botfarm"])
+                w.writerow([name, notes, "http", host, port, user, password, "botfarm"])
             else:
-                w.writerow([name, acct.email, "", "", "", "", "", "botfarm"])
+                w.writerow([name, notes, "", "", "", "", "", "botfarm"])
             created.append({"label": name, "email": acct.email, "uuid": None})
     manual_steps = [
         f"Open the Octo desktop app and go to Profiles -> Import.",
@@ -134,7 +137,8 @@ def sync_local_registry_to_csv(path: Path | None = None) -> list[dict[str, Any]]
         w = csv.writer(fh)
         w.writerow(OCTO_CSV_COLUMNS)
         for p in profiles:
-            w.writerow([p.get("label", p["uuid"][:8]), p.get("email", ""), "", "", "", "", "", "botfarm"])
+            notes = p.get("email", "") + " | registry"
+            w.writerow([p.get("label", p["uuid"][:8]), notes, "", "", "", "", "", "botfarm"])
     return profiles
 
 
