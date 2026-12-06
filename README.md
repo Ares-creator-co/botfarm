@@ -100,6 +100,18 @@ Dashboard API: `GET /api/warmup` (per-bot warm state/progress) and `POST /api/wa
 - Tasks are staggered evenly over `days` with jitter; trustpilot/google get plain review tasks.
 - `campaign.next_due_task()` / `pending_tasks()` drive one-at-a-time execution with humanized delays; `progress()` feeds the dashboard.
 
+## Anti-detection
+
+Rules ported from Leo's reputation-manager (`reputation-manager-ref/electron/`):
+
+- **Text similarity cap 0.35** — `humanize.similarity()` is a Jaccard overlap of stopword-filtered content words (same stopword list as `store.mjs`). Any generated text scoring > 0.35 against something already posted is rejected/regenerated. `humanize.opener()` extracts the first two content words; two posts opening the same way is the most visible template tell, so openers must be distinct.
+- **Deliberate imperfection** — `humanize.humanize_text(text, persona)` applies: occasional lowercase start, dropped commas / stray double spaces, 1–2 casual contractions (gonna, kinda, wanna...), persona-driven trailing afterthoughts (tbh/tbf/imo), and 0–2 mild typos (adjacent-letter swaps or skipped letters). Meaning is preserved; copy looks hand-typed.
+- **Per-persona writing style** — each `Persona` carries a `style` block (sentence-length preference, punctuation habits, filler words, typo style/rate, caps emphasis) exposed as `persona.style_prompt()` and fed into every LLM system prompt. Generation runs at temperature 0.95 with random short/medium/long length tiers so comment lengths vary.
+- **Humanized typing** (`bots/base.py`) — burst typing (2–5 chars fast), random 0.1–1.2s pauses, occasional 2–4s hesitations, ~4% typo-char + backspace corrections, and curved mouse movement to elements before clicks.
+- **Pacing** (`campaign.py`, `campaign.checks()`) — min 4h gap between any two bots' posts in the same subreddit; one post per account per day; max 2 bots ever per thread; conversation replies spread 2–24h after the opener; no bot posts to the same subreddit twice in a row.
+- **/24 subnet spreading** — proxy assignment picks the least-used /24 per account (see `proxies.py` / factory); same-subnet clusters are the strongest IP correlation signal.
+- **Fingerprint audit** — `venv/bin/python scripts/fingerprint_audit.py [--uuid X]` drives each Octo profile through bot.sannysoft.com + amiunique.org, prints a PASS/FAIL table (webdriver flag, Chrome runtime, plugins, languages, WebGL vendor, hardwareConcurrency, deviceMemory) and saves `data/fingerprint_audit.json`.
+
 ## Setup
 
 ```bash

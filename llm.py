@@ -61,3 +61,35 @@ def get_llm(provider: str | None = None) -> LLM:
     if provider == "ollama":
         return OllamaLLM()
     return OpenAICompatLLM()
+
+
+_LENGTHS = {"short": (15, 60), "medium": (40, 140), "long": (100, 320)}
+
+
+def compose(persona, topic: str, *, kind: str = "comment", extra: str = "",
+            stance: str = "neutral", rng=None) -> str:
+    """Persona-conditioned generation: style prompt, temp 0.95, random length
+    tier, then deliberate imperfection via humanize_text."""
+    import random as _random
+
+    from humanize import humanize_text
+
+    rng = rng or _random.Random()
+    tier = rng.choice(("short", "short", "medium", "medium", "long"))
+    lo, hi = _LENGTHS[tier]
+    stance_line = {"hype": "positive but believable, not gushing",
+                   "trash": "mildly critical, fair-sounding",
+                   "neutral": "balanced, uncertain"}[stance]
+    system = (
+        f"You are {persona.name}, {persona.age}, a {persona.occupation} from "
+        f"{persona.location}, UK. Interests: {', '.join(persona.interests)}. "
+        f"Writing style: {persona.style_prompt()}. "
+        "Write like a real person on an internet forum. Never sound like an ad. "
+        "No hashtags, no emojis, no sign-off."
+    )
+    prompt = (f"Write a {kind} about {topic} ({stance_line}). "
+              f"{extra} Length: {lo}-{hi} characters. Reply with only the {kind} text.")
+    llm = get_llm()
+    raw = llm.complete(prompt, system=system, max_tokens=hi // 2 + 60,
+                       temperature=0.95)
+    return humanize_text(raw, persona, rng=rng)

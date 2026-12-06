@@ -28,6 +28,29 @@ QUIRKS = ["only posts in the evening", "checks phone on the bus commute", "binge
           "weekend-only poster", "typo-prone, rarely edits"]
 
 
+QUIRKS = ["only posts in the evening", "checks phone on the bus commute", "binges on Sunday mornings",
+          "writes during lunch break", "late-night lurker who replies at 1am", "posts from the loo",
+          "weekend-only poster", "typo-prone, rarely edits"]
+SENTENCE_LENS = ["short punchy 5-12 words", "medium 10-20 words", "long rambly 15-35 words", "mixed"]
+PUNCT_HABITS = ["normal", "barely uses commas", "ellipses a lot...", "lots of exclamation marks!",
+                "no apostrophes", "dash fan - like this"]
+FILLERS = ["honestly", "to be fair", "mind you", "at the end of the day", "yeah",
+           "basically", "sort of", "granted", "like", "anyway", "properly", "class"]
+TYPO_STYLES = ["swap-adjacent-letters", "skip-letter", "none", "rare"]
+
+
+@dataclass
+class Style:
+    sentence_len: str = "mixed"
+    punctuation: str = "normal"
+    fillers: list[str] = field(default_factory=list)
+    typo_style: str = "rare"
+    typo_rate: float = 0.08
+    lowercase_start: float = 0.15
+    trailing_thought: float = 0.25
+    caps_emphasis: bool = False
+
+
 @dataclass
 class Persona:
     id: str
@@ -40,6 +63,29 @@ class Persona:
     quirk: str
     daily_routine: list[str] = field(default_factory=list)
     posting_hours: list[int] = field(default_factory=list)
+    style: dict[str, Any] = field(default_factory=dict)
+
+    def _style_obj(self) -> Style:
+        return Style(**{k: v for k, v in self.style.items() if k in Style.__dataclass_fields__})
+
+    @property
+    def style_obj(self) -> Style:
+        return self._style_obj()
+
+    def style_prompt(self) -> str:
+        s = self._style_obj()
+        parts = [
+            f"sentence length preference: {s.sentence_len}",
+            f"punctuation habits: {s.punctuation}",
+            f"occasional filler words: {', '.join(s.fillers) if s.fillers else 'none'}",
+            f"typo style: {s.typo_style} (~{int(s.typo_rate * 100)}% of long words)",
+            "lowercases the first letter of messages sometimes",
+            "ends some messages with a casual afterthought like tbh/tbf" if s.trailing_thought >= 0.25
+            else "rarely adds afterthoughts",
+        ]
+        if s.caps_emphasis:
+            parts.append("sometimes uses CAPS for emphasis")
+        return "; ".join(parts)
 
 
 def _routine(rng: random.Random, occupation: str) -> list[str]:
@@ -61,6 +107,19 @@ def _posting_hours(rng: random.Random) -> list[int]:
     return sorted(hours)
 
 
+def _style(rng: random.Random) -> dict[str, Any]:
+    return asdict(Style(
+        sentence_len=rng.choice(SENTENCE_LENS),
+        punctuation=rng.choice(PUNCT_HABITS),
+        fillers=rng.sample(FILLERS, k=rng.randint(1, 3)),
+        typo_style=rng.choice(TYPO_STYLES),
+        typo_rate=rng.choice([0.0, 0.05, 0.08, 0.12]),
+        lowercase_start=rng.choice([0.05, 0.15, 0.3]),
+        trailing_thought=rng.choice([0.1, 0.25, 0.4]),
+        caps_emphasis=rng.random() < 0.2,
+    ))
+
+
 def generate_persona(index: int, seed: int = 42) -> Persona:
     rng = random.Random(f"{seed}:{index}")
     occupation = rng.choice(OCCUPATIONS)
@@ -75,6 +134,7 @@ def generate_persona(index: int, seed: int = 42) -> Persona:
         quirk=rng.choice(QUIRKS),
         daily_routine=_routine(rng, occupation),
         posting_hours=_posting_hours(rng),
+        style=_style(rng),
     )
 
 
