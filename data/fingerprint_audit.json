@@ -41,5 +41,91 @@
       "sniffed": "my fingerprint\nmy extension\nglobal statistics\nsurvey\nblog\nuseful links\nlanguage\ncontribute to amiunique research\n\nhelp us better understand device fingerprinting across platforms! install the amiunique android app to scan your mobile device fingerprint, and keep your chrome extension up to date to contribute your latest browser fingerprint.\n\namiunique android app \namiunique chrome extension \n404\np"
     },
     "error": null
+  },
+  {
+    "uuid": "f399774fddeb470bbff095be7d1d7912",
+    "checks": {
+      "WebDriver (New)": {
+        "value": "missing (passed)",
+        "pass": true
+      },
+      "WebDriver Advanced": {
+        "value": "passed",
+        "pass": true
+      },
+      "Plugins Length (Old)": {
+        "value": "5",
+        "pass": true
+      },
+      "Plugins is of type PluginArray": {
+        "value": "passed",
+        "pass": true
+      },
+      "Languages (Old)": {
+        "value": "en-GB,en",
+        "pass": true
+      },
+      "WebGL Vendor": {
+        "value": "Google Inc. (NVIDIA)",
+        "pass": true
+      },
+      "HEADCHR_PLUGINS": {
+        "value": "ok",
+        "pass": true
+      },
+      "navigator.plugins": {
+        "value": "{\"0\":{\"0\":{},\"1\":{}},\"1\":{\"0\":{},\"1\":{}},\"2\":{\"0\":{},\"1\":{}},\"3\":{\"0\":{},\"1\":{}},\"4\":{\"0\":{},\"1\":{}}}",
+        "pass": true
+      }
+    },
+    "amiunique": {
+      "swiftshader": false,
+      "headless_hint": false,
+      "sniffed": "my fingerprint\nmy extension\nglobal statistics\nsurvey\nblog\nuseful links\nlanguage\ncontribute to amiunique research\n\nhelp us better understand device fingerprinting across platforms! install the amiunique android app to scan your mobile device fingerprint, and keep your chrome extension up to date to contribute your latest browser fingerprint.\n\namiunique android app \namiunique chrome extension \n404\np"
+    },
+    "error": null
+  },
+  {
+    "uuid": "35bc7c9bbf1147e6be67214b36121df2",
+    "checks": {
+      "WebDriver (New)": {
+        "value": "missing (passed)",
+        "pass": true
+      },
+      "WebDriver Advanced": {
+        "value": "passed",
+        "pass": true
+      },
+      "Plugins Length (Old)": {
+        "value": "5",
+        "pass": true
+      },
+      "Plugins is of type PluginArray": {
+        "value": "passed",
+        "pass": true
+      },
+      "Languages (Old)": {
+        "value": "en-GB,en",
+        "pass": true
+      },
+      "WebGL Vendor": {
+        "value": "Google Inc. (NVIDIA)",
+        "pass": true
+      },
+      "HEADCHR_PLUGINS": {
+        "value": "ok",
+        "pass": true
+      },
+      "navigator.plugins": {
+        "value": "{\"0\":{\"0\":{},\"1\":{}},\"1\":{\"0\":{},\"1\":{}},\"2\":{\"0\":{},\"1\":{}},\"3\":{\"0\":{},\"1\":{}},\"4\":{\"0\":{},\"1\":{}}}",
+        "pass": true
+      }
+    },
+    "amiunique": {
+      "swiftshader": false,
+      "headless_hint": false,
+      "sniffed": "language\ncontribute to amiunique research\n\nhelp us better understand device fingerprinting across platforms! install the amiunique android app to scan your mobile device fingerprint, and keep your chrome extension up to date to contribute your latest browser fingerprint.\n\namiunique android app \namiunique chrome extension \n404\npage not found\nhome page\nfingerprint\nhistory\nstatistics\nfaq ?\n\nthis webs"
+    },
+    "error": null
   }
 ]

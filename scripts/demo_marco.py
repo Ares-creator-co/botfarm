@@ -1,4 +1,7 @@
 import asyncio
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from octo_session import OctoSession
 
 TEXT = "honestly this beats a night in town. did they do the flying displays or was it just everyone staring at owls getting emotional?"

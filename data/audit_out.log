@@ -1,0 +1,35 @@
+auditing 4efa3b5fd67d ...
+auditing f399774fddeb ...
+auditing 35bc7c9bbf11 ...
+
+PROFILE          RESULT FAILING INDICATORS
+----------------------------------------------------------------------
+4efa3b5fd67d4f   PASS   -
+    WebDriver (New)              missing (passed)                 ok
+    WebDriver Advanced           passed                           ok
+    Plugins Length (Old)         5                                ok
+    Plugins is of type PluginArray passed                           ok
+    Languages (Old)              en-GB,en                         ok
+    WebGL Vendor                 Google Inc. (NVIDIA)             ok
+    HEADCHR_PLUGINS              ok                               ok
+    navigator.plugins            {"0":{"0":{},"1":{}},"1":{"0":   ok
+f399774fddeb47   PASS   -
+    WebDriver (New)              missing (passed)                 ok
+    WebDriver Advanced           passed                           ok
+    Plugins Length (Old)         5                                ok
+    Plugins is of type PluginArray passed                           ok
+    Languages (Old)              en-GB,en                         ok
+    WebGL Vendor                 Google Inc. (NVIDIA)             ok
+    HEADCHR_PLUGINS              ok                               ok
+    navigator.plugins            {"0":{"0":{},"1":{}},"1":{"0":   ok
+35bc7c9bbf1147   PASS   -
+    WebDriver (New)              missing (passed)                 ok
+    WebDriver Advanced           passed                           ok
+    Plugins Length (Old)         5                                ok
+    Plugins is of type PluginArray passed                           ok
+    Languages (Old)              en-GB,en                         ok
+    WebGL Vendor                 Google Inc. (NVIDIA)             ok
+    HEADCHR_PLUGINS              ok                               ok
+    navigator.plugins            {"0":{"0":{},"1":{}},"1":{"0":   ok
+
+saved -> /Users/arishughes/botfarm/data/fingerprint_audit.json
