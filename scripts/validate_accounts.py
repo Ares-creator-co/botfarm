@@ -15,6 +15,7 @@ from accounts import Account, imap_check, load_accounts, parse_accounts
 import captcha as captcha_mod
 from bots.gmail_bot import GmailBot
 from bots.reddit_bot import RedditBot
+from bots.youtube_bot import YouTubeBot
 from bots.base import NeedsLogin
 from config import DATA_DIR, settings
 from personas import Persona
@@ -258,9 +259,35 @@ async def validate_gmail_imap(acct: Account) -> dict:
             "source": "imap", "timestamp": datetime.now(timezone.utc).isoformat()}
 
 
+async def validate_youtube_gmail(acct: Account, uuid: str) -> dict:
+    """Gmail accounts are Google SSO — check youtube.com signed-in state
+    through a real Octo profile and record the result."""
+    bot = YouTubeBot(make_persona(), uuid, username=acct.email)
+    detail = ""
+    logged_in = False
+    try:
+        async with bot.session() as ses:
+            ctx = await ses.new_context()
+            page = await ctx.new_page()
+            try:
+                result = await bot.check_youtube_via_google(page)
+                logged_in = result["logged_in"]
+                detail = result.get("email") or ("signed in" if logged_in else "not signed in")
+            finally:
+                try:
+                    await ctx.close()
+                except Exception:
+                    pass
+    except Exception as exc:
+        detail = f"error: {exc}"
+    return {"email": acct.email, "platform": "youtube", "ok": logged_in,
+            "detail": f"youtube-via-google: {detail}",
+            "timestamp": datetime.now(timezone.utc).isoformat()}
+
+
 async def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--platform", choices=["gmail", "reddit"])
+    ap.add_argument("--platform", choices=["gmail", "reddit", "youtube"])
     ap.add_argument("--limit", type=int, default=None)
     ap.add_argument("--imap", action="store_true", help="validate gmail via IMAP app password")
     ap.add_argument("--solve-captcha", dest="solve_captcha", action="store_true", default=None,
@@ -274,7 +301,8 @@ async def main() -> None:
     if args.imap and not args.platform:
         args.platform = "gmail"
 
-    accounts = load_input(args.platform, args.limit)
+    accounts = load_input("gmail" if args.platform == "youtube" else args.platform,
+                          args.limit)
     if args.dry:
         print(f"dry run: parsed {len(accounts)} account(s)"
               + (" (imap mode)" if args.imap else ""))
@@ -283,7 +311,8 @@ async def main() -> None:
                   + (f" imap_pass={'*' * min(len(a.imap_pass), 6)}" if a.imap_pass else "")
                   + (f" extra={a.extra}" if a.extra else ""))
         print(f"platforms: gmail={sum(1 for a in accounts if a.platform == 'gmail')} "
-              f"reddit={sum(1 for a in accounts if a.platform == 'reddit')}")
+              f"reddit={sum(1 for a in accounts if a.platform == 'reddit')} "
+              f"youtube={sum(1 for a in accounts if a.platform == 'youtube')}")
         return
 
     rng = random.Random()
@@ -303,8 +332,11 @@ async def main() -> None:
         for attempt in range(1, attempts + 1):
             try:
                 if acct.platform == "gmail":
-                    result = await validate_gmail_imap(acct) if args.imap else \
-                        await validate_gmail(acct, uuid, solve_captcha=args.solve_captcha)
+                    if args.platform == "youtube":
+                        result = await validate_youtube_gmail(acct, uuid)
+                    else:
+                        result = await validate_gmail_imap(acct) if args.imap else \
+                            await validate_gmail(acct, uuid, solve_captcha=args.solve_captcha)
                 elif acct.platform == "reddit":
                     result = await validate_reddit(acct, uuid)
                 else:

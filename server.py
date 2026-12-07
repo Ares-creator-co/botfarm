@@ -1,8 +1,12 @@
 from __future__ import annotations
 
 import asyncio
+import base64
 import json
+import re
+import time
 from dataclasses import asdict
+from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
@@ -11,13 +15,16 @@ from fastapi.responses import FileResponse
 from pydantic import BaseModel, Field
 
 from accounts import accounts_summary, merge_accounts, parse_accounts, validate_accounts
-from campaign import Campaign, create_campaign, load_campaigns, progress
-from config import settings
-from farm import ProfileRecord, load_profile_registry, run_bot_task
+from campaign import Campaign, checks, create_campaign, get_campaign, load_campaigns, \
+    next_due_task, progress, update_campaign
+from config import settings, DATA_DIR
+from farm import ProfileRecord, load_profile_registry, log_action, run_bot_task
 from personas import load_or_create_personas
 
 BASE_DIR = Path(__file__).resolve().parent
 WEB_DIR = BASE_DIR / "web"
+FARM_LOG = DATA_DIR / "farm.log"
+SHOTS_DIR = DATA_DIR / "shots"
 
 app = FastAPI(title="botfarm", version="0.2.0",
               telemetry={"logs": False, "tracing": False, "metrics": False})
@@ -30,6 +37,7 @@ class CampaignSpec(BaseModel):
     platforms: list[str] = Field(default_factory=lambda: ["reddit"])
     posts_per_bot: int = Field(default=3, gt=0, le=50)
     days: int = Field(default=7, gt=0, le=90)
+    target_urls: list[str] = Field(default_factory=list)
 
 
 class AccountsImport(BaseModel):
@@ -50,7 +58,8 @@ def index() -> FileResponse:
 def post_campaign(spec: CampaignSpec) -> dict[str, Any]:
     try:
         campaign = create_campaign(spec.prompt, spec.target_company, spec.stance,
-                                   spec.platforms, spec.posts_per_bot, spec.days)
+                                   spec.platforms, spec.posts_per_bot, spec.days,
+                                   target_urls=spec.target_urls)
     except ValueError as exc:
         raise HTTPException(status_code=422, detail=str(exc)) from exc
     return _campaign_view(campaign)
@@ -212,6 +221,290 @@ def get_status() -> dict[str, Any]:
         "campaigns": len(campaigns),
         "llm_provider": settings.llm_provider,
     }
+
+
+STRUCT_LINE_RE = re.compile(
+    r"^(\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z) \| bot=(.*?) persona=(.*?) action=(\S+) "
+    r"target=(.*?) result=(\S+)(?: detail=(.*))?$")
+LEGACY_LINE_RE = re.compile(
+    r"^(\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}),\d+ (\w+) (\w+) (.*)$")
+
+
+def _ts_to_epoch(ts: str) -> float:
+    try:
+        if ts.endswith("Z"):
+            return datetime.fromisoformat(ts[:-1]).replace(tzinfo=timezone.utc).timestamp()
+        return datetime.fromisoformat(ts).timestamp()
+    except ValueError:
+        return 0.0
+
+
+def _identity_maps() -> tuple[dict[str, str], dict[str, str]]:
+    email_to_label: dict[str, str] = {}
+    persona_id_to_name: dict[str, str] = {}
+    try:
+        for p in load_profile_registry():
+            if p.email:
+                email_to_label[p.email.lower()] = p.label
+    except Exception:
+        pass
+    try:
+        personas_path = DATA_DIR / "personas.json"
+        if personas_path.exists():
+            for pe in json.loads(personas_path.read_text()):
+                persona_id_to_name[pe.get("id", "")] = pe.get("name", "")
+    except Exception:
+        pass
+    return email_to_label, persona_id_to_name
+
+
+def _parse_farm_log(limit: int = 400) -> list[dict[str, Any]]:
+    if not FARM_LOG.exists():
+        return []
+    email_to_label, pid_to_name = _identity_maps()
+    events: list[dict[str, Any]] = []
+    try:
+        lines = FARM_LOG.read_text(errors="replace").strip().splitlines()[-limit:]
+    except OSError:
+        return []
+    for line in lines:
+        m = STRUCT_LINE_RE.match(line.strip())
+        if m:
+            events.append({
+                "ts": _ts_to_epoch(m.group(1)), "source": "farm",
+                "bot": email_to_label.get(m.group(2).lower(), m.group(2)),
+                "persona": m.group(3), "action": m.group(4),
+                "target": m.group(5), "result": m.group(6),
+                "detail": (m.group(7) or "").strip(),
+            })
+            continue
+        m = LEGACY_LINE_RE.match(line.strip())
+        if m:
+            body = m.group(4)
+            tm = re.search(r"task=(\w+)", body)
+            result = "ok" if "PASS" in body else ("fail" if "FAIL" in body else "")
+            if not tm or not result:
+                continue
+            pid = re.search(r"(\S+) task=", body)
+            events.append({
+                "ts": _ts_to_epoch(m.group(1)), "source": "farm",
+                "bot": pid.group(1) if pid else "-",
+                "persona": pid_to_name.get(pid.group(1), "") if pid else "",
+                "action": tm.group(1), "target": "-", "result": result, "detail": body,
+            })
+    return events
+
+
+def _warmup_events() -> list[dict[str, Any]]:
+    path = DATA_DIR / "warmup.json"
+    if not path.exists():
+        return []
+    events: list[dict[str, Any]] = []
+    try:
+        state = json.loads(path.read_text())
+    except Exception:
+        return []
+    for uuid, st in state.items():
+        for h in st.get("history", [])[-15:]:
+            event = h.get("event", "")
+            result = "ok" if event.startswith("ok") else ("fail" if event.startswith("fail") else "info")
+            events.append({
+                "ts": float(h.get("ts", 0)), "source": "warmup", "bot": uuid[:8],
+                "persona": st.get("persona", ""), "action": event.split(":", 1)[-1],
+                "target": "-", "result": result, "detail": h.get("detail", ""),
+            })
+    return events
+
+
+def _validation_events() -> list[dict[str, Any]]:
+    path = DATA_DIR / "validation_results.json"
+    if not path.exists():
+        return []
+    try:
+        entries = json.loads(path.read_text())
+    except Exception:
+        return []
+    out: list[dict[str, Any]] = []
+    for e in entries[-30:]:
+        ts = _ts_to_epoch(str(e.get("timestamp", "")))
+        out.append({
+            "ts": ts, "source": "validation", "bot": e.get("email", ""),
+            "persona": "", "action": f"{e.get('platform', '')} validation",
+            "target": e.get("platform", ""), "result": "ok" if e.get("ok") else "fail",
+            "detail": str(e.get("detail", ""))[:160],
+        })
+    return out
+
+
+def _campaign_events() -> list[dict[str, Any]]:
+    events: list[dict[str, Any]] = []
+    try:
+        campaigns = load_campaigns()
+    except Exception:
+        return []
+    for c in campaigns:
+        done = [t for t in c.tasks if t.get("done")]
+        for t in done[-10:]:
+            events.append({
+                "ts": float(t.get("scheduled_at", 0)), "source": "campaign",
+                "bot": t.get("bot_id", "")[:8], "persona": "",
+                "action": t.get("action", "task"),
+                "target": t.get("subreddit") or t.get("target_url") or c.target_company,
+                "result": "ok", "detail": f"campaign {c.id}",
+            })
+    return events
+
+
+@app.get("/api/live")
+def get_live() -> dict[str, Any]:
+    events = (_parse_farm_log() + _warmup_events() + _validation_events()
+              + _campaign_events())
+    events.sort(key=lambda e: e["ts"], reverse=True)
+    active: list[str] = []
+    try:
+        from octo_client import OctoLocalClient
+        active = [p.get("uuid", "") for p in OctoLocalClient().active_profiles()
+                  if p.get("uuid")]
+    except Exception:
+        pass
+    warm = {}
+    try:
+        import warmup
+        for p in load_profile_registry():
+            st = warmup.get_warm_state(p.uuid)
+            warm[p.uuid] = {"stage": st["stage"], "day": st["day"], "warm": st["warm"]}
+    except Exception:
+        pass
+    return {"events": events[:50], "active_profiles": active, "warm_state": warm}
+
+
+@app.get("/api/stats")
+def get_stats() -> dict[str, Any]:
+    events = _parse_farm_log(limit=1000)
+    now = time.time()
+    day_start = now - (now % 86400) - _tz_offset()
+    today = [e for e in events if e["ts"] >= day_start]
+    posts_today = sum(1 for e in today
+                      if e["action"] in ("comment", "post", "review") and e["result"] == "ok")
+    judged = [e for e in events if e["result"] in ("ok", "fail")]
+    ok_n = sum(1 for e in judged if e["result"] == "ok")
+    active = 0
+    try:
+        from octo_client import OctoLocalClient
+        active = len(OctoLocalClient().active_profiles())
+    except Exception:
+        pass
+    warm_count = 0
+    try:
+        import warmup
+        warm_count = sum(1 for p in load_profile_registry()
+                         if warmup.get_warm_state(p.uuid)["warm"])
+    except Exception:
+        pass
+    campaigns = load_campaigns()
+    running = sum(1 for c in campaigns
+                  if c.status not in ("completed", "paused")
+                  and any(not t.get("done") for t in c.tasks))
+    return {
+        "bots_total": len(load_profile_registry()),
+        "bots_active": active,
+        "warm_count": warm_count,
+        "actions_today": len(today),
+        "posts_today": posts_today,
+        "campaigns_running": running,
+        "success_rate": round(100 * ok_n / len(judged), 1) if judged else None,
+    }
+
+
+def _tz_offset() -> float:
+    off = datetime.now().astimezone().utcoffset()
+    return off.total_seconds() if off else 0.0
+
+
+@app.post("/api/campaign/{campaign_id}/run_one")
+def post_run_one(campaign_id: str) -> dict[str, Any]:
+    campaign = get_campaign(campaign_id)
+    if campaign is None:
+        raise HTTPException(status_code=404, detail=f"campaign {campaign_id} not found")
+    task = next_due_task(campaign)
+    if task is None:
+        pending = sorted((t for t in campaign.tasks if not t.get("done")),
+                         key=lambda t: t["scheduled_at"])
+        task = pending[0] if pending else None
+    if task is None:
+        return {"ok": False, "detail": "no pending tasks in campaign"}
+    violations = checks(campaign, task)
+    if violations:
+        return {"ok": False, "skipped": True, "task_id": task["task_id"],
+                "violations": violations,
+                "detail": "pacing rules blocked execution: " + ", ".join(violations)}
+    profiles = load_profile_registry()
+    idx = next((i for i, p in enumerate(profiles) if p.uuid == task.get("bot_id")), None)
+    if idx is None:
+        return {"ok": False, "detail": f"bot {task.get('bot_id')} not in registry"}
+    personas = load_or_create_personas(count=max(1, len(profiles)))
+    persona = personas[idx] if idx < len(personas) else None
+    if persona is None:
+        return {"ok": False, "detail": "no persona available for bot"}
+
+    from bots.reddit_bot import RedditBot
+    from farm import execute_campaign_task
+    bot = RedditBot(persona, profiles[idx].uuid, username=profiles[idx].email)
+    try:
+        result = asyncio.run(asyncio.wait_for(
+            execute_campaign_task(bot, task, campaign), timeout=120))
+    except asyncio.TimeoutError:
+        result = {"ok": False, "detail": "timed out after 120s"}
+    except Exception as exc:
+        result = {"ok": False, "detail": f"{type(exc).__name__}: {exc}"[:300]}
+    if result.get("ok"):
+        task["done"] = True
+        task["done_at"] = time.time()
+        if task.get("action") == "post" and result.get("url"):
+            task["permalink"] = result["url"]
+        update_campaign(campaign)
+    return {"task_id": task["task_id"], "action": task.get("action"),
+            "bot": profiles[idx].label, "persona": persona.name, **result}
+
+
+_ROLE_HOMES = {"reddit": "https://old.reddit.com", "gmail": "https://mail.google.com",
+               "trustpilot": "https://uk.trustpilot.com", "google": "https://www.google.com"}
+
+
+@app.get("/api/bots/{uuid}/screenshot")
+async def get_bot_screenshot(uuid: str) -> dict[str, Any]:
+    profiles = {p.uuid: p for p in load_profile_registry()}
+    if uuid not in profiles:
+        raise HTTPException(status_code=404, detail=f"profile {uuid} not in registry")
+    SHOTS_DIR.mkdir(exist_ok=True)
+    path = SHOTS_DIR / f"{uuid}.png"
+    if path.exists() and time.time() - path.stat().st_mtime < 60:
+        return _shot_payload(path)
+    idx = list(profiles).index(uuid)
+    role = ["reddit", "gmail", "trustpilot", "google"][idx % 4]
+    from octo_session import OctoSession
+    try:
+        async with OctoSession(uuid, keep_running=True) as ses:
+            page = await ses.new_page()
+            try:
+                await page.goto(_ROLE_HOMES[role], wait_until="domcontentloaded",
+                                timeout=60000)
+                await asyncio.sleep(3.0)
+                await page.screenshot(path=str(path))
+            finally:
+                try:
+                    await page.close()
+                except Exception:
+                    pass
+    except Exception as exc:
+        raise HTTPException(status_code=503,
+                            detail=f"profile not startable: {str(exc)[:200]}") from exc
+    return _shot_payload(path)
+
+
+def _shot_payload(path: Path) -> dict[str, Any]:
+    return {"path": str(path), "b64": base64.b64encode(path.read_bytes()).decode(),
+            "taken_at": path.stat().st_mtime}
 
 
 def main() -> None:

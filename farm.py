@@ -5,6 +5,7 @@ import asyncio
 import json
 import logging
 import random
+import time
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Awaitable, Callable
@@ -41,6 +42,23 @@ def load_profile_registry(path: Path | None = None) -> list[ProfileRecord]:
                           note=p.get("note", ""), email=p.get("email")) for p in raw]
 
 
+def log_action(bot: str, persona: str, action: str, target: str, result: str,
+               detail: str = "") -> None:
+    """Append one structured single-line event to data/farm.log for /api/live."""
+    ts = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+    line = (f"{ts} | bot={bot or '-'} persona={persona or '-'} action={action} "
+            f"target={target or '-'} result={result} detail={(detail or '')[:200]}")
+    try:
+        with FARM_LOG.open("a", encoding="utf-8") as f:
+            f.write(line + "\n")
+    except OSError:
+        pass
+
+
+def bot_label(bot: Any) -> str:
+    return getattr(bot, "username", None) or getattr(bot, "profile_uuid", "-")[:8]
+
+
 def build_bots(personas: list[Persona], profiles: list[ProfileRecord]) -> list[Any]:
     bot_classes = [RedditBot, GmailBot, TrustpilotBot, GoogleReviewBot]
     bots = []
@@ -71,9 +89,13 @@ async def _queue_loop(queue: asyncio.Queue, worker_id: int, sem: asyncio.Semapho
                 log.info("worker%d running %s task=%s", worker_id, bot.persona.id, task_name)
                 await run_bot_task(bot.profile_uuid, coro_fn)
                 log.info("worker%d done %s task=%s", worker_id, bot.persona.id, task_name)
+                log_action(bot_label(bot), bot.persona.name, task_name, "-",
+                           "ok", "worker task complete")
             except Exception as exc:
                 log.exception("worker%d bot %s task=%s failed: %s",
                               worker_id, bot.persona.id, task_name, exc)
+                log_action(bot_label(bot), bot.persona.name, task_name, "-",
+                           "fail", f"{type(exc).__name__}: {exc}")
         queue.task_done()
 
 
@@ -120,8 +142,11 @@ async def run(run_once: bool = False, max_bots: int | None = None,
             try:
                 await run_bot_task(bot.profile_uuid, fn)
                 log.info("PASS %s task=%s", bot.persona.id, name)
+                log_action(bot_label(bot), bot.persona.name, name, "-", "ok", "pass")
             except Exception as exc:
                 log.error("FAIL %s task=%s: %s", bot.persona.id, name, exc)
+                log_action(bot_label(bot), bot.persona.name, name, "-", "fail",
+                           f"{type(exc).__name__}: {exc}")
         return
 
     queue: asyncio.Queue = asyncio.Queue()
@@ -186,3 +211,99 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+
+
+async def _pick_reddit_thread(bot: Any, subreddit: str) -> str | None:
+    rb = bot if isinstance(bot, RedditBot) else RedditBot(bot.persona, bot.profile_uuid,
+                                                          username=bot.username)
+    async with rb.page(keep_running=True) as page:
+        await page.goto(f"https://old.reddit.com/r/{subreddit}/new/",
+                        wait_until="domcontentloaded", timeout=60000)
+        await bot.human_pause_long()
+        links = await page.query_selector_all("a.comments")
+        for link in links[:10]:
+            href = await link.get_attribute("href")
+            if href:
+                return href
+    return None
+
+
+async def _execute_campaign_task_inner(bot: Any, task: dict[str, Any],
+                                       campaign: Any) -> dict[str, Any]:
+    from llm import compose
+
+    action = task.get("action")
+    platform = task.get("platform", "reddit")
+    persona = bot.persona
+    topic = campaign.target_company or campaign.prompt or "everyday UK life"
+    if platform == "reddit":
+        rb = bot if isinstance(bot, RedditBot) else RedditBot(bot.persona, bot.profile_uuid,
+                                                              username=bot.username)
+        if action == "post":
+            title = compose(persona, f"a natural reddit post title about {topic}",
+                            kind="post title", stance=task.get("stance", "neutral"),
+                            extra=f"for r/{task.get('subreddit', 'AskUK')}")
+            body = compose(persona, topic, kind="post", stance=task.get("stance", "neutral"),
+                           extra=f"for r/{task.get('subreddit', 'AskUK')}")
+            return await rb.run_task(lambda p: rb.create_post(p, task.get("subreddit", "AskUK"),
+                                                              title, body))
+        if action == "comment":
+            opener = next((t for t in campaign.tasks
+                           if t["task_id"] == task.get("reply_to_task")), None)
+            permalink = (opener or {}).get("permalink")
+            if not permalink:
+                permalink = await _pick_reddit_thread(rb, task.get("subreddit", "AskUK"))
+            if not permalink:
+                return {"ok": False, "detail": "no thread found to comment on"}
+            text = compose(persona, topic, kind="comment", stance=task.get("stance", "neutral"))
+            return await rb.run_task(lambda p: rb.post_comment(p, permalink, text))
+        return {"ok": False, "detail": f"unsupported reddit action {action}"}
+    if platform == "trustpilot":
+        from bots.trustpilot_bot import TrustpilotBot
+        tp = bot if isinstance(bot, TrustpilotBot) else TrustpilotBot(persona, bot.profile_uuid,
+                                                                      username=bot.username)
+        text = compose(persona, f"a {task.get('stance', 'neutral')} review of {topic}",
+                       kind="review", stance=task.get("stance", "neutral"))
+        return await tp.run_task(lambda p: tp.write_review(p, campaign.target_company,
+                                                           rating=5 if task.get("stance") != "trash" else 2,
+                                                           text=text))
+    if platform == "google":
+        from bots.google_review_bot import GoogleReviewBot
+        gb = bot if isinstance(bot, GoogleReviewBot) else GoogleReviewBot(persona, bot.profile_uuid,
+                                                                          username=bot.username)
+        text = compose(persona, f"a {task.get('stance', 'neutral')} review of {topic}",
+                       kind="review", stance=task.get("stance", "neutral"))
+        return await gb.run_task(lambda p: gb.write_review(p, campaign.target_company,
+                                                           rating=5 if task.get("stance") != "trash" else 2,
+                                                           text=text))
+    if platform in ("instagram", "tiktok", "youtube"):
+        cls = {"instagram": ("bots.instagram_bot", "InstagramBot"),
+               "tiktok": ("bots.tiktok_bot", "TikTokBot"),
+               "youtube": ("bots.youtube_bot", "YouTubeBot")}[platform]
+        import importlib
+        mod = importlib.import_module(cls[0])
+        pb = getattr(mod, cls[1])(persona, bot.profile_uuid, username=bot.username)
+        if action == "comment" and task.get("target_url"):
+            text = compose(persona, topic, kind="comment", stance=task.get("stance", "neutral"))
+            return await pb.run_task(lambda p: pb.post_comment(p, task["target_url"], text))
+        if action == "follow" and task.get("target_url"):
+            return await pb.run_task(lambda p: pb.follow(p, task["target_url"]))
+        if action == "like" and task.get("target_url"):
+            fn = pb.like_post if platform == "instagram" else pb.like_video
+            return await pb.run_task(lambda p: fn(p, task["target_url"]))
+        return {"ok": False, "detail": f"missing target_url for {platform} {action}"}
+    return {"ok": False, "detail": f"unsupported platform {platform}"}
+
+
+async def execute_campaign_task(bot: Any, task: dict[str, Any], campaign: Any) -> dict[str, Any]:
+    """Run one campaign task through the bot's real profile, log it in the
+    structured farm.log format, and return {ok, detail, ...}."""
+    target = task.get("subreddit") or task.get("target_url") or campaign.target_company or "-"
+    try:
+        result = await _execute_campaign_task_inner(bot, task, campaign)
+    except Exception as exc:
+        result = {"ok": False, "detail": f"{type(exc).__name__}: {exc}"[:300]}
+    result.setdefault("ok", False)
+    log_action(bot_label(bot), bot.persona.name, task.get("action", "task"), target,
+               "ok" if result["ok"] else "fail", result.get("detail", ""))
+    return result

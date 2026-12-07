@@ -27,6 +27,7 @@ class Campaign:
     platforms: list[str] = field(default_factory=lambda: ["reddit"])
     posts_per_bot: int = 3
     days: int = 7
+    target_urls: list[str] = field(default_factory=list)
     status: str = "planned"
     created_at: float = field(default_factory=time.time)
     tasks: list[dict[str, Any]] = field(default_factory=list)
@@ -266,6 +267,40 @@ def _expand_generic(campaign: Campaign, bot_ids: list[str], platform: str,
     return tasks
 
 
+def _expand_social(campaign: Campaign, bot_ids: list[str], platform: str,
+                   rng: random.Random) -> list[dict[str, Any]]:
+    """instagram/tiktok/youtube: follow/like/comment task types with caps.
+    Comments need a target URL (from campaign.target_urls)."""
+    tasks: list[dict[str, Any]] = []
+    span = campaign.days * 86400.0
+    urls = list(campaign.target_urls)
+    for bot_idx, bot in enumerate(bot_ids):
+        comments = min(campaign.posts_per_bot, len(urls))
+        actions: list[str] = ["comment"] * comments
+        while len(actions) < campaign.posts_per_bot:
+            actions.append(rng.choice(["follow", "like"]))
+        rng.shuffle(actions)
+        used_urls: set[str] = set()
+        for p, action in enumerate(actions):
+            when = campaign.created_at + rng.uniform(0, span)
+            task: dict[str, Any] = {
+                "task_id": f"{campaign.id}_{platform[:3]}{bot_idx:03d}_{p:03d}",
+                "platform": platform,
+                "bot_id": bot,
+                "action": action,
+                "stance": campaign.stance,
+                "scheduled_at": when,
+                "done": False,
+            }
+            if action == "comment":
+                avail = [u for u in urls if u not in used_urls] or urls
+                url = rng.choice(avail)
+                used_urls.add(url)
+                task["target_url"] = url
+            tasks.append(task)
+    return tasks
+
+
 def expand_campaign(campaign: Campaign, bot_ids: list[str],
                     rng: random.Random | None = None) -> Campaign:
     rng = rng or random.Random(campaign.id)
@@ -273,6 +308,8 @@ def expand_campaign(campaign: Campaign, bot_ids: list[str],
     for platform in campaign.platforms:
         if platform == "reddit":
             tasks.extend(_expand_reddit(campaign, bot_ids, rng))
+        elif platform in ("instagram", "tiktok", "youtube"):
+            tasks.extend(_expand_social(campaign, bot_ids, platform, rng))
         else:
             tasks.extend(_expand_generic(campaign, bot_ids, platform, rng))
     tasks.sort(key=lambda t: t["scheduled_at"])
@@ -283,7 +320,8 @@ def expand_campaign(campaign: Campaign, bot_ids: list[str],
 
 def create_campaign(prompt: str, target_company: str, stance: str,
                     platforms: list[str], posts_per_bot: int, days: int,
-                    bot_ids: list[str] | None = None) -> Campaign:
+                    bot_ids: list[str] | None = None,
+                    target_urls: list[str] | None = None) -> Campaign:
     if stance not in VALID_STANCES:
         raise ValueError(f"stance must be one of {VALID_STANCES}, got {stance}")
     if not platforms:
@@ -296,6 +334,7 @@ def create_campaign(prompt: str, target_company: str, stance: str,
         platforms=platforms,
         posts_per_bot=posts_per_bot,
         days=days,
+        target_urls=[u.strip() for u in (target_urls or []) if u.strip()],
     )
     if not bot_ids:
         from farm import load_profile_registry

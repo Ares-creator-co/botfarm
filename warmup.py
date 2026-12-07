@@ -10,7 +10,10 @@ from typing import Any
 
 from bots.base import BaseBot
 from bots.gmail_bot import GmailBot
+from bots.instagram_bot import InstagramBot
 from bots.reddit_bot import RedditBot
+from bots.tiktok_bot import TikTokBot
+from bots.youtube_bot import YouTubeBot
 from accounts import imap_check, imap_daily_touch, load_accounts
 from config import DATA_DIR, settings
 from farm import load_profile_registry
@@ -123,15 +126,35 @@ class WarmupPlanner:
     def _actions_for_stage(self, stage: str, persona: Persona) -> list[str]:
         if stage == "settle":
             acts = ["gmail_login_check", "gmail_read_mail", "light_browse"]
+            if self.rng.random() < 0.4:
+                acts.append("instagram_browse")
+            if self.rng.random() < 0.4:
+                acts.append("tiktok_watch")
+            if self.rng.random() < 0.5:
+                acts.append("youtube_watch")
         elif stage == "seed":
             acts = ["gmail_activity", "reddit_browse"]
             if self.rng.random() < 0.7:
                 acts.append("reddit_upvote")
+            if self.rng.random() < 0.5:
+                acts.append("instagram_like")
+            if self.rng.random() < 0.5:
+                acts.append("tiktok_like")
+            if self.rng.random() < 0.5:
+                acts.append("youtube_like")
         elif stage == "soft":
             acts = ["reddit_browse"]
             if self.rng.random() < 0.8:
                 acts.append("reddit_comment")
             acts.append("gmail_soft")
+            if self.rng.random() < 0.6:
+                acts.append("instagram_follow")
+            if self.rng.random() < 0.2:
+                acts.append("instagram_comment")
+            if self.rng.random() < 0.6:
+                acts.append("tiktok_follow")
+            if self.rng.random() < 0.6:
+                acts.append("youtube_subscribe")
         else:
             acts = []
         return acts
@@ -167,7 +190,8 @@ class WarmupPlanner:
                         continue
                     mode = settings.gmail_mode if act.startswith("gmail") else "browser"
                     tasks.append({"uuid": uuid, "persona_id": persona.id, "action": act,
-                                  "mode": mode, "day": day, "window": w_idx, "key": key,
+                                  "mode": mode, "platform": _platform_for_action(act),
+                                  "day": day, "window": w_idx, "key": key,
                                   "scheduled_at": due_at, "stage": stage})
         tasks.sort(key=lambda t: t["scheduled_at"])
         return tasks
@@ -334,6 +358,142 @@ async def _reddit_comment(bot: RedditBot, page: Page) -> str:
     return f"r/{sub}:{result['status']}"
 
 
+async def _instagram_browse(bot: InstagramBot, page: Page) -> str:
+    await bot.ensure_logged_in(page)
+    await page.goto("https://www.instagram.com/explore/", wait_until="domcontentloaded",
+                    timeout=60000)
+    await bot.human_pause_long()
+    await bot.random_scroll(page, times=bot.rng.randint(2, 4))
+    await bot.maybe_stumble(page, chance=0.4)
+    return "explored"
+
+
+async def _instagram_like(bot: InstagramBot, page: Page) -> str:
+    await bot.ensure_logged_in(page)
+    await page.goto("https://www.instagram.com/explore/", wait_until="domcontentloaded",
+                    timeout=60000)
+    await bot.human_pause_long()
+    cards = await page.query_selector_all("a[href*='/p/']")
+    if not cards:
+        return "no-posts"
+    target = bot.rng.choice(cards[:12])
+    href = await target.get_attribute("href")
+    result = await bot.like_post(page, f"https://www.instagram.com{href}" if href else
+                                 "https://www.instagram.com/explore/")
+    return result["status"]
+
+
+async def _instagram_follow(bot: InstagramBot, page: Page) -> str:
+    await bot.ensure_logged_in(page)
+    handle = bot.rng.choice(["NationalGridUK", "bbcweather", "uktripadvisor",
+                             "visitbritain", "pubandkitchen"])
+    result = await bot.follow(page, handle)
+    return f"{handle}:{result['status']}"
+
+
+async def _instagram_comment(bot: InstagramBot, page: Page) -> str:
+    await bot.ensure_logged_in(page)
+    await page.goto("https://www.instagram.com/explore/", wait_until="domcontentloaded",
+                    timeout=60000)
+    cards = await page.query_selector_all("a[href*='/p/']")
+    if not cards:
+        return "no-posts"
+    target = bot.rng.choice(cards[:10])
+    href = await target.get_attribute("href")
+    if not href:
+        return "no-href"
+    try:
+        result = await bot.post_comment(page, f"https://www.instagram.com{href}",
+                                        bot.rng.choice(GENERIC_COMMENTS))
+        return f"comment:{result['status']}"
+    except Exception as exc:
+        return f"comment-failed:{str(exc)[:80]}"
+
+
+async def _tiktok_watch(bot: TikTokBot, page: Page) -> str:
+    n = bot.rng.randint(2, 5)
+    result = await bot.watch_feed(page, n=n)
+    return f"watched={result['count']}"
+
+
+async def _tiktok_like(bot: TikTokBot, page: Page) -> str:
+    await bot.ensure_logged_in(page)
+    await bot.watch_feed(page, n=bot.rng.randint(1, 3))
+    btn = await page.query_selector("[data-e2e='like-button']")
+    if not btn:
+        return "like-button-not-found"
+    await btn.click(timeout=8000)
+    await asyncio.sleep(2.0)
+    return "liked"
+
+
+async def _tiktok_follow(bot: TikTokBot, page: Page) -> str:
+    await bot.ensure_logged_in(page)
+    await page.goto("https://www.tiktok.com/foryou", wait_until="domcontentloaded",
+                    timeout=60000)
+    await bot.human_pause_long()
+    link = await page.query_selector("a[href^='/@'] img")
+    if not link:
+        return "no-creators"
+    href = await (await page.query_selector("a[href^='/@']") or link).get_attribute("href")
+    if not href:
+        return "no-href"
+    result = await bot.follow(page, href)
+    return f"{href}:{result['status']}"
+
+
+async def _youtube_watch(bot: YouTubeBot, page: Page) -> str:
+    await page.goto("https://www.youtube.com", wait_until="domcontentloaded", timeout=60000)
+    await asyncio.sleep(4.0)
+    link = await page.query_selector("ytd-rich-item-renderer a#video-title-link, a#video-title")
+    if not link:
+        return "no-videos"
+    href = await link.get_attribute("href")
+    if not href:
+        return "no-href"
+    result = await bot.watch_video(page, f"https://www.youtube.com{href}",
+                                   seconds=bot.rng.randint(45, 150))
+    return f"watched {result['seconds']}s"
+
+
+async def _youtube_like(bot: YouTubeBot, page: Page) -> str:
+    try:
+        logged = await bot.check_youtube_via_google(page)
+    except Exception as exc:
+        return f"sso-failed:{str(exc)[:80]}"
+    if not logged["logged_in"]:
+        return "not-signed-in-via-google"
+    await page.goto("https://www.youtube.com", wait_until="domcontentloaded", timeout=60000)
+    link = await page.query_selector("ytd-rich-item-renderer a#video-title-link, a#video-title")
+    if not link:
+        return "no-videos"
+    href = await link.get_attribute("href")
+    if not href:
+        return "no-href"
+    result = await bot.like_video(page, f"https://www.youtube.com{href}")
+    return result["status"]
+
+
+async def _youtube_subscribe(bot: YouTubeBot, page: Page) -> str:
+    try:
+        logged = await bot.check_youtube_via_google(page)
+    except Exception as exc:
+        return f"sso-failed:{str(exc)[:80]}"
+    if not logged["logged_in"]:
+        return "not-signed-in-via-google"
+    await page.goto("https://www.youtube.com/feed/subscriptions", wait_until="domcontentloaded",
+                    timeout=60000)
+    await bot.human_pause_long()
+    channel = await page.query_selector("ytd-channel-renderer a#main-link, a[href^='/@']")
+    if not channel:
+        return "no-channels"
+    href = await channel.get_attribute("href")
+    if not href:
+        return "no-href"
+    result = await bot.subscribe(page, f"https://www.youtube.com{href}")
+    return f"{result['status']}"
+
+
 EXECUTORS = {
     "gmail_login_check": lambda bot, page: bot.check_login(page),
     "gmail_read_mail": _gmail_read_mail,
@@ -343,7 +503,29 @@ EXECUTORS = {
     "reddit_browse": _reddit_browse,
     "reddit_upvote": _reddit_upvote,
     "reddit_comment": _reddit_comment,
+    "instagram_browse": _instagram_browse,
+    "instagram_like": _instagram_like,
+    "instagram_follow": _instagram_follow,
+    "instagram_comment": _instagram_comment,
+    "tiktok_watch": _tiktok_watch,
+    "tiktok_like": _tiktok_like,
+    "tiktok_follow": _tiktok_follow,
+    "youtube_watch": _youtube_watch,
+    "youtube_like": _youtube_like,
+    "youtube_subscribe": _youtube_subscribe,
 }
+
+ACTION_PLATFORM = {
+    "instagram_browse": "instagram", "instagram_like": "instagram",
+    "instagram_follow": "instagram", "instagram_comment": "instagram",
+    "tiktok_watch": "tiktok", "tiktok_like": "tiktok", "tiktok_follow": "tiktok",
+    "youtube_watch": "youtube", "youtube_like": "youtube",
+    "youtube_subscribe": "youtube",
+}
+
+
+def _platform_for_action(act: str) -> str:
+    return ACTION_PLATFORM.get(act, "")
 
 
 _proxy_lock = asyncio.Lock()
@@ -372,11 +554,23 @@ def _run_gmail_imap(bot: BaseBot, action: str) -> str:
     return f"inbox subjects={len(subjects)}" + (f" last={subjects[-1][:40]!r}" if subjects else "")
 
 
+PLATFORM_BOT_TYPES = {
+    "instagram": InstagramBot,
+    "tiktok": TikTokBot,
+    "youtube": YouTubeBot,
+    "reddit": RedditBot,
+    "gmail": GmailBot,
+}
+
+
 async def execute_task(task: dict[str, Any], bot: BaseBot, *, dry: bool = False) -> dict[str, Any]:
     action = task["action"]
     fn = EXECUTORS.get(action)
     if fn is None:
         return {"ok": False, "detail": f"unknown action {action}"}
+    platform = task.get("platform") or _platform_for_action(action)
+    if platform and not isinstance(bot, PLATFORM_BOT_TYPES.get(platform, BaseBot)):
+        return {"ok": True, "detail": f"skip: bot is not a {platform} bot"}
     if dry:
         log.info("[dry] %s %s stage=%s day=%s mode=%s", bot.persona.id, action,
                  task["stage"], task["day"], task.get("mode", "browser"))
@@ -415,6 +609,10 @@ async def run_warmup_cycle(bots: list[Any], *, dry: bool = False) -> int:
         result = await execute_task(task, bot, dry=dry)
         planner.mark_done(task["uuid"], task, result["ok"], result.get("detail", ""))
         executed += 1
+        from farm import bot_label, log_action
+        log_action(bot_label(bot), bot.persona.name, task["action"],
+                   task.get("platform") or "-", "ok" if result["ok"] else "fail",
+                   result.get("detail", ""))
         log.info("warmup %s %s -> %s", task["uuid"][:8], task["action"], result.get("detail", ""))
         if not dry:
             await asyncio.sleep(random.uniform(20, 90))

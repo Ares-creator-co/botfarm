@@ -35,13 +35,14 @@ A "dead internet" style bot farm: aged Gmail + Reddit accounts operated through 
 - **Personas**: deterministic (seeded) fake humans with UK location, occupation, interests, tone and posting-schedule quirks; persisted to `data/personas.json`.
 - **LLM**: pluggable `llm.py` — OpenAI-compatible HTTP API or local Ollama, selected by env var.
 - **Bots**: each bot extends `BaseBot` (persona + profile uuid + session/page helpers, human-like typing/clicking/scrolling with 300-1500ms action jitter). Reddit uses old.reddit.com; Gmail reads inbox/verification codes; Trustpilot and Google Maps review flows are best-effort with per-step status reporting (`NeedsLogin` raised when a session isn't logged in and no creds exist).
+- **Instagram/TikTok/YouTube** (`bots/instagram_bot.py`, `bots/tiktok_bot.py`, `bots/youtube_bot.py`): Instagram handles login + "Save your login info"/notification popups, raises `NeedsVerification` (with the URL) on checkpoint challenges, and supports comment/follow/like/story-view. TikTok logs in via the username/email tab of the phone/QR login page, watches the For You feed with humanized dwell times, likes, follows and comments. YouTube relies on Google SSO (a signed-in Gmail session in the same Octo profile usually means youtube.com is signed in — see `check_youtube_via_google`) and supports watch (humanized play/pause/quality/comment-skim), like, subscribe and comment (if the account is eligible).
 - **Deployment**: designed for headless Docker on a Linux/Windows host (16GB VRAM / 64GB RAM / i9); development happens on macOS.
 
 ## Gmail via IMAP
 
 Gmail browser logins regularly hit reCAPTCHA, so Gmail validation and warm-up default to IMAP using the account's 16-character app password (stored in the `imap_pass` column, spaces stripped). No browser or Octo profile is needed for Gmail-only work.
 
-- Validation: `venv/bin/python scripts/validate_accounts.py --imap` checks every Gmail via `accounts.imap_check` (`imaplib.IMAP4_SSL`, `imap.gmail.com:993`) and records results with `"source": "imap"`. Browser mode remains for Reddit.
+- Validation: `venv/bin/python scripts/validate_accounts.py --imap` checks every Gmail via `accounts.imap_check` (`imaplib.IMAP4_SSL`, `imap.gmail.com:993`) and records results with `"source": "imap"`. Browser mode remains for Reddit. `--platform youtube` checks Gmail accounts for a Google SSO session on youtube.com via `check_youtube_via_google` through a real Octo profile.
 - Warm-up: `GMAIL_MODE` in config/`.env` defaults to `imap`. Gmail warm-up tasks are tagged with their mode; in `imap` mode a login check is `imap_check` and read/activity tasks are a read-only `imap_daily_touch` (select INBOX, fetch the last 3 subjects, no \\Seen changes). `GMAIL_MODE=browser` falls back to the Playwright Gmail flows.
 - AccsMarket `extra` (`rec_email|rec_pass|totp|codes`) is decoded by `accounts.parsed_extra`.
 
@@ -75,6 +76,8 @@ Stages (state machine driven by account age in days):
 | 8–13 | soft | first 1–2 short generic comments (AskReddit/AskUK via `reddit_bot.post_comment`), Gmail draft-to-self or open promotional mail |
 | 14+ | ready | `warm=True`, eligible for campaigns |
 
+Instagram/TikTok/YouTube warm-up tasks follow the same stages: settle = browse feed / watch For You / watch a video read-only; seed = like posts/videos + watch; soft = follow/subscribe, Instagram may post a generic comment at ~5% chance. Tasks carry a `platform` tag and the warmup executor routes them to the matching bot class (mismatched bot types are skipped and marked done).
+
 Rules enforced by the pipeline:
 - 2–4 randomized activity windows per day, drawn from the persona's `posting_hours` schedule quirk.
 - Tasks execute one at a time (proxy-lock + busy-uuid set), so two bots sharing a proxy are never active simultaneously.
@@ -97,7 +100,7 @@ Dashboard API: `GET /api/warmup` (per-bot warm state/progress) and `POST /api/wa
 `campaign.create_campaign()` expands a spec into a persisted task list in `data/campaigns.json`:
 - For **reddit**, it asks `llm.py` (OpenAI-compatible or Ollama) for topic-relevant subreddits, falling back to template subs (AskUK, AskReddit, ...) on any error.
 - Each bot gets `posts_per_bot` **opener posts** spread across the chosen subreddits; each opener spawns 0–N **reply tasks** from other bots in the farm (conversation pairs sharing a `conversation_id`, replies scheduled 1–24h after the opener).
-- Tasks are staggered evenly over `days` with jitter; trustpilot/google get plain review tasks.
+- Tasks are staggered evenly over `days` with jitter; trustpilot/google get plain review tasks; **instagram/tiktok/youtube** campaigns get follow/like/comment task types (comments require a `target_urls` list in the campaign spec, capped at the number of URLs; remaining slots are follow/like tasks).
 - `campaign.next_due_task()` / `pending_tasks()` drive one-at-a-time execution with humanized delays; `progress()` feeds the dashboard.
 
 ## Anti-detection

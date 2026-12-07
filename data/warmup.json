@@ -12,19 +12,25 @@
         "ts": 1796412804.2,
         "event": "stage_transition",
         "detail": "None->settle day=0"
+      },
+      {
+        "ts": 1796680442.6,
+        "event": "stage_transition",
+        "detail": "settle->seed day=3"
       }
     ],
-    "last_day": 0,
+    "last_day": 3,
     "done_today": [],
     "windows": {
-      "day0": [
-        62648.1,
-        71224.8,
-        81685.7
+      "day3": [
+        49090.5,
+        61964.3,
+        68453.6,
+        81422.4
       ]
     },
     "fails": {},
-    "stage": "settle"
+    "stage": "seed"
   },
   "35bc7c9bbf1147e6be67214b36121df2": {
     "start_ts": 1796412804.158279,
@@ -39,18 +45,23 @@
         "ts": 1796412804.2,
         "event": "stage_transition",
         "detail": "None->settle day=0"
+      },
+      {
+        "ts": 1796680442.6,
+        "event": "stage_transition",
+        "detail": "settle->seed day=3"
       }
     ],
-    "last_day": 0,
+    "last_day": 3,
     "done_today": [],
     "windows": {
-      "day0": [
-        48224.2,
-        79661.2
+      "day3": [
+        47613.2,
+        81466.5
       ]
     },
     "fails": {},
-    "stage": "settle"
+    "stage": "seed"
   },
   "4efa3b5fd67d4fa3a3386e71331bebad": {
     "start_ts": 1796412840.5578282,
@@ -65,19 +76,23 @@
         "ts": 1796412840.6,
         "event": "stage_transition",
         "detail": "None->settle day=0"
+      },
+      {
+        "ts": 1796680442.6,
+        "event": "stage_transition",
+        "detail": "settle->seed day=3"
       }
     ],
-    "last_day": 0,
+    "last_day": 3,
     "done_today": [],
     "windows": {
-      "day0": [
-        27616.9,
-        66525.4,
-        73557.4,
-        83188.4
+      "day3": [
+        67264.4,
+        74166.1,
+        84481.7
       ]
     },
     "fails": {},
-    "stage": "settle"
+    "stage": "seed"
   }
 }

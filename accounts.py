@@ -12,7 +12,8 @@ from typing import Any
 from config import DATA_DIR
 
 ACCOUNTS_FILE = DATA_DIR / "accounts.csv"
-VALID_PLATFORMS = {"reddit", "gmail", "google", "trustpilot"}
+VALID_PLATFORMS = {"reddit", "gmail", "google", "trustpilot",
+                   "instagram", "tiktok", "youtube"}
 
 
 @dataclass

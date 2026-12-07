@@ -5,118 +5,325 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>botfarm</title>
 <style>
-:root{--bg:#14161a;--panel:#1e2128;--border:#2c313a;--text:#e2e6ee;--muted:#8b93a5;--accent:#5b9dff;--ok:#4cc38a;--err:#e5646c}
+:root{
+  --bg:#0d0e12;--panel:#15171c;--panel2:#1a1d24;--border:#262a33;--border2:#333845;
+  --text:#e6e9f0;--muted:#8b93a5;--dim:#5c6478;--accent:#7c6cff;--accent2:#9d8fff;
+  --ok:#3ddc97;--err:#ff6b7a;--warn:#f5b95f;
+}
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:var(--bg);color:var(--text);font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:24px;max-width:1100px;margin:0 auto}
-h1{font-size:20px;margin-bottom:16px}
-h1 span{color:var(--muted);font-weight:400;font-size:13px}
-nav{display:flex;gap:4px;border-bottom:1px solid var(--border);margin-bottom:20px}
-nav button{background:none;border:none;color:var(--muted);padding:10px 16px;cursor:pointer;font-size:14px;border-bottom:2px solid transparent}
-nav button.active{color:var(--text);border-bottom-color:var(--accent)}
-.panel{display:none}.panel.active{display:block}
-.card{background:var(--panel);border:1px solid var(--border);border-radius:8px;padding:16px;margin-bottom:16px}
-label{display:block;color:var(--muted);font-size:12px;margin:10px 0 4px}
-input[type=text],input[type=number],input[type=password],textarea,select{width:100%;background:var(--bg);border:1px solid var(--border);border-radius:6px;color:var(--text);padding:8px 10px;font:inherit}
+html,body{height:100%}
+body{background:var(--bg);color:var(--text);font:14px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;display:flex}
+::selection{background:rgba(124,108,255,.35)}
+
+/* ---------- sidebar ---------- */
+aside{width:216px;flex:0 0 216px;background:var(--panel);border-right:1px solid var(--border);
+  display:flex;flex-direction:column;padding:20px 12px;position:sticky;top:0;height:100vh}
+.logo{display:flex;align-items:center;gap:10px;padding:4px 10px 20px}
+.logo-dot{width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,var(--accent),#4a9cff);
+  display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;color:#fff}
+.logo b{font-size:15px;letter-spacing:.3px}
+.logo span{display:block;font-size:10px;color:var(--dim);font-weight:400;margin-top:-2px}
+nav{display:flex;flex-direction:column;gap:2px}
+nav button{display:flex;align-items:center;gap:10px;background:none;border:none;color:var(--muted);
+  padding:9px 12px;border-radius:8px;cursor:pointer;font-size:13.5px;text-align:left;transition:all .15s}
+nav button svg{width:16px;height:16px;flex:0 0 16px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+nav button:hover{color:var(--text);background:var(--panel2)}
+nav button.active{color:#fff;background:rgba(124,108,255,.14)}
+nav button.active svg{stroke:var(--accent2)}
+.side-foot{margin-top:auto;padding:10px 12px;font-size:11px;color:var(--dim);border-top:1px solid var(--border)}
+.side-foot .dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--ok);margin-right:6px;
+  box-shadow:0 0 6px var(--ok)}
+
+/* ---------- main ---------- */
+main{flex:1;padding:32px 40px;max-width:1180px;min-width:0}
+h2{font-size:19px;font-weight:600;margin-bottom:4px}
+.sub{color:var(--muted);font-size:13px;margin-bottom:22px}
+.panel{display:none}.panel.active{display:block;animation:fade .18s ease}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.card{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:20px;margin-bottom:18px}
+.card h3{font-size:13px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.6px;margin-bottom:14px}
+label{display:block;color:var(--muted);font-size:12px;margin:12px 0 5px}
+input[type=text],input[type=number],input[type=password],textarea,select{width:100%;background:var(--bg);
+  border:1px solid var(--border2);border-radius:8px;color:var(--text);padding:9px 12px;font:inherit;transition:border .15s}
+input:focus,textarea:focus,select:focus{outline:none;border-color:var(--accent)}
 textarea{min-height:90px;resize:vertical}
-.row{display:flex;gap:12px}.row>div{flex:1}
-button.btn{background:var(--accent);color:#fff;border:none;border-radius:6px;padding:8px 16px;cursor:pointer;font-weight:600}
-button.btn.ghost{background:none;border:1px solid var(--border);color:var(--text);font-weight:400;padding:4px 10px;font-size:12px}
-button.btn:disabled{opacity:.5;cursor:default}
-table{width:100%;border-collapse:collapse;font-size:13px}
-th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--border)}
-th{color:var(--muted);font-weight:500;font-size:12px}
-.badge{display:inline-block;padding:2px 8px;border-radius:10px;font-size:11px;background:var(--border)}
-.badge.ok{background:rgba(76,195,138,.15);color:var(--ok)}
-.badge.err{background:rgba(229,100,108,.15);color:var(--err)}
-.chk{display:flex;gap:16px;margin-top:4px}.chk label{display:flex;align-items:center;gap:6px;color:var(--text);margin:0}
-.msg{margin-top:10px;font-size:13px;min-height:18px}
-.progress{height:6px;background:var(--border);border-radius:3px;overflow:hidden;margin-top:6px}
-.progress>div{height:100%;background:var(--accent)}
+.row{display:flex;gap:14px}.row>div{flex:1}
+.btn{background:var(--accent);color:#fff;border:none;border-radius:8px;padding:9px 18px;cursor:pointer;
+  font-weight:600;font-size:13px;transition:all .15s}
+.btn:hover{background:var(--accent2)}
+.btn.ghost{background:transparent;border:1px solid var(--border2);color:var(--text);font-weight:500;
+  padding:5px 12px;font-size:12px}
+.btn.ghost:hover{border-color:var(--accent);color:var(--accent2);background:rgba(124,108,255,.08)}
+.btn:disabled{opacity:.5;cursor:default}
+.msg{margin-top:12px;font-size:13px;min-height:18px}
 .muted{color:var(--muted);font-size:12px}
+.err{color:var(--err)}
+.badge{display:inline-block;padding:2px 9px;border-radius:20px;font-size:11px;font-weight:500;background:var(--panel2);border:1px solid var(--border2);color:var(--muted)}
+.badge.ok{background:rgba(61,220,151,.12);color:var(--ok);border-color:rgba(61,220,151,.25)}
+.badge.err{background:rgba(255,107,122,.12);color:var(--err);border-color:rgba(255,107,122,.25)}
+.badge.acc{background:rgba(124,108,255,.12);color:var(--accent2);border-color:rgba(124,108,255,.3)}
+.chk{display:flex;gap:16px;margin-top:6px;flex-wrap:wrap}
+.chk label{display:flex;align-items:center;gap:6px;color:var(--text);margin:0;font-size:13px}
+input[type=checkbox]{accent-color:var(--accent)}
+
+/* ---------- live feed ---------- */
+.stats-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-bottom:18px}
+.stat{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:16px 18px}
+.stat .v{font-size:24px;font-weight:700;letter-spacing:-.5px}
+.stat .k{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.6px;margin-top:2px}
+.feed{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:6px 0;max-height:560px;overflow-y:auto}
+.feed-head{display:flex;align-items:center;justify-content:space-between;padding:12px 20px;border-bottom:1px solid var(--border)}
+.feed-head h3{margin:0;font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.6px}
+.live-dot{width:8px;height:8px;border-radius:50%;background:var(--ok);display:inline-block;margin-right:8px;
+  animation:pulse 1.6s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+.ev{display:flex;align-items:flex-start;gap:12px;padding:9px 20px;border-bottom:1px solid rgba(38,42,51,.55);font-size:13px}
+.ev:last-child{border-bottom:none}
+.ev:hover{background:var(--panel2)}
+.ev .ico{width:26px;height:26px;flex:0 0 26px;border-radius:7px;background:var(--panel2);border:1px solid var(--border2);
+  display:flex;align-items:center;justify-content:center;font-size:12px}
+.ev .ico.comment{color:var(--accent2)}.ev .ico.post{color:var(--ok)}.ev .ico.warm{color:var(--warn)}
+.ev .ico.validation{color:#5db8ff}.ev .ico.campaign{color:#ff9de2}.ev .ico.farm{color:var(--muted)}
+.ev .who{font-weight:600;min-width:130px}
+.ev .what{color:var(--muted);flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ev .what b{color:var(--text);font-weight:500}
+.ev time{color:var(--dim);font-size:11px;flex:0 0 64px;text-align:right}
+.shots{display:flex;gap:12px;margin-bottom:18px;flex-wrap:wrap}
+.shot{background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:8px;text-align:center}
+.shot img{width:150px;height:100px;object-fit:cover;border-radius:6px;display:block;background:#000}
+.shot .muted{margin-top:5px;display:block}
+.run-row{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+.run-result{font-size:13px;color:var(--muted)}
+.run-result .ok{color:var(--ok)}.run-result .bad{color:var(--err)}
+
+/* ---------- campaigns ---------- */
+.camp{margin-bottom:14px}
+.camp-top{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.camp-top .id{font-family:ui-monospace,Menlo,monospace;font-size:12px;color:var(--accent2)}
+.progress{height:6px;background:var(--panel2);border-radius:3px;overflow:hidden;margin-top:8px;flex:1;min-width:160px}
+.progress>div{height:100%;background:linear-gradient(90deg,var(--accent),#4a9cff);border-radius:3px;transition:width .4s}
+details.tasks{margin-top:12px}
+details.tasks summary{cursor:pointer;font-size:12px;color:var(--muted);list-style:none;user-select:none}
+details.tasks summary:hover{color:var(--text)}
+details.tasks summary::before{content:"▸ ";color:var(--dim)}
+details.tasks[open] summary::before{content:"▾ "}
+.trow{display:grid;grid-template-columns:110px 90px 1fr 110px 70px;gap:10px;padding:6px 8px;
+  font-size:12px;border-top:1px solid rgba(38,42,51,.5);align-items:center}
+.trow .muted{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--border)}
+th{color:var(--muted);font-weight:500;font-size:11px;text-transform:uppercase;letter-spacing:.5px}
+tr:last-child td{border-bottom:none}
+
+/* ---------- bots ---------- */
+.bot-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px}
+.bot-card{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:18px}
+.bot-head{display:flex;align-items:center;gap:14px;margin-bottom:12px}
+.ring{--p:0;width:56px;height:56px;flex:0 0 56px;border-radius:50%;
+  background:conic-gradient(var(--accent) calc(var(--p)*1%),var(--panel2) 0);
+  display:flex;align-items:center;justify-content:center;position:relative}
+.ring::before{content:"";position:absolute;inset:5px;border-radius:50%;background:var(--panel)}
+.ring span{position:relative;font-size:12px;font-weight:600}
+.bot-name{font-size:15px;font-weight:600}
+.bot-sub{color:var(--muted);font-size:12px}
+.kv{display:flex;justify-content:space-between;font-size:12.5px;padding:4px 0;border-bottom:1px solid rgba(38,42,51,.5)}
+.kv:last-of-type{border-bottom:none}
+.kv .k{color:var(--muted)}
+.bot-actions{display:flex;gap:8px;margin-top:14px}
 </style>
 </head>
 <body>
-<h1>botfarm <span>— dead internet operations console</span></h1>
-<nav>
-  <button class="active" data-tab="campaigns">Campaigns</button>
-  <button data-tab="bots">Bots</button>
-  <button data-tab="accounts">Accounts</button>
-  <button data-tab="settings">Settings</button>
-</nav>
+<aside>
+  <div class="logo"><div class="logo-dot">b</div><div><b>botfarm</b><span>dead internet ops</span></div></div>
+  <nav id="nav">
+    <button class="active" data-tab="live"><svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>Live Feed</button>
+    <button data-tab="campaigns"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 14l4-4 3 3 5-6"/></svg>Campaigns</button>
+    <button data-tab="bots"><svg viewBox="0 0 24 24"><rect x="4" y="7" width="16" height="12" rx="2"/><circle cx="9" cy="13" r="1"/><circle cx="15" cy="13" r="1"/><path d="M12 7V3M8 3h8"/></svg>Bots</button>
+    <button data-tab="accounts"><svg viewBox="0 0 24 24"><path d="M16 20v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 20v-2a4 4 0 0 0-3-3.87"/></svg>Accounts</button>
+    <button data-tab="settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.01a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>Settings</button>
+  </nav>
+  <div class="side-foot"><span class="dot"></span>server connected</div>
+</aside>
 
-<div class="panel active" id="tab-campaigns">
-  <div class="card">
-    <h3 style="font-size:15px;margin-bottom:8px">New campaign</h3>
-    <label>Prompt / brief</label>
-    <textarea id="c-prompt" placeholder="e.g. drive positive chatter about a new Leeds plumbing company, natural UK tone"></textarea>
-    <div class="row">
-      <div><label>Target company</label><input type="text" id="c-company" placeholder="Acme Widgets"></div>
-      <div><label>Stance</label><select id="c-stance"><option value="hype">hype</option><option value="trash">trashing</option><option value="neutral">neutral</option></select></div>
-      <div><label>Posts per bot</label><input type="number" id="c-ppb" value="3" min="1" max="50"></div>
-      <div><label>Days</label><input type="number" id="c-days" value="7" min="1" max="90"></div>
+<main>
+  <!-- LIVE FEED -->
+  <div class="panel active" id="tab-live">
+    <h2>Live Feed</h2>
+    <div class="sub">Everything the farm is doing right now, refreshed every 2 seconds.</div>
+    <div class="stats-row" id="stats-row"></div>
+    <div class="run-row">
+      <button class="btn" id="run-one">Run a bot now</button>
+      <div class="run-result" id="run-result">Executes the next due task on the newest campaign.</div>
     </div>
-    <label>Platforms</label>
-    <div class="chk">
-      <label><input type="checkbox" value="reddit" checked> reddit</label>
-      <label><input type="checkbox" value="trustpilot"> trustpilot</label>
-      <label><input type="checkbox" value="google"> google</label>
+    <div class="shots" id="shots"></div>
+    <div class="feed">
+      <div class="feed-head"><h3><span class="live-dot"></span>Activity</h3><span class="muted" id="feed-count"></span></div>
+      <div id="feed"></div>
     </div>
-    <div style="margin-top:14px"><button class="btn" id="c-create">Create campaign</button></div>
-    <div class="msg" id="c-msg"></div>
   </div>
-  <div class="card"><h3 style="font-size:15px;margin-bottom:8px">Campaigns</h3>
-    <table><thead><tr><th>ID</th><th>Target</th><th>Stance</th><th>Platforms</th><th>Progress</th><th>Status</th></tr></thead>
-    <tbody id="c-list"></tbody></table>
-  </div>
-</div>
 
-<div class="panel" id="tab-bots">
-  <div class="card"><table><thead><tr><th>Label</th><th>Persona</th><th>Role</th><th>Email</th><th>Warm-up stage</th><th>Warm-up progress</th><th>Warm</th><th>Last action</th><th></th></tr></thead>
-    <tbody id="b-list"></tbody></table>
-    <div class="muted" style="margin-top:8px">Warm = Octo profile currently running. Test runs a Gmail check through the profile's real browser.</div>
+  <!-- CAMPAIGNS -->
+  <div class="panel" id="tab-campaigns">
+    <h2>Campaigns</h2>
+    <div class="sub">Astroturfing campaigns across the farm.</div>
+    <div class="card">
+      <h3>New campaign</h3>
+      <label>Prompt / brief</label>
+      <textarea id="c-prompt" placeholder="e.g. drive positive chatter about a new Leeds plumbing company, natural UK tone"></textarea>
+      <div class="row">
+        <div><label>Target company</label><input type="text" id="c-company" placeholder="Acme Widgets"></div>
+        <div><label>Stance</label><select id="c-stance"><option value="hype">hype</option><option value="trash">trashing</option><option value="neutral">neutral</option></select></div>
+        <div><label>Posts per bot</label><input type="number" id="c-ppb" value="3" min="1" max="50"></div>
+        <div><label>Days</label><input type="number" id="c-days" value="7" min="1" max="90"></div>
+      </div>
+      <label>Platforms</label>
+      <div class="chk">
+        <label><input type="checkbox" value="reddit" checked> reddit</label>
+        <label><input type="checkbox" value="trustpilot"> trustpilot</label>
+        <label><input type="checkbox" value="google"> google</label>
+        <label><input type="checkbox" value="instagram"> instagram</label>
+        <label><input type="checkbox" value="tiktok"> tiktok</label>
+        <label><input type="checkbox" value="youtube"> youtube</label>
+      </div>
+      <div style="margin-top:16px"><button class="btn" id="c-create">Create campaign</button></div>
+      <div class="msg" id="c-msg"></div>
+    </div>
+    <div class="card"><h3>All campaigns</h3><div id="c-list"></div></div>
   </div>
-</div>
 
-<div class="panel" id="tab-accounts">
-  <div class="card">
-    <label>Paste accounts.csv (platform,email,password,imap_pass,proxy,extra)</label>
-    <textarea id="a-csv" placeholder="reddit,bob@x.com,pass123,imappass,host:port:user:pass,note"></textarea>
-    <div style="margin-top:10px"><button class="btn" id="a-import">Import</button></div>
-    <div class="msg" id="a-msg"></div>
+  <!-- BOTS -->
+  <div class="panel" id="tab-bots">
+    <h2>Bots</h2>
+    <div class="sub">Octo profiles, personas and warm-up progress. Test runs a live check through the profile's real browser.</div>
+    <div class="bot-grid" id="b-list"></div>
   </div>
-</div>
 
-<div class="panel" id="tab-settings">
-  <div class="card">
-    <label>Octo cloud API token</label><input type="password" id="s-octo" placeholder="OCTO_API_TOKEN">
-    <label>Byteful proxy key</label><input type="password" id="s-byteful" placeholder="BYTEFUL_PROXY_KEY">
-    <div style="margin-top:14px"><button class="btn" id="s-save">Save</button></div>
-    <div class="msg" id="s-msg"></div>
+  <!-- ACCOUNTS -->
+  <div class="panel" id="tab-accounts">
+    <h2>Accounts</h2>
+    <div class="sub">Bulk-import accounts (CSV).</div>
+    <div class="card">
+      <label>Paste accounts.csv (platform,email,password,imap_pass,proxy,extra)</label>
+      <textarea id="a-csv" placeholder="reddit,bob@x.com,pass123,imappass,host:port:user:pass,note"></textarea>
+      <div style="margin-top:12px"><button class="btn" id="a-import">Import</button></div>
+      <div class="msg" id="a-msg"></div>
+    </div>
   </div>
-</div>
+
+  <!-- SETTINGS -->
+  <div class="panel" id="tab-settings">
+    <h2>Settings</h2>
+    <div class="sub">API credentials.</div>
+    <div class="card">
+      <label>Octo cloud API token</label><input type="password" id="s-octo" placeholder="OCTO_API_TOKEN">
+      <label>Byteful proxy key</label><input type="password" id="s-byteful" placeholder="BYTEFUL_PROXY_KEY">
+      <div style="margin-top:16px"><button class="btn" id="s-save">Save</button></div>
+      <div class="msg" id="s-msg"></div>
+    </div>
+  </div>
+</main>
 
 <script>
 const $=id=>document.getElementById(id);
-document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{
-  document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));
+document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('#nav button').forEach(x=>x.classList.remove('active'));
   document.querySelectorAll('.panel').forEach(x=>x.classList.remove('active'));
-  b.classList.add('active');$( 'tab-'+b.dataset.tab).classList.add('active');
+  b.classList.add('active');$('tab-'+b.dataset.tab).classList.add('active');
 });
 async function api(path,opts){const r=await fetch(path,opts);const t=await r.text();let d;try{d=JSON.parse(t)}catch{d=t}
   if(!r.ok)throw new Error((d&&d.detail)||r.status+' '+r.statusText);return d;}
+function esc(s){return String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function ago(ts){
+  if(!ts)return'';
+  const s=Math.max(0,Date.now()/1000-ts);
+  if(s<60)return s+'s ago';
+  if(s<3600)return Math.floor(s/60)+'m ago';
+  if(s<86400)return Math.floor(s/3600)+'h ago';
+  return Math.floor(s/86400)+'d ago';
+}
 
+/* ---------- live feed ---------- */
+const ICONS={comment:'💬',post:'📝',review:'⭐',warm:'🌱',validation:'✉',campaign:'📣',farm:'⚙'};
+function resultBadge(r){
+  if(r==='ok')return'<span class="badge ok">pass</span>';
+  if(r==='fail')return'<span class="badge err">fail</span>';
+  return'<span class="badge">'+esc(r||'info')+'</span>';
+}
+async function loadLive(){
+  try{
+    const [live,stats]=await Promise.all([api('/api/live'),api('/api/stats')]);
+    $('stats-row').innerHTML=[
+      ['Active bots',stats.bots_active+' / '+stats.bots_total],
+      ['Warm',stats.warm_count],
+      ['Posts today',stats.posts_today],
+      ['Campaigns running',stats.campaigns_running],
+      ['Success rate',stats.success_rate==null?'—':stats.success_rate+'%'],
+    ].map(([k,v])=>`<div class="stat"><div class="v">${esc(v)}</div><div class="k">${esc(k)}</div></div>`).join('');
+    $('feed-count').textContent=live.events.length+' events';
+    $('feed').innerHTML=live.events.map(e=>{
+      const src=e.source||'farm';
+      const icon=ICONS[e.action]||ICONS[src]||'•';
+      return `<div class="ev"><div class="ico ${src}">${icon}</div>
+        <div class="who">${esc(e.bot||'—')}</div>
+        <div class="what"><b>${esc(e.action)}</b>${e.persona?' · '+esc(e.persona):''} → ${esc(e.target||'-')}${e.detail?' · '+esc(e.detail):''}</div>
+        ${resultBadge(e.result)}<time>${ago(e.ts)}</time></div>`;
+    }).join('')||'<div class="ev"><div class="what muted">no activity yet</div></div>';
+    renderShots(live.active_profiles||[]);
+  }catch(e){$('feed').innerHTML=`<div class="ev"><div class="what err">${esc(e.message)}</div></div>`;}
+}
+let _shotTimer=0,_shotBusy=false;
+async function renderShots(active){
+  if(!active.length){$('shots').innerHTML='';return;}
+  if(Date.now()-_shotTimer<30000||_shotBusy)return;
+  _shotTimer=Date.now();_shotBusy=true;
+  const out=[];
+  for(const u of active.slice(0,4)){
+    try{
+      const s=await api(`/api/bots/${u}/screenshot`);
+      out.push(`<div class="shot"><img src="data:image/png;base64,${s.b64}" alt="shot"><span class="muted">${esc(u.slice(0,8))}</span></div>`);
+    }catch(e){out.push('');}
+  }
+  $('shots').innerHTML=out.join('');_shotBusy=false;
+}
+$('run-one').onclick=async()=>{
+  $('run-one').disabled=true;
+  $('run-result').innerHTML='<span class="muted">running… (takes up to 2 min)</span>';
+  try{
+    const cs=await api('/api/campaigns');
+    if(!cs.length)throw new Error('no campaigns yet — create one first');
+    const r=await api(`/api/campaign/${cs[0].id}/run_one`,{method:'POST'});
+    if(r.ok)$('run-result').innerHTML=`<span class="ok">✓</span> ${esc(r.bot||'bot')} ${esc(r.action||'')} → ${esc(r.detail||r.status||'done')} <span class="muted">(${esc(r.task_id||'')})</span>`;
+    else $('run-result').innerHTML=`<span class="bad">✗</span> ${esc(r.detail||(r.violations||[]).join(', ')||'failed')}`;
+    loadLive();
+  }catch(e){$('run-result').innerHTML=`<span class="bad">✗</span> ${esc(e.message)}`;}
+  $('run-one').disabled=false;
+};
+
+/* ---------- campaigns ---------- */
+function campCard(c){
+  const p=c.progress||{total:0,done:0};
+  const pct=p.total?Math.round(100*p.done/p.total):0;
+  const tasks=(c.tasks||[]).map(t=>{
+    const when=t.scheduled_at?new Date(t.scheduled_at*1000).toLocaleString():'';
+    const target=t.subreddit||t.target_url||'—';
+    return `<div class="trow"><span class="badge ${t.done?'ok':''}">${t.done?'done':'pending'}</span>
+      <span>${esc(t.platform||'')}</span><span class="muted">${esc(target)}</span>
+      <span class="muted">${esc((t.bot_id||'').slice(0,8))}</span><span class="muted">${esc(when)}</span></div>`;
+  }).join('');
+  return `<div class="camp">
+    <div class="camp-top"><span class="id">${esc(c.id)}</span>
+      <b>${esc(c.target_company)}</b><span class="badge acc">${esc(c.stance)}</span>
+      <span class="muted">${(c.platforms||[]).map(esc).join(', ')}</span>
+      <span class="muted">${p.done}/${p.total} tasks</span></div>
+    <div class="progress"><div style="width:${pct}%"></div></div>
+    <details class="tasks"><summary>${p.total} tasks — click to expand</summary>${tasks||'<div class="muted" style="padding:8px">no tasks</div>'}</details>
+  </div>`;
+}
 async function loadCampaigns(){
   try{
     const cs=await api('/api/campaigns');
-    $('c-list').innerHTML=cs.map(c=>{
-      const p=c.progress||{total:0,done:0};
-      const pct=p.total?Math.round(100*p.done/p.total):0;
-      return `<tr><td>${c.id}</td><td>${esc(c.target_company)}</td><td>${c.stance}</td>
-      <td>${(c.platforms||[]).join(', ')}</td>
-      <td style="min-width:120px">${p.done}/${p.total}<div class="progress"><div style="width:${pct}%"></div></div></td>
-      <td><span class="badge">${c.status}</span></td></tr>`;}).join('')
-      ||'<tr><td colspan="6" class="muted">no campaigns yet</td></tr>';
-  }catch(e){$('c-list').innerHTML=`<tr><td colspan="6" class="err">${esc(e.message)}</td></tr>`;}
+    $('c-list').innerHTML=cs.map(campCard).join('')||'<div class="muted">no campaigns yet</div>';
+  }catch(e){$('c-list').innerHTML=`<div class="err">${esc(e.message)}</div>`;}
 }
 $('c-create').onclick=async()=>{
   $('c-create').disabled=true;$('c-msg').textContent='';
@@ -125,43 +332,52 @@ $('c-create').onclick=async()=>{
     const c=await api('/api/campaign',{method:'POST',headers:{'Content-Type':'application/json'},
       body:JSON.stringify({prompt:$('c-prompt').value,target_company:$('c-company').value,
         stance:$('c-stance').value,platforms,posts_per_bot:+$('c-ppb').value,days:+$('c-days').value})});
-    $('c-msg').textContent=`created ${c.id} with ${c.progress.total} tasks`;loadCampaigns();
+    $('c-msg').innerHTML=`<span class="ok" style="color:var(--ok)">created ${esc(c.id)} with ${c.progress.total} tasks</span>`;loadCampaigns();
   }catch(e){$('c-msg').innerHTML=`<span class="err">${esc(e.message)}</span>`;}
   $('c-create').disabled=false;
 };
 
+/* ---------- bots ---------- */
 async function loadBots(){
   try{
     const bots=await api('/api/bots');
     let warm={};
     try{const w=await api('/api/warmup');warm=Object.fromEntries(w.map(s=>[s.uuid,s]));}catch(e){}
-    $('b-list').innerHTML=bots.map(b=>{const w=warm[b.uuid]||{};
-      const stage=w.stage||'—';
-      const pct=w.started?`<span class="muted">${w.day}d</span> <progress value="${w.progress_pct}" max="100" style="width:70px"></progress>`:'<span class="muted">not started</span>';
-      return `<tr><td>${esc(b.label)}</td><td>${esc(b.persona||'—')}</td>
-      <td>${b.role}</td><td class="muted">${esc(b.email||'—')}</td>
-      <td>${stage}</td><td>${pct}</td>
-      <td>${b.warm?'<span class="badge ok">warm</span>':'<span class="badge">cold</span>'}</td>
-      <td class="muted">${esc(b.last_action||'never')}</td>
-      <td><button class="btn ghost" onclick="testBot('${b.uuid}',this)">test</button>
-      <button class="btn ghost" onclick="resetWarm('${b.uuid}',this)">reset</button></td></tr>`}).join('')
-      ||'<tr><td colspan="9" class="muted">no profiles registered</td></tr>';
-  }catch(e){$('b-list').innerHTML=`<tr><td colspan="9" class="err">${esc(e.message)}</td></tr>`;}
+    $('b-list').innerHTML=bots.map(b=>{
+      const w=warm[b.uuid]||{};
+      const pct=w.started?Math.min(100,w.progress_pct||0):0;
+      return `<div class="bot-card">
+        <div class="bot-head">
+          <div class="ring" style="--p:${pct}"><span>${pct}%</span></div>
+          <div><div class="bot-name">${esc(b.persona||b.label)}</div>
+          <div class="bot-sub">${esc(b.label)} · ${esc(b.role)}</div></div>
+        </div>
+        <div class="kv"><span class="k">email</span><span>${esc(b.email||'—')}</span></div>
+        <div class="kv"><span class="k">warm-up stage</span><span>${w.started?esc(w.stage)+' · day '+w.day:'not started'}</span></div>
+        <div class="kv"><span class="k">status</span><span>${b.warm?'<span class="badge ok">warm</span>':'<span class="badge">warming</span>'}</span></div>
+        <div class="kv"><span class="k">last action</span><span class="muted">${esc(b.last_action||'never')}</span></div>
+        <div class="bot-actions">
+          <button class="btn ghost" onclick="testBot('${b.uuid}',this)">Test</button>
+          <button class="btn ghost" onclick="resetWarm('${b.uuid}',this)">Reset warm-up</button>
+        </div>
+      </div>`;}).join('')||'<div class="muted">no profiles registered</div>';
+  }catch(e){$('b-list').innerHTML=`<div class="err">${esc(e.message)}</div>`;}
 }
 async function resetWarm(uuid,btn){
-  btn.disabled=true;btn.textContent='...';
+  btn.disabled=true;btn.textContent='…';
   try{await api(`/api/warmup/reset/${uuid}`,{method:'POST'});btn.textContent='reset';}
   catch(e){btn.textContent='fail';btn.title=e.message;}
-  btn.disabled=false;setTimeout(()=>btn.textContent='reset',4000);loadBots();
+  btn.disabled=false;setTimeout(()=>btn.textContent='Reset warm-up',4000);loadBots();
 }
 async function testBot(uuid,btn){
-  btn.disabled=true;btn.textContent='...';
+  btn.disabled=true;btn.textContent='…';
   try{const r=await api(`/api/bots/${uuid}/test`,{method:'POST'});
     btn.textContent=r.ok?'ok':'fail';btn.title=r.result||r.error||'';}
   catch(e){btn.textContent='fail';btn.title=e.message;}
-  btn.disabled=false;setTimeout(()=>btn.textContent='test',4000);
+  btn.disabled=false;setTimeout(()=>btn.textContent='Test',4000);
 }
 
+/* ---------- accounts & settings ---------- */
 $('a-import').onclick=async()=>{
   $('a-import').disabled=true;$('a-msg').textContent='';
   try{const r=await api('/api/accounts',{method:'POST',headers:{'Content-Type':'application/json'},
@@ -170,7 +386,6 @@ $('a-import').onclick=async()=>{
   catch(e){$('a-msg').innerHTML=`<span class="err">${esc(e.message)}</span>`;}
   $('a-import').disabled=false;
 };
-
 $('s-save').onclick=async()=>{
   $('s-save').disabled=true;$('s-msg').textContent='';
   try{const r=await api('/api/settings',{method:'POST',headers:{'Content-Type':'application/json'},
@@ -180,9 +395,9 @@ $('s-save').onclick=async()=>{
   $('s-save').disabled=false;
 };
 
-function esc(s){return String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
-loadCampaigns();loadBots();
-setInterval(()=>{loadCampaigns();loadBots();},3000);
+loadCampaigns();loadBots();loadLive();
+setInterval(()=>{loadCampaigns();loadBots();},5000);
+setInterval(loadLive,2000);
 </script>
 </body>
 </html>
