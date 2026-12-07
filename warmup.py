@@ -540,18 +540,24 @@ def _imap_creds(email: str) -> tuple[str, str] | None:
     return _imap_lookup.get((email or "").lower())
 
 
-def _run_gmail_imap(bot: BaseBot, action: str) -> str:
+def _run_gmail_imap(bot: BaseBot, action: str) -> dict[str, Any]:
+    if not (bot.username or ""):
+        return {"ok": True, "detail": "skip: no gmail account linked to profile"}
     creds = _imap_creds(bot.username or "")
     if not creds:
-        return "no imap app password"
+        return {"ok": True, "detail": "skip: no creds"}
     email, app_password = creds
     if action == "gmail_login_check":
         ok, detail = imap_check(email, app_password)
-        return detail if ok else f"imap fail: {detail}"
-    ok, subjects = imap_daily_touch(email, app_password)
+        return {"ok": ok, "detail": detail if ok else f"imap fail: {detail}"}
+    try:
+        ok, subjects = imap_daily_touch(email, app_password)
+    except Exception as exc:
+        return {"ok": False, "detail": f"imap error: {type(exc).__name__}: {exc}"[:200]}
     if not ok:
-        return "imap touch failed"
-    return f"inbox subjects={len(subjects)}" + (f" last={subjects[-1][:40]!r}" if subjects else "")
+        return {"ok": False, "detail": "imap touch failed"}
+    return {"ok": True, "detail": f"inbox subjects={len(subjects)}" +
+            (f" last={subjects[-1][:40]!r}" if subjects else "")}
 
 
 PLATFORM_BOT_TYPES = {
@@ -575,11 +581,11 @@ async def execute_task(task: dict[str, Any], bot: BaseBot, *, dry: bool = False)
         log.info("[dry] %s %s stage=%s day=%s mode=%s", bot.persona.id, action,
                  task["stage"], task["day"], task.get("mode", "browser"))
         return {"ok": True, "dry": True, "detail": "dry-run"}
+    if action.startswith("gmail") and task.get("mode") != "imap" and not (bot.username or ""):
+        return {"ok": True, "detail": "skip: no gmail account linked to profile"}
     if task.get("mode") == "imap" and action.startswith("gmail"):
         try:
-            detail = _run_gmail_imap(bot, action)
-            return {"ok": not detail.startswith(("no imap", "imap fail", "imap touch failed")),
-                    "detail": detail}
+            return _run_gmail_imap(bot, action)
         except Exception as exc:
             return {"ok": False, "detail": f"{type(exc).__name__}: {exc}"[:200]}
     async with _proxy_lock:
@@ -603,9 +609,15 @@ async def run_warmup_cycle(bots: list[Any], *, dry: bool = False) -> int:
         return 0
     executed = 0
     for task in tasks:
-        bot = by_uuid.get(task["uuid"])
-        if bot is None:
+        base_bot = by_uuid.get(task["uuid"])
+        if base_bot is None:
             continue
+        bot = base_bot
+        platform = task.get("platform") or _platform_for_action(task["action"])
+        if platform and not isinstance(bot, PLATFORM_BOT_TYPES.get(platform, BaseBot)):
+            from farm import bot_for_platform
+            bot = bot_for_platform(task["uuid"], base_bot.persona, platform,
+                                   username=base_bot.username)
         result = await execute_task(task, bot, dry=dry)
         planner.mark_done(task["uuid"], task, result["ok"], result.get("detail", ""))
         executed += 1

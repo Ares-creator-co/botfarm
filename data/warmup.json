@@ -17,10 +17,110 @@
         "ts": 1796680442.6,
         "event": "stage_transition",
         "detail": "settle->seed day=3"
+      },
+      {
+        "ts": 1796686909.0,
+        "event": "ok:gmail_activity",
+        "detail": "skip: no creds"
+      },
+      {
+        "ts": 1796687018.8,
+        "event": "ok:reddit_browse",
+        "detail": "r/AskReddit"
+      },
+      {
+        "ts": 1796687102.8,
+        "event": "ok:reddit_upvote",
+        "detail": "upvoted=3"
+      },
+      {
+        "ts": 1796687292.1,
+        "event": "fail:instagram_like",
+        "detail": "NeedsLogin: instagram session not logged in and no credentials provided"
+      },
+      {
+        "ts": 1796687349.7,
+        "event": "ok:youtube_like",
+        "detail": "no-videos"
+      },
+      {
+        "ts": 1796687403.3,
+        "event": "fail:tiktok_like",
+        "detail": "TargetClosedError: Mouse.wheel: Target page, context or browser has been closed"
+      },
+      {
+        "ts": 1796687480.6,
+        "event": "ok:gmail_activity",
+        "detail": "skip: no creds"
+      },
+      {
+        "ts": 1796687537.0,
+        "event": "ok:reddit_browse",
+        "detail": "r/Baking"
+      },
+      {
+        "ts": 1796687616.2,
+        "event": "ok:reddit_upvote",
+        "detail": "upvoted=3"
+      },
+      {
+        "ts": 1796687644.1,
+        "event": "fail:instagram_like",
+        "detail": "NeedsLogin: instagram session not logged in and no credentials provided"
+      },
+      {
+        "ts": 1796687713.7,
+        "event": "ok:tiktok_like",
+        "detail": "like-button-not-found"
       }
     ],
     "last_day": 3,
-    "done_today": [],
+    "done_today": [
+      {
+        "day": 3,
+        "key": "day3:w0:gmail_activity"
+      },
+      {
+        "day": 3,
+        "key": "day3:w0:reddit_browse"
+      },
+      {
+        "day": 3,
+        "key": "day3:w0:reddit_upvote"
+      },
+      {
+        "day": 3,
+        "key": "day3:w0:instagram_like"
+      },
+      {
+        "day": 3,
+        "key": "day3:w0:youtube_like"
+      },
+      {
+        "day": 3,
+        "key": "day3:w0:tiktok_like"
+      },
+      {
+        "day": 3,
+        "key": "day3:w1:gmail_activity"
+      },
+      {
+        "day": 3,
+        "key": "day3:w1:reddit_browse"
+      },
+      {
+        "day": 3,
+        "key": "day3:w1:reddit_upvote"
+      },
+      {
+        "day": 3,
+        "key": "day3:w1:instagram_like"
+      },
+      {
+        "day": 3,
+        "key": "day3:w1:tiktok_like"
+      }
+    ],
     "windows": {
       "day3": [
         49090.5,
@@ -29,7 +129,11 @@
         81422.4
       ]
     },
-    "fails": {},
+    "fails": {
+      "day3:w0:instagram_like": 1,
+      "day3:w0:tiktok_like": 1,
+      "day3:w1:instagram_like": 1
+    },
     "stage": "seed"
   },
   "35bc7c9bbf1147e6be67214b36121df2": {
@@ -50,17 +154,66 @@
         "ts": 1796680442.6,
         "event": "stage_transition",
         "detail": "settle->seed day=3"
+      },
+      {
+        "ts": 1796686158.6,
+        "event": "fail:gmail_activity",
+        "detail": "no imap app password"
+      },
+      {
+        "ts": 1796686246.9,
+        "event": "fail:reddit_browse",
+        "detail": "AttributeError: 'TrustpilotBot' object has no attribute 'ensure_logged_in'"
+      },
+      {
+        "ts": 1796686317.4,
+        "event": "ok:instagram_like",
+        "detail": "skip: bot is not a instagram bot"
+      },
+      {
+        "ts": 1796686783.3,
+        "event": "ok:tiktok_like",
+        "detail": "like-button-not-found"
+      },
+      {
+        "ts": 1796686877.9,
+        "event": "ok:youtube_like",
+        "detail": "no-videos"
       }
     ],
     "last_day": 3,
-    "done_today": [],
+    "done_today": [
+      {
+        "day": 3,
+        "key": "day3:w0:gmail_activity"
+      },
+      {
+        "day": 3,
+        "key": "day3:w0:reddit_browse"
+      },
+      {
+        "day": 3,
+        "key": "day3:w0:instagram_like"
+      },
+      {
+        "day": 3,
+        "key": "day3:w0:tiktok_like"
+      },
+      {
+        "day": 3,
+        "key": "day3:w0:youtube_like"
+      }
+    ],
     "windows": {
       "day3": [
         47613.2,
         81466.5
       ]
     },
-    "fails": {},
+    "fails": {
+      "day3:w0:gmail_activity": 1,
+      "day3:w0:reddit_browse": 1
+    },
     "stage": "seed"
   },
   "4efa3b5fd67d4fa3a3386e71331bebad": {

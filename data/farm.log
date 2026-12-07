@@ -1,1 +1,29 @@
 2026-12-04 19:19:35,512 farm INFO PASS persona_000 task=reddit_login_check
+2026-12-07T23:29:18Z | bot=35bc7c9b persona=Oscar Smith action=gmail_activity target=- result=fail detail=no imap app password
+2026-12-07T23:30:46Z | bot=35bc7c9b persona=Oscar Smith action=reddit_browse target=- result=fail detail=AttributeError: 'TrustpilotBot' object has no attribute 'ensure_logged_in'
+2026-12-07T23:31:57Z | bot=35bc7c9b persona=Oscar Smith action=instagram_like target=instagram result=ok detail=skip: bot is not a instagram bot
+2026-12-07T23:39:43Z | bot=35bc7c9b persona=Oscar Smith action=tiktok_like target=tiktok result=ok detail=like-button-not-found
+2026-12-07T23:39:54Z | bot=goalgosms@gmail.com persona=Leo Hughes action=gmail_activity target=- result=fail detail=no imap app password
+2026-12-07T23:41:02Z | bot=goalgosms@gmail.com persona=Leo Hughes action=reddit_browse target=- result=ok detail=r/AskReddit
+2026-12-07T23:41:17Z | bot=35bc7c9b persona=Oscar Smith action=youtube_like target=youtube result=ok detail=no-videos
+2026-12-07T23:41:48Z | bot=goalgosms@gmail.com persona=Leo Hughes action=gmail_activity target=- result=ok detail=skip: no creds
+2026-12-07T23:42:25Z | bot=goalgosms@gmail.com persona=Leo Hughes action=reddit_upvote target=- result=fail detail=TargetClosedError: Mouse.wheel: Target page, context or browser has been closed
+2026-12-07T23:43:38Z | bot=goalgosms@gmail.com persona=Leo Hughes action=reddit_browse target=- result=ok detail=r/AskReddit
+2026-12-07T23:43:47Z | bot=goalgosms@gmail.com persona=Leo Hughes action=youtube_like target=youtube result=ok detail=skip: bot is not a youtube bot
+2026-12-07T23:45:02Z | bot=goalgosms@gmail.com persona=Leo Hughes action=reddit_upvote target=- result=ok detail=upvoted=3
+2026-12-07T23:45:08Z | bot=goalgosms@gmail.com persona=Leo Hughes action=gmail_activity target=- result=fail detail=no imap app password
+2026-12-07T23:48:01Z | bot=goalgosms@gmail.com persona=Leo Hughes action=reddit_browse target=- result=ok detail=r/realale
+2026-12-07T23:48:12Z | bot=goalgosms@gmail.com persona=Leo Hughes action=instagram_like target=instagram result=fail detail=NeedsLogin: instagram session not logged in and no credentials provided
+2026-12-07T23:49:02Z | bot=goalgosms@gmail.com persona=Leo Hughes action=reddit_upvote target=- result=ok detail=upvoted=3
+2026-12-07T23:49:09Z | bot=goalgosms@gmail.com persona=Leo Hughes action=youtube_like target=youtube result=ok detail=no-videos
+INFO:     Started server process [77696]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+2026-12-07T23:50:03Z | bot=goalgosms@gmail.com persona=Leo Hughes action=tiktok_like target=tiktok result=fail detail=TargetClosedError: Mouse.wheel: Target page, context or browser has been closed
+2026-12-07T23:51:20Z | bot=goalgosms@gmail.com persona=Leo Hughes action=gmail_activity target=- result=ok detail=skip: no creds
+2026-12-07T23:52:17Z | bot=goalgosms@gmail.com persona=Leo Hughes action=reddit_browse target=- result=ok detail=r/Baking
+2026-12-07T23:53:36Z | bot=goalgosms@gmail.com persona=Leo Hughes action=reddit_upvote target=- result=ok detail=upvoted=3
+2026-12-07T23:54:04Z | bot=goalgosms@gmail.com persona=Leo Hughes action=instagram_like target=instagram result=fail detail=NeedsLogin: instagram session not logged in and no credentials provided
+2026-12-07T23:55:13Z | bot=goalgosms@gmail.com persona=Leo Hughes action=tiktok_like target=tiktok result=ok detail=like-button-not-found
+INFO:     127.0.0.1:59251 - "GET /api/live HTTP/1.1" 200 OK

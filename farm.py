@@ -68,6 +68,29 @@ def build_bots(personas: list[Persona], profiles: list[ProfileRecord]) -> list[A
     return bots
 
 
+_platform_bot_cache: dict[tuple[str, str], Any] = {}
+
+
+def bot_for_platform(uuid: str, persona: Persona, platform: str,
+                     username: str | None = None) -> Any:
+    """Return a cached bot of the class matching `platform` for this profile."""
+    from bots.instagram_bot import InstagramBot
+    from bots.tiktok_bot import TikTokBot
+    from bots.youtube_bot import YouTubeBot
+
+    key = (uuid, platform)
+    cached = _platform_bot_cache.get(key)
+    if cached is not None:
+        return cached
+    cls_map = {"reddit": RedditBot, "gmail": GmailBot, "trustpilot": TrustpilotBot,
+               "google": GoogleReviewBot, "instagram": InstagramBot,
+               "tiktok": TikTokBot, "youtube": YouTubeBot}
+    cls = cls_map.get(platform, RedditBot)
+    bot = cls(persona, uuid, username=username)
+    _platform_bot_cache[key] = bot
+    return bot
+
+
 async def run_bot_task(uuid: str, coro_fn: Callable[[Page], Awaitable[Any]],
                        *, keep_running: bool = True) -> Any:
     async with OctoSession(uuid, keep_running=keep_running) as ses:
