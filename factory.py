@@ -137,7 +137,7 @@ def sync_local_registry_to_csv(path: Path | None = None) -> list[dict[str, Any]]
         w = csv.writer(fh)
         w.writerow(OCTO_CSV_COLUMNS)
         for p in profiles:
-            notes = p.get("email", "") + " | registry"
+            notes = (p.get("email") or "") + " | registry"
             w.writerow([p.get("label", p["uuid"][:8]), notes, "", "", "", "", "", "botfarm"])
     return profiles
 

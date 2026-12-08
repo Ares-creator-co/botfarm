@@ -12,8 +12,25 @@ class RedditBot(BaseBot):
     LOGIN_URL = "https://www.reddit.com/login"
     HOME_URL = "https://old.reddit.com"
 
+    async def _goto_home(self, page: Page) -> None:
+        # old.reddit root can throw ERR_HTTP_RESPONSE_CODE_FAILURE spuriously
+        # through some residential proxies; retry with wait_until="commit".
+        try:
+            await page.goto(self.HOME_URL, wait_until="domcontentloaded", timeout=60000)
+        except Exception:
+            await page.goto(self.HOME_URL, wait_until="commit", timeout=60000)
+            await asyncio.sleep(3.0)
+
     async def is_logged_in(self, page: Page) -> bool:
-        await page.goto(self.HOME_URL, wait_until="domcontentloaded", timeout=60000)
+        try:
+            await self._goto_home(page)
+        except Exception:
+            try:
+                await page.goto("https://old.reddit.com/r/all/",
+                                wait_until="commit", timeout=60000)
+                await asyncio.sleep(3.0)
+            except Exception:
+                return False
         await asyncio.sleep(2.0)
         try:
             user_link = await page.query_selector("#header-bottom-right .user a[href*='/user/']")

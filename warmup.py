@@ -516,6 +516,11 @@ EXECUTORS = {
 }
 
 ACTION_PLATFORM = {
+    "gmail_login_check": "gmail",
+    "gmail_read_mail": "gmail",
+    "reddit_browse": "reddit",
+    "reddit_upvote": "reddit",
+    "reddit_comment": "reddit",
     "instagram_browse": "instagram", "instagram_like": "instagram",
     "instagram_follow": "instagram", "instagram_comment": "instagram",
     "tiktok_watch": "tiktok", "tiktok_like": "tiktok", "tiktok_follow": "tiktok",
