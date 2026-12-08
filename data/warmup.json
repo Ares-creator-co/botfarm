@@ -72,6 +72,31 @@
         "ts": 1796687713.7,
         "event": "ok:tiktok_like",
         "detail": "like-button-not-found"
+      },
+      {
+        "ts": 1796687773.7,
+        "event": "ok:youtube_like",
+        "detail": "no-videos"
+      },
+      {
+        "ts": 1796688036.4,
+        "event": "ok:gmail_activity",
+        "detail": "skip: no creds"
+      },
+      {
+        "ts": 1796688121.6,
+        "event": "ok:reddit_browse",
+        "detail": "r/AskUK"
+      },
+      {
+        "ts": 1796688181.4,
+        "event": "ok:tiktok_like",
+        "detail": "like-button-not-found"
+      },
+      {
+        "ts": 1796688216.2,
+        "event": "ok:youtube_like",
+        "detail": "no-videos"
       }
     ],
     "last_day": 3,
@@ -119,6 +144,26 @@
       {
         "day": 3,
         "key": "day3:w1:tiktok_like"
+      },
+      {
+        "day": 3,
+        "key": "day3:w1:youtube_like"
+      },
+      {
+        "day": 3,
+        "key": "day3:w2:gmail_activity"
+      },
+      {
+        "day": 3,
+        "key": "day3:w2:reddit_browse"
+      },
+      {
+        "day": 3,
+        "key": "day3:w2:tiktok_like"
+      },
+      {
+        "day": 3,
+        "key": "day3:w2:youtube_like"
       }
     ],
     "windows": {
@@ -179,6 +224,11 @@
         "ts": 1796686877.9,
         "event": "ok:youtube_like",
         "detail": "no-videos"
+      },
+      {
+        "ts": 1796738082.8,
+        "event": "fail:reddit_upvote",
+        "detail": "AttributeError: 'TrustpilotBot' object has no attribute 'ensure_logged_in'"
       }
     ],
     "last_day": 3,
@@ -202,6 +252,10 @@
       {
         "day": 3,
         "key": "day3:w0:youtube_like"
+      },
+      {
+        "day": 3,
+        "key": "day3:w0:reddit_upvote"
       }
     ],
     "windows": {
@@ -212,7 +266,8 @@
     },
     "fails": {
       "day3:w0:gmail_activity": 1,
-      "day3:w0:reddit_browse": 1
+      "day3:w0:reddit_browse": 1,
+      "day3:w0:reddit_upvote": 1
     },
     "stage": "seed"
   },
@@ -234,10 +289,65 @@
         "ts": 1796680442.6,
         "event": "stage_transition",
         "detail": "settle->seed day=3"
+      },
+      {
+        "ts": 1796687826.0,
+        "event": "ok:gmail_activity",
+        "detail": "skip: no creds"
+      },
+      {
+        "ts": 1796687877.5,
+        "event": "ok:reddit_browse",
+        "detail": "r/AskUK"
+      },
+      {
+        "ts": 1796687917.0,
+        "event": "ok:reddit_upvote",
+        "detail": "upvoted=1"
+      },
+      {
+        "ts": 1796688013.9,
+        "event": "ok:youtube_like",
+        "detail": "no-videos"
+      },
+      {
+        "ts": 1796688259.4,
+        "event": "ok:gmail_activity",
+        "detail": "skip: no creds"
+      },
+      {
+        "ts": 1796688333.2,
+        "event": "ok:reddit_browse",
+        "detail": "r/AskReddit"
       }
     ],
     "last_day": 3,
-    "done_today": [],
+    "done_today": [
+      {
+        "day": 3,
+        "key": "day3:w0:gmail_activity"
+      },
+      {
+        "day": 3,
+        "key": "day3:w0:reddit_browse"
+      },
+      {
+        "day": 3,
+        "key": "day3:w0:reddit_upvote"
+      },
+      {
+        "day": 3,
+        "key": "day3:w0:youtube_like"
+      },
+      {
+        "day": 3,
+        "key": "day3:w1:gmail_activity"
+      },
+      {
+        "day": 3,
+        "key": "day3:w1:reddit_browse"
+      }
+    ],
     "windows": {
       "day3": [
         67264.4,

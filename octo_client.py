@@ -36,10 +36,21 @@ class OctoLocalClient:
         return f"{self.base_url}{path}"
 
     def _request(self, method: str, path: str, json: dict[str, Any] | None = None) -> Any:
-        try:
-            resp = requests.request(method, self._url(path), json=json, timeout=self.timeout)
-        except requests.RequestException as exc:
-            raise OctoAPIError(f"local Octo API unreachable at {self.base_url}: {exc}") from exc
+        import time
+
+        last: Exception | None = None
+        for attempt in range(6):
+            try:
+                resp = requests.request(method, self._url(path), json=json,
+                                        timeout=self.timeout)
+                break
+            except requests.RequestException as exc:
+                last = exc
+                time.sleep(3 + attempt * 5)
+        else:
+            raise OctoAPIError(
+                f"local Octo API unreachable at {self.base_url}: {last}") from last
+
         if resp.status_code == 404:
             raise ProfileNotFound(f"local API 404 for {path}")
         data: Any

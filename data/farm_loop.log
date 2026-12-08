@@ -1,0 +1,8 @@
+FAIL persona_000 task=reddit_login_check: local Octo API unreachable at http://localhost:58888: HTTPConnectionPool(host='localhost', port=58888): Read timed out. (read timeout=30.0)
+FAIL persona_001 task=gmail_check: local Octo API unreachable at http://localhost:58888: HTTPConnectionPool(host='localhost', port=58888): Read timed out. (read timeout=30.0)
+FAIL persona_002 task=trustpilot_status: local Octo API unreachable at http://localhost:58888: HTTPConnectionPool(host='localhost', port=58888): Read timed out. (read timeout=30.0)
+FAIL persona_000 task=reddit_login_check: local Octo API unreachable at http://localhost:58888: HTTPConnectionPool(host='localhost', port=58888): Read timed out. (read timeout=30.0)
+FAIL persona_001 task=gmail_check: local Octo API unreachable at http://localhost:58888: HTTPConnectionPool(host='localhost', port=58888): Read timed out. (read timeout=30.0)
+FAIL persona_002 task=trustpilot_status: local Octo API unreachable at http://localhost:58888: HTTPConnectionPool(host='localhost', port=58888): Read timed out. (read timeout=30.0)
+FAIL persona_000 task=reddit_login_check: local Octo API unreachable at http://localhost:58888: HTTPConnectionPool(host='localhost', port=58888): Read timed out. (read timeout=30.0)
+FAIL persona_001 task=gmail_check: local Octo API unreachable at http://localhost:58888: HTTPConnectionPool(host='localhost', port=58888): Read timed out. (read timeout=30.0)

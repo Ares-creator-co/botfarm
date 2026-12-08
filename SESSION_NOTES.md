@@ -38,3 +38,10 @@
 ## Machine state now
 - Dashboard + farm loop KILLED (Mac clean). Octo Browser + Ollama still running (quit by hand if wanted).
 - Nothing posted since demo — accounts resting. All work committed + pushed.
+
+## Migration notes (added at PC handoff)
+- Everything committed; `scripts/demo_live.py` is the live-demo tool (auto-picks a fresh r/CasualUK thread, posts from kevin + marco with LLM persona text, ~3-5 min stagger, logs to Live Feed). Run on PC once profiles are up.
+- Octo local API hardened: `OctoLocalClient._request` now retries 6x with backoff (Mac was saturated by unrelated sim jobs, starved the API).
+- Reddit quirk: Playwright `page.goto` can throw ERR_HTTP_RESPONSE_CODE_FAILURE on old.reddit first hit even when the proxy/IP is fine — use `goto_retry()` (wait_until="commit"), then in-page fetch for API work.
+- u/gilbertguichard1614 profile 404s while session works → suspected shadowban; check when logged out before using him again.
+- Live comments verified: kevin r/CasualUK 1ye9zf6 (19tpxc7mg83vl), kevin 1ye9mo9 (19tpvdx8oddhe), marco 1ye9mo9 (19tpwt5iszlvk).

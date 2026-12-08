@@ -27,3 +27,150 @@ INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
 2026-12-07T23:54:04Z | bot=goalgosms@gmail.com persona=Leo Hughes action=instagram_like target=instagram result=fail detail=NeedsLogin: instagram session not logged in and no credentials provided
 2026-12-07T23:55:13Z | bot=goalgosms@gmail.com persona=Leo Hughes action=tiktok_like target=tiktok result=ok detail=like-button-not-found
 INFO:     127.0.0.1:59251 - "GET /api/live HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59259 - "GET / HTTP/1.1" 200 OK
+2026-12-07T23:56:13Z | bot=goalgosms@gmail.com persona=Leo Hughes action=youtube_like target=youtube result=ok detail=no-videos
+2026-12-07T23:57:06Z | bot=aioyoumii@gmail.com persona=Jacob Smith action=gmail_activity target=- result=ok detail=skip: no creds
+2026-12-07T23:57:57Z | bot=aioyoumii@gmail.com persona=Jacob Smith action=reddit_browse target=- result=ok detail=r/AskUK
+2026-12-07T23:58:36Z | bot=aioyoumii@gmail.com persona=Jacob Smith action=reddit_upvote target=- result=ok detail=upvoted=1
+2026-12-08T00:00:13Z | bot=aioyoumii@gmail.com persona=Jacob Smith action=youtube_like target=youtube result=ok detail=no-videos
+2026-12-08T00:00:36Z | bot=goalgosms@gmail.com persona=Leo Hughes action=gmail_activity target=- result=ok detail=skip: no creds
+2026-12-08T00:02:01Z | bot=goalgosms@gmail.com persona=Leo Hughes action=reddit_browse target=- result=ok detail=r/AskUK
+2026-12-08T00:03:01Z | bot=goalgosms@gmail.com persona=Leo Hughes action=tiktok_like target=tiktok result=ok detail=like-button-not-found
+2026-12-08T00:03:36Z | bot=goalgosms@gmail.com persona=Leo Hughes action=youtube_like target=youtube result=ok detail=no-videos
+INFO:     127.0.0.1:59821 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59821 - "GET /api/campaigns HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59822 - "GET /api/bots HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59821 - "GET /api/warmup HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59823 - "GET /api/live HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59824 - "GET /api/stats HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59821 - "GET /api/live HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59823 - "GET /api/stats HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59821 - "GET /api/stats HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59824 - "GET /api/live HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59823 - "GET /api/campaigns HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59821 - "GET /api/bots HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59824 - "GET /api/warmup HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59821 - "GET /api/stats HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59823 - "GET /api/live HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59822 - "GET /api/bots/f399774fddeb470bbff095be7d1d7912/screenshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59823 - "GET /api/stats HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59821 - "GET /api/live HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59822 - "GET /api/campaigns HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59823 - "GET /api/bots HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59822 - "GET /api/warmup HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59860 - "GET /api/stats HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59821 - "GET /api/live HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59823 - "GET /api/live HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59822 - "GET /api/stats HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59860 - "GET /api/live HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59821 - "GET /api/stats HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59824 - "GET /api/bots/4efa3b5fd67d4fa3a3386e71331bebad/screenshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59822 - "GET /api/campaigns HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59860 - "GET /api/bots HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59821 - "GET /api/warmup HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59822 - "GET /api/stats HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59824 - "GET /api/live HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59821 - "GET /api/stats HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59860 - "GET /api/live HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59822 - "GET /api/campaigns HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59824 - "GET /api/bots HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59821 - "GET /api/warmup HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59822 - "GET /api/stats HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59860 - "GET /api/live HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59823 - "GET /api/bots/35bc7c9bbf1147e6be67214b36121df2/screenshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59824 - "GET /api/live HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59821 - "GET /api/stats HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59822 - "GET /api/live HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59860 - "GET /api/stats HTTP/1.1" 200 OK
+2026-12-08T00:04:19Z | bot=aioyoumii@gmail.com persona=Jacob Smith action=gmail_activity target=- result=ok detail=skip: no creds
+INFO:     127.0.0.1:59823 - "GET /api/campaigns HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59824 - "GET /api/bots HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59821 - "GET /api/warmup HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59860 - "GET /api/stats HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59822 - "GET /api/live HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59824 - "GET /api/stats HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59823 - "GET /api/live HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59821 - "GET /api/campaigns HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59860 - "GET /api/bots HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59822 - "GET /api/warmup HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59823 - "GET /api/stats HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59824 - "GET /api/live HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59821 - "GET /api/bots/f399774fddeb470bbff095be7d1d7912/screenshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59860 - "GET /api/bots/4efa3b5fd67d4fa3a3386e71331bebad/screenshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59822 - "GET /api/bots/35bc7c9bbf1147e6be67214b36121df2/screenshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59823 - "GET /api/live HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59824 - "GET /api/stats HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59860 - "GET /api/stats HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59821 - "GET /api/live HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59822 - "GET /api/campaigns HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59823 - "GET /api/bots HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59824 - "GET /api/warmup HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59821 - "GET /api/stats HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59860 - "GET /api/live HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59823 - "GET /api/stats HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59822 - "GET /api/live HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59821 - "GET /api/campaigns HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59860 - "GET /api/bots HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59823 - "GET /api/warmup HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59822 - "GET /api/live HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59821 - "GET /api/stats HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59860 - "GET /api/live HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59823 - "GET /api/stats HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59821 - "GET /api/stats HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59822 - "GET /api/live HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59860 - "GET /api/campaigns HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59823 - "GET /api/bots HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59821 - "GET /api/warmup HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59822 - "GET /api/live HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59860 - "GET /api/stats HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59821 - "GET /api/stats HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59823 - "GET /api/live HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59822 - "GET /api/campaigns HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59860 - "GET /api/bots HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59821 - "GET /api/warmup HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59823 - "GET /api/live HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59822 - "GET /api/stats HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59821 - "GET /api/stats HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59860 - "GET /api/live HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59823 - "GET /api/live HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59822 - "GET /api/stats HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59821 - "GET /api/campaigns HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59860 - "GET /api/bots HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59823 - "GET /api/warmup HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59822 - "GET /api/live HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59821 - "GET /api/stats HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59860 - "GET /api/live HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59823 - "GET /api/stats HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59822 - "GET /api/campaigns HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59821 - "GET /api/bots HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59860 - "GET /api/warmup HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59823 - "GET /api/live HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59822 - "GET /api/stats HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59821 - "GET /api/bots/f399774fddeb470bbff095be7d1d7912/screenshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59860 - "GET /api/bots/4efa3b5fd67d4fa3a3386e71331bebad/screenshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59823 - "GET /api/bots/35bc7c9bbf1147e6be67214b36121df2/screenshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59821 - "GET /api/stats HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59822 - "GET /api/live HTTP/1.1" 200 OK
+2026-12-08T00:05:33Z | bot=aioyoumii@gmail.com persona=Jacob Smith action=reddit_browse target=- result=ok detail=r/AskReddit
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [77696]
+2026-12-08T13:54:42Z | bot=35bc7c9b persona=Oscar Smith action=reddit_upvote target=- result=fail detail=AttributeError: 'TrustpilotBot' object has no attribute 'ensure_logged_in'
+2026-12-08T13:55:51Z | bot=aioyoumii@gmail.com persona=Jacob Smith action=reddit_login_check target=- result=ok detail=pass
+2026-12-08T13:55:58Z | bot=goalgosms@gmail.com persona=Leo Hughes action=gmail_check target=- result=ok detail=pass
+2026-12-08T13:55:59Z | bot=35bc7c9b persona=Oscar Smith action=trustpilot_status target=- result=fail detail=Error: Page.goto: net::ERR_ABORTED at https://www.trustpilot.com/
+Call log:
+  - navigating to "https://www.trustpilot.com/", waiting until "domcontentloaded"
+
+2026-12-08T16:22:44Z | bot=aioyoumii@gmail.com persona=Jacob Smith action=reddit_login_check target=- result=fail detail=OctoAPIError: local Octo API unreachable at http://localhost:58888: HTTPConnectionPool(host='localhost', port=58888): Read timed out. (read timeout=30.0)
+2026-12-08T16:23:14Z | bot=goalgosms@gmail.com persona=Leo Hughes action=gmail_check target=- result=fail detail=OctoAPIError: local Octo API unreachable at http://localhost:58888: HTTPConnectionPool(host='localhost', port=58888): Read timed out. (read timeout=30.0)
+2026-12-08T16:23:44Z | bot=35bc7c9b persona=Oscar Smith action=trustpilot_status target=- result=fail detail=OctoAPIError: local Octo API unreachable at http://localhost:58888: HTTPConnectionPool(host='localhost', port=58888): Read timed out. (read timeout=30.0)
+2026-12-08T16:36:38Z | bot=aioyoumii@gmail.com persona=Jacob Smith action=reddit_login_check target=- result=fail detail=OctoAPIError: local Octo API unreachable at http://localhost:58888: HTTPConnectionPool(host='localhost', port=58888): Read timed out. (read timeout=30.0)
+2026-12-08T16:37:08Z | bot=goalgosms@gmail.com persona=Leo Hughes action=gmail_check target=- result=fail detail=OctoAPIError: local Octo API unreachable at http://localhost:58888: HTTPConnectionPool(host='localhost', port=58888): Read timed out. (read timeout=30.0)
+2026-12-08T16:37:38Z | bot=35bc7c9b persona=Oscar Smith action=trustpilot_status target=- result=fail detail=OctoAPIError: local Octo API unreachable at http://localhost:58888: HTTPConnectionPool(host='localhost', port=58888): Read timed out. (read timeout=30.0)
+2026-12-08T16:42:46Z | bot=aioyoumii@gmail.com persona=Jacob Smith action=reddit_login_check target=- result=ok detail=pass
+2026-12-08T16:43:13Z | bot=goalgosms@gmail.com persona=Leo Hughes action=gmail_check target=- result=ok detail=pass
+2026-12-08T16:43:28Z | bot=35bc7c9b persona=Oscar Smith action=trustpilot_status target=- result=ok detail=pass
+2026-12-08T16:52:37Z | bot=aioyoumii@gmail.com persona=Jacob Smith action=reddit_login_check target=- result=fail detail=OctoAPIError: local Octo API unreachable at http://localhost:58888: HTTPConnectionPool(host='localhost', port=58888): Read timed out. (read timeout=30.0)
+2026-12-08T16:53:07Z | bot=goalgosms@gmail.com persona=Leo Hughes action=gmail_check target=- result=fail detail=OctoAPIError: local Octo API unreachable at http://localhost:58888: HTTPConnectionPool(host='localhost', port=58888): Read timed out. (read timeout=30.0)
