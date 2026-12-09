@@ -1,0 +1,7 @@
+INFO:     Started server process [39088]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+C:\botfarm\server.py:860: RuntimeWarning: coroutine 'ScreenManager._drop' was never awaited
+  self.mgr.screens._drop(self.uuid)
+RuntimeWarning: Enable tracemalloc to get the object allocation traceback

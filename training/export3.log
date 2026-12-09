@@ -1,0 +1,81 @@
+🦥 Unsloth: Will patch your computer to enable 2x faster free finetuning.
+W1209 02:57:44.281000 17036 Lib\site-packages\torch\distributed\elastic\multiprocessing\redirects.py:29] NOTE: Redirects are currently not supported in Windows or MacOs.
+Unsloth: xformers does not load with torch 2.11.0+cu128, using PyTorch attention (UNSLOTH_ENABLE_LOGGING=1 for the fix).
+🦥 Unsloth Zoo will now patch everything to make training faster!
+==((====))==  Unsloth 2026.12.5: Fast Llama patching. Transformers: 5.17.0.
+   \\   /|    Quadro RTX 5000. Num GPUs = 1. Max memory: 16.0 GB. Platform: Windows.
+O^O/ \_/ \    Torch: 2.11.0+cu128. CUDA: 7.5. CUDA Toolkit: 12.8. Triton: 3.2.0
+\        /    Bfloat16 = FALSE. FA [Xformers = None. FA2 = False]
+ "-____-"     Free license: http://github.com/unslothai/unsloth
+Unsloth: Fast downloading is enabled - ignore downloading bars which are red colored!
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/291 [00:00<?, ?it/s]Loading weights:   1%|          | 2/291 [00:00<00:20, 13.87it/s]Loading weights:   3%|▎         | 10/291 [00:00<00:10, 27.99it/s]Loading weights:   4%|▍         | 13/291 [00:00<00:10, 25.32it/s]Loading weights:   6%|▌         | 18/291 [00:00<00:08, 31.99it/s]Loading weights:   8%|▊         | 22/291 [00:00<00:07, 34.21it/s]Loading weights:  11%|█         | 31/291 [00:00<00:05, 49.35it/s]Loading weights:  13%|█▎        | 38/291 [00:00<00:04, 55.03it/s]Loading weights:  15%|█▌        | 45/291 [00:01<00:04, 55.23it/s]Loading weights:  18%|█▊        | 51/291 [00:01<00:04, 55.66it/s]Loading weights:  21%|██▏       | 62/291 [00:01<00:03, 67.01it/s]Loading weights:  24%|██▎       | 69/291 [00:01<00:03, 66.24it/s]Loading weights:  26%|██▌       | 76/291 [00:01<00:03, 61.36it/s]Loading weights:  29%|██▊       | 83/291 [00:01<00:03, 58.97it/s]Loading weights:  31%|███▏      | 91/291 [00:01<00:03, 60.96it/s]Loading weights:  34%|███▍      | 100/291 [00:01<00:03, 63.24it/s]Loading weights:  37%|███▋      | 108/291 [00:02<00:02, 64.48it/s]Loading weights:  40%|███▉      | 116/291 [00:02<00:02, 66.81it/s]Loading weights:  42%|████▏     | 123/291 [00:02<00:02, 65.61it/s]Loading weights:  45%|████▍     | 130/291 [00:02<00:02, 66.45it/s]Loading weights:  47%|████▋     | 137/291 [00:02<00:02, 64.77it/s]Loading weights:  49%|████▉     | 144/291 [00:02<00:02, 64.71it/s]Loading weights:  52%|█████▏    | 152/291 [00:02<00:02, 67.55it/s]Loading weights:  55%|█████▍    | 159/291 [00:02<00:02, 63.86it/s]Loading weights:  57%|█████▋    | 166/291 [00:02<00:02, 61.02it/s]Loading weights:  59%|█████▉    | 173/291 [00:03<00:01, 59.63it/s]Loading weights:  62%|██████▏   | 181/291 [00:03<00:01, 56.63it/s]Loading weights:  65%|██████▍   | 188/291 [00:03<00:01, 58.17it/s]Loading weights:  67%|██████▋   | 195/291 [00:03<00:01, 55.97it/s]Loading weights:  70%|██████▉   | 203/291 [00:03<00:01, 58.93it/s]Loading weights:  72%|███████▏  | 209/291 [00:03<00:01, 57.67it/s]Loading weights:  74%|███████▍  | 216/291 [00:03<00:01, 60.05it/s]Loading weights:  77%|███████▋  | 224/291 [00:03<00:01, 62.14it/s]Loading weights:  79%|███████▉  | 231/291 [00:04<00:01, 59.99it/s]Loading weights:  82%|████████▏ | 240/291 [00:04<00:00, 64.78it/s]Loading weights:  85%|████████▍ | 247/291 [00:04<00:00, 65.07it/s]Loading weights:  87%|████████▋ | 254/291 [00:04<00:00, 60.95it/s]Loading weights:  90%|████████▉ | 261/291 [00:04<00:00, 60.27it/s]Loading weights:  93%|█████████▎| 270/291 [00:04<00:00, 66.30it/s]Loading weights:  96%|█████████▌| 278/291 [00:04<00:00, 68.64it/s]Loading weights:  98%|█████████▊| 285/291 [00:04<00:00, 67.63it/s]Loading weights: 100%|██████████| 291/291 [00:04<00:00, 59.94it/s]
+Unsloth: Will load C:\botfarm\training\out\adapter as a legacy tokenizer.
+Unsloth 2026.12.5 patched 32 layers with 32 QKV layers, 32 O layers and 32 MLP layers.
+Unsloth: compiling each transformer block as one region (LlamaDecoderLayer).
+Unsloth: Merging model weights to 16-bit format...
+Unsloth: Restored added_tokens_decoder metadata in C:\botfarm\training\out\gguf-f16\tokenizer_config.json.
+Found HuggingFace hub cache directory: C:\Users\Admin\.cache\huggingface\hub
+Fetching 1 files:   0%|          | 0/1 [00:00<?, ?it/s]Fetching 1 files: 100%|██████████| 1/1 [00:00<00:00,  5.20it/s]Fetching 1 files: 100%|██████████| 1/1 [00:00<00:00,  5.17it/s]
+Checking cache directory for required files...
+Unsloth: Copying 4 files from cache to `C:\botfarm\training\out\gguf-f16`:   0%|          | 0/4 [00:00<?, ?it/s]Unsloth: Copying 4 files from cache to `C:\botfarm\training\out\gguf-f16`: 100%|██████████| 4/4 [00:00<00:00, 3976.59it/s]
+Successfully copied all 4 files from cache to `C:\botfarm\training\out\gguf-f16`
+Checking cache directory for required files...
+Cache check failed: tokenizer.model not found in local cache.
+Not all required files found in cache. Will proceed with downloading.
+Unsloth: Preparing safetensor model files:   0%|          | 0/4 [00:00<?, ?it/s]Unsloth: Preparing safetensor model files: 100%|██████████| 4/4 [00:00<00:00, 313.46it/s]
+Unsloth: Merging weights into 16bit:   0%|          | 0/4 [00:00<?, ?it/s]Unsloth: Merging weights into 16bit:  25%|██▌       | 1/4 [00:15<00:47, 15.84s/it]Unsloth: Merging weights into 16bit:  50%|█████     | 2/4 [00:32<00:32, 16.35s/it]Unsloth: Merging weights into 16bit:  75%|███████▌  | 3/4 [00:48<00:16, 16.29s/it]Unsloth: Merging weights into 16bit: 100%|██████████| 4/4 [00:52<00:00, 11.28s/it]Unsloth: Merging weights into 16bit: 100%|██████████| 4/4 [00:52<00:00, 13.09s/it]
+Unsloth: Removed 1 weight file(s) an earlier export left in C:\botfarm\training\out\gguf-f16: model.safetensors
+Unsloth: Merge process complete. Saved to `C:\botfarm\training\out\gguf-f16`
+Unsloth: Converting to GGUF format...
+Unsloth: Patched 256 special token(s) in C:\botfarm\training\out\gguf-f16/tokenizer.model from NORMAL to CONTROL type so llama.cpp / GGUF chat inference works correctly.
+==((====))==  Unsloth: Conversion from HF to GGUF information
+   \\   /|    [0] Installing llama.cpp might take 3 minutes.
+O^O/ \_/ \    [1] Converting HF to GGUF f16 might take 3 minutes.
+\        /    [2] Single-pass export: converting straight to ['f16'] - no separate quantize step.
+ "-____-"     In total, you will have to wait at least 6 minutes.
+
+Unsloth: llama.cpp found in the system. Skipping installation.
+Unsloth: Preparing converter script...
+Unsloth: [1] Converting model into f16 GGUF format.
+This might take 3 minutes...
+Unsloth: Initial conversion completed! Files: ['C:\\botfarm\\training\\out\\gguf-f16_gguf\\Llama-3.1-8B.F16.gguf']
+Unsloth: Model files cleanup...
+Unsloth: All GGUF conversions completed successfully!
+Generated files: ['C:\\botfarm\\training\\out\\gguf-f16_gguf\\Llama-3.1-8B.F16.gguf']
+Unsloth: No Ollama template mapping found for model 'unsloth/Llama-3.1-8B'. Skipping Ollama Modelfile
+Unsloth: example usage for text only LLMs: C:\Users\Admin\.unsloth\llama.cpp\build\bin\Release\llama-cli.exe --model C:\botfarm\training\out\gguf-f16_gguf\Llama-3.1-8B.F16.gguf -p "why is the sky blue?"
+Unsloth: Merging model weights to 16-bit format...
+Unsloth: Restored added_tokens_decoder metadata in C:\botfarm\training\out\gguf-q4\tokenizer_config.json.
+Found HuggingFace hub cache directory: C:\Users\Admin\.cache\huggingface\hub
+Fetching 1 files:   0%|          | 0/1 [00:00<?, ?it/s]Fetching 1 files: 100%|██████████| 1/1 [00:00<00:00,  4.11it/s]Fetching 1 files: 100%|██████████| 1/1 [00:00<00:00,  4.10it/s]
+Checking cache directory for required files...
+Unsloth: Copying 4 files from cache to `C:\botfarm\training\out\gguf-q4`:   0%|          | 0/4 [00:00<?, ?it/s]Unsloth: Copying 4 files from cache to `C:\botfarm\training\out\gguf-q4`: 100%|██████████| 4/4 [00:00<00:00, 4024.28it/s]
+Successfully copied all 4 files from cache to `C:\botfarm\training\out\gguf-q4`
+Checking cache directory for required files...
+Cache check failed: tokenizer.model not found in local cache.
+Not all required files found in cache. Will proceed with downloading.
+Unsloth: Preparing safetensor model files:   0%|          | 0/4 [00:00<?, ?it/s]Unsloth: Preparing safetensor model files: 100%|██████████| 4/4 [00:00<00:00, 415.69it/s]
+Unsloth: Merging weights into 16bit:   0%|          | 0/4 [00:00<?, ?it/s]Unsloth: Merging weights into 16bit:  25%|██▌       | 1/4 [00:21<01:04, 21.37s/it]Unsloth: Merging weights into 16bit:  50%|█████     | 2/4 [00:42<00:42, 21.01s/it]Unsloth: Merging weights into 16bit:  75%|███████▌  | 3/4 [01:02<00:20, 20.82s/it]Unsloth: Merging weights into 16bit: 100%|██████████| 4/4 [01:06<00:00, 14.21s/it]Unsloth: Merging weights into 16bit: 100%|██████████| 4/4 [01:06<00:00, 16.70s/it]
+Unsloth: Removed 1 weight file(s) an earlier export left in C:\botfarm\training\out\gguf-q4: model.safetensors
+Unsloth: Merge process complete. Saved to `C:\botfarm\training\out\gguf-q4`
+Unsloth: Converting to GGUF format...
+Unsloth: Patched 256 special token(s) in C:\botfarm\training\out\gguf-q4/tokenizer.model from NORMAL to CONTROL type so llama.cpp / GGUF chat inference works correctly.
+==((====))==  Unsloth: Conversion from HF to GGUF information
+   \\   /|    [0] Installing llama.cpp might take 3 minutes.
+O^O/ \_/ \    [1] Converting HF to GGUF f16 might take 3 minutes.
+\        /    [2] Converting GGUF f16 to ['q4_k_m'] might take 10 minutes each.
+ "-____-"     In total, you will have to wait at least 16 minutes.
+
+Unsloth: llama.cpp found in the system. Skipping installation.
+Unsloth: Preparing converter script...
+Unsloth: [1] Converting model into f16 GGUF format.
+This might take 3 minutes...
+Unsloth: Initial conversion completed! Files: ['C:\\botfarm\\training\\out\\gguf-q4_gguf\\Llama-3.1-8B.F16.gguf']
+Unsloth: [2] Converting GGUF f16 into q4_k_m. This might take 10 minutes...
+Unsloth: Model files cleanup...
+Unsloth: All GGUF conversions completed successfully!
+Generated files: ['C:\\botfarm\\training\\out\\gguf-q4_gguf\\Llama-3.1-8B.Q4_K_M.gguf']
+Unsloth: No Ollama template mapping found for model 'unsloth/Llama-3.1-8B'. Skipping Ollama Modelfile
+Unsloth: example usage for text only LLMs: C:\Users\Admin\.unsloth\llama.cpp\build\bin\Release\llama-cli.exe --model C:\botfarm\training\out\gguf-q4_gguf\Llama-3.1-8B.Q4_K_M.gguf -p "why is the sky blue?"
+GGUF written under C:\botfarm\training\out — point Modelfile at the q4 .gguf file

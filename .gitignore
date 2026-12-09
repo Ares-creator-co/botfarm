@@ -6,3 +6,7 @@ data/personas.json
 data/campaigns.json
 data/logs/
 .DS_Store
+
+# Large model artifacts (145GB) - keep adapters only
+training/out*/merged/
+training/out*/gguf*/

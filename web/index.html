@@ -90,8 +90,21 @@ input[type=checkbox]{accent-color:var(--accent)}
 .ev time{color:var(--dim);font-size:11px;flex:0 0 64px;text-align:right}
 .shots{display:flex;gap:12px;margin-bottom:18px;flex-wrap:wrap}
 .shot{background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:8px;text-align:center}
-.shot img{width:150px;height:100px;object-fit:cover;border-radius:6px;display:block;background:#000}
+.shot img{width:150px;height:100px;object-fit:cover;border-radius:6px;display:block;background:#000;cursor:zoom-in;transition:border .15s}
+.shot img:hover{outline:2px solid var(--accent)}
 .shot .muted{margin-top:5px;display:block}
+.shot-idle{width:150px;height:100px;border-radius:6px;background:#000;color:var(--dim);
+  display:flex;align-items:center;justify-content:center;font-size:11px}
+.shot-url{display:block;max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:10px!important}
+#lightbox{display:none;position:fixed;inset:0;background:rgba(5,6,9,.88);z-index:100;
+  align-items:center;justify-content:center;flex-direction:column;gap:12px;padding:40px}
+#lightbox.open{display:flex}
+#lightbox img{max-width:92vw;max-height:82vh;border-radius:10px;border:1px solid var(--border2);
+  background:#000;box-shadow:0 20px 80px rgba(0,0,0,.6)}
+#lightbox .cap{color:var(--muted);font-size:13px}
+#lightbox .close{position:absolute;top:18px;right:24px;background:var(--panel);border:1px solid var(--border2);
+  color:var(--text);border-radius:8px;padding:6px 14px;cursor:pointer;font-size:13px}
+#lightbox .close:hover{border-color:var(--accent);color:var(--accent2)}
 .run-row{display:flex;align-items:center;gap:14px;margin-bottom:18px}
 .run-result{font-size:13px;color:var(--muted)}
 .run-result .ok{color:var(--ok)}.run-result .bad{color:var(--err)}
@@ -155,6 +168,7 @@ tr:last-child td{border-bottom:none}
       <button class="btn" id="run-one">Run a bot now</button>
       <div class="run-result" id="run-result">Executes the next due task on the newest campaign.</div>
     </div>
+    <div class="muted" id="screens-status" style="display:none;margin-bottom:10px"></div>
     <div class="shots" id="shots"></div>
     <div class="feed">
       <div class="feed-head"><h3><span class="live-dot"></span>Activity</h3><span class="muted" id="feed-count"></span></div>
@@ -201,26 +215,38 @@ tr:last-child td{border-bottom:none}
   <!-- ACCOUNTS -->
   <div class="panel" id="tab-accounts">
     <h2>Accounts</h2>
-    <div class="sub">Bulk-import accounts (CSV).</div>
+    <div class="sub">Bulk-import accounts (CSV). Imports are merged by email — existing addresses are kept.</div>
     <div class="card">
       <label>Paste accounts.csv (platform,email,password,imap_pass,proxy,extra)</label>
       <textarea id="a-csv" placeholder="reddit,bob@x.com,pass123,imappass,host:port:user:pass,note"></textarea>
       <div style="margin-top:12px"><button class="btn" id="a-import">Import</button></div>
       <div class="msg" id="a-msg"></div>
     </div>
+    <div class="card">
+      <h3>Imported accounts <span class="muted" id="a-count"></span></h3>
+      <div id="a-summary" class="muted" style="margin-bottom:10px"></div>
+      <div style="overflow-x:auto"><table>
+        <thead><tr><th>Platform</th><th>Email</th><th>IMAP</th><th>Proxy</th><th>Status</th></tr></thead>
+        <tbody id="a-rows"></tbody></table></div>
+    </div>
   </div>
 
   <!-- SETTINGS -->
   <div class="panel" id="tab-settings">
     <h2>Settings</h2>
-    <div class="sub">API credentials.</div>
+    <div class="sub">API credentials. Saved values stay configured — leave a field blank to keep it.</div>
     <div class="card">
-      <label>Octo cloud API token</label><input type="password" id="s-octo" placeholder="OCTO_API_TOKEN">
-      <label>Byteful proxy key</label><input type="password" id="s-byteful" placeholder="BYTEFUL_PROXY_KEY">
+      <label>Octo cloud API token <span class="badge" id="s-octo-state"></span></label><input type="password" id="s-octo" placeholder="OCTO_API_TOKEN">
+      <label>Byteful proxy key <span class="badge" id="s-byteful-state"></span></label><input type="password" id="s-byteful" placeholder="BYTEFUL_PROXY_KEY">
       <div style="margin-top:16px"><button class="btn" id="s-save">Save</button></div>
       <div class="msg" id="s-msg"></div>
     </div>
   </div>
+<div id="lightbox" onclick="if(event.target===this)closeLightbox()">
+  <button class="close" onclick="closeLightbox()">Close ✕</button>
+  <img id="lightbox-img" src="" alt="bot view">
+  <div class="cap" id="lightbox-cap"></div>
+</div>
 </main>
 
 <script>
@@ -233,6 +259,7 @@ document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>{
 async function api(path,opts){const r=await fetch(path,opts);const t=await r.text();let d;try{d=JSON.parse(t)}catch{d=t}
   if(!r.ok)throw new Error((d&&d.detail)||r.status+' '+r.statusText);return d;}
 function esc(s){return String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function fmtAction(s){s=String(s||'never');const i=s.indexOf(' |');return i>0?s.slice(0,i):s;}
 function ago(ts){
   if(!ts)return'';
   const s=Math.max(0,Date.now()/1000-ts);
@@ -268,23 +295,93 @@ async function loadLive(){
         <div class="what"><b>${esc(e.action)}</b>${e.persona?' · '+esc(e.persona):''} → ${esc(e.target||'-')}${e.detail?' · '+esc(e.detail):''}</div>
         ${resultBadge(e.result)}<time>${ago(e.ts)}</time></div>`;
     }).join('')||'<div class="ev"><div class="what muted">no activity yet</div></div>';
-    renderShots(live.active_profiles||[]);
   }catch(e){$('feed').innerHTML=`<div class="ev"><div class="what err">${esc(e.message)}</div></div>`;}
 }
-let _shotTimer=0,_shotBusy=false;
-async function renderShots(active){
-  if(!active.length){$('shots').innerHTML='';return;}
-  if(Date.now()-_shotTimer<30000||_shotBusy)return;
-  _shotTimer=Date.now();_shotBusy=true;
-  const out=[];
-  for(const u of active.slice(0,4)){
-    try{
-      const s=await api(`/api/bots/${u}/screenshot`);
-      out.push(`<div class="shot"><img src="data:image/png;base64,${s.b64}" alt="shot"><span class="muted">${esc(u.slice(0,8))}</span></div>`);
-    }catch(e){out.push('');}
-  }
-  $('shots').innerHTML=out.join('');_shotBusy=false;
+let _screens={},_everLive=new Set(),_es={},_esFrames={};
+function idleText(uuid){
+  const s=_screens[uuid]||{};
+  if(s.state==='offline')return'bot offline';
+  if(s.state==='capturing')return'capturing…';
+  return _everLive.has(uuid)?'no page open':'connecting…';
 }
+function openLightbox(uuid){
+  const d=_screens[uuid];
+  if(!d||!d.b64)return;
+  $('lightbox-img').src='data:image/jpeg;base64,'+d.b64;
+  $('lightbox-cap').textContent=(d.label||uuid.slice(0,8))+' live view — '+new Date().toLocaleTimeString();
+  $('lightbox').classList.add('open');
+}
+function closeLightbox(){$('lightbox').classList.remove('open');}
+function applyFrame(uuid,d){
+  const prev=_screens[uuid]||{};
+  _screens[uuid]={...prev,...d,uuid,label:d.label||prev.label||uuid.slice(0,8)};
+  if(d.b64)_everLive.add(uuid);
+  const el=document.querySelector(`.shot[data-uuid="${uuid}"]`);
+  if(el){
+    const img=el.querySelector('img');
+    if(d.b64){
+      if(img){img.src='data:image/jpeg;base64,'+d.b64;}
+      else{const idle=el.querySelector('.shot-idle');if(idle)idle.outerHTML=`<img src="data:image/jpeg;base64,${d.b64}" alt="shot">`;}
+    }else if(img){img.outerHTML=`<div class="shot-idle">${idleText(uuid)}</div>`;}
+    else{const idle=el.querySelector('.shot-idle');if(idle)idle.textContent=idleText(uuid);}
+    const urlEl=el.querySelector('.shot-url');
+    if(urlEl)urlEl.textContent=d.url||'';
+  }
+  if($('lightbox').classList.contains('open')&&$('lightbox').dataset.uuid===uuid&&d.b64){
+    $('lightbox-img').src='data:image/jpeg;base64,'+d.b64;
+    $('lightbox-cap').textContent=_screens[uuid].label+' live view — '+new Date().toLocaleTimeString();
+  }
+}
+function subscribe(uuid){
+  if(_es[uuid])return;
+  const es=new EventSource(`/api/stream/${uuid}`);
+  _es[uuid]=es;
+  es.onmessage=e=>{
+    try{
+      const d=JSON.parse(e.data);
+      _esFrames[uuid]=Date.now();
+      applyFrame(uuid,d);
+      const st=$('screens-status');
+      const allHaveFrame=[...document.querySelectorAll('.shot')].every(el=>el.querySelector('img'));
+      if(allHaveFrame)st.style.display='none';
+    }catch(err){}
+  };
+  es.onerror=()=>{_everLive.delete(uuid);};
+}
+function cardHtml(uuid,label){
+  return `<div class="shot" data-uuid="${uuid}">
+    <div class="shot-idle">connecting…</div>
+    <span class="muted"><b>${esc(label)}</b> — click to enlarge</span>
+    <span class="muted shot-url"></span>
+  </div>`;
+}
+let _rosterBusy=false;
+async function loadScreens(){
+  const st=$('screens-status');
+  if(_rosterBusy)return;_rosterBusy=true;
+  try{
+    const bots=await api('/api/bots');
+    const grid=$('shots');
+    const wanted=bots.map(b=>[b.uuid,b.persona||b.label]);
+    wanted.forEach(([uuid,label])=>{
+      const prev=grid.querySelector(`.shot[data-uuid="${uuid}"]`);
+      if(prev){grid.appendChild(prev);}else{
+        const tmp=document.createElement('div');tmp.innerHTML=cardHtml(uuid,label);
+        grid.appendChild(tmp.firstChild);
+      }
+    });
+    wanted.forEach(([uuid])=>subscribe(uuid));
+    const noFrame=[...grid.children].filter(el=>!el.querySelector('img')).length;
+    if(noFrame){st.style.display='block';st.textContent=`connecting to ${noFrame} bot browser${noFrame>1?'s':''}…`;}
+    else st.style.display='none';
+  }catch(e){st.style.display='block';st.innerHTML=`<span class="err">live grid offline — ${esc(e.message)}</span>`;}
+  _rosterBusy=false;
+}
+document.addEventListener('click',e=>{
+  const shot=e.target.closest('.shot');
+  if(shot&&shot.dataset.uuid){$('lightbox').dataset.uuid=shot.dataset.uuid;openLightbox(shot.dataset.uuid);}
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeLightbox();});
 $('run-one').onclick=async()=>{
   $('run-one').disabled=true;
   $('run-result').innerHTML='<span class="muted">running… (takes up to 2 min)</span>';
@@ -355,7 +452,7 @@ async function loadBots(){
         <div class="kv"><span class="k">email</span><span>${esc(b.email||'—')}</span></div>
         <div class="kv"><span class="k">warm-up stage</span><span>${w.started?esc(w.stage)+' · day '+w.day:'not started'}</span></div>
         <div class="kv"><span class="k">status</span><span>${b.warm?'<span class="badge ok">warm</span>':'<span class="badge">warming</span>'}</span></div>
-        <div class="kv"><span class="k">last action</span><span class="muted">${esc(b.last_action||'never')}</span></div>
+        <div class="kv"><span class="k">last action</span><span class="muted">${esc(fmtAction(b.last_action))}</span></div>
         <div class="bot-actions">
           <button class="btn ghost" onclick="testBot('${b.uuid}',this)">Test</button>
           <button class="btn ghost" onclick="resetWarm('${b.uuid}',this)">Reset warm-up</button>
@@ -378,11 +475,37 @@ async function testBot(uuid,btn){
 }
 
 /* ---------- accounts & settings ---------- */
+async function loadAccounts(){
+  try{
+    const d=await api('/api/accounts');
+    $('a-count').textContent='('+d.total+')';
+    const bp=d.by_platform||{};
+    $('a-summary').textContent=Object.keys(bp).length
+      ?Object.entries(bp).map(([k,v])=>k+': '+v).join(' · ')
+      :'no accounts imported yet';
+    $('a-rows').innerHTML=(d.accounts||[]).map(a=>`<tr>
+      <td><span class="badge acc">${esc(a.platform)}</span></td>
+      <td>${esc(a.email)}</td>
+      <td>${a.has_imap?'yes':'—'}</td>
+      <td>${a.has_proxy?'yes':'—'}</td>
+      <td><span class="badge ${a.status==='ok'?'ok':'err'}">${esc(a.status)}</span></td></tr>`).join('')
+      ||'<tr><td colspan="5" class="muted">no accounts yet</td></tr>';
+  }catch(e){$('a-rows').innerHTML=`<tr><td colspan="5" class="err">${esc(e.message)}</td></tr>`;}
+}
+async function loadSettings(){
+  try{
+    const d=await api('/api/settings');
+    const set=(id,ok,label)=>{const el=$(id);el.textContent=ok?(label||'configured'):'not set';el.className='badge '+(ok?'ok':'');};
+    set('s-octo-state',d.octo_api_token_set);
+    set('s-byteful-state',d.byteful_proxy_key_set);
+  }catch(e){}
+}
 $('a-import').onclick=async()=>{
   $('a-import').disabled=true;$('a-msg').textContent='';
   try{const r=await api('/api/accounts',{method:'POST',headers:{'Content-Type':'application/json'},
       body:JSON.stringify({csv:$('a-csv').value})});
-    $('a-msg').textContent=`parsed ${r.parsed}, added ${r.new_ ?? r.added}, total ${r.total}`+(r.errors.length?` · errors: ${r.errors.join('; ')}`:'');}
+    $('a-msg').textContent=`parsed ${r.parsed}, added ${r.new_ ?? r.added}, total ${r.total}`+(r.errors.length?` · errors: ${r.errors.join('; ')}`:'');
+    $('a-csv').value='';loadAccounts();}
   catch(e){$('a-msg').innerHTML=`<span class="err">${esc(e.message)}</span>`;}
   $('a-import').disabled=false;
 };
@@ -390,14 +513,15 @@ $('s-save').onclick=async()=>{
   $('s-save').disabled=true;$('s-msg').textContent='';
   try{const r=await api('/api/settings',{method:'POST',headers:{'Content-Type':'application/json'},
       body:JSON.stringify({octo_api_token:$('s-octo').value||null,byteful_proxy_key:$('s-byteful').value||null})});
-    $('s-msg').textContent='saved: '+(r.saved.join(', ')||'nothing changed');$('s-octo').value='';$('s-byteful').value='';}
+    $('s-msg').textContent='saved: '+(r.saved.join(', ')||'nothing changed');$('s-octo').value='';$('s-byteful').value='';loadSettings();}
   catch(e){$('s-msg').innerHTML=`<span class="err">${esc(e.message)}</span>`;}
   $('s-save').disabled=false;
 };
 
-loadCampaigns();loadBots();loadLive();
+loadCampaigns();loadBots();loadLive();loadScreens();loadAccounts();loadSettings();
 setInterval(()=>{loadCampaigns();loadBots();},5000);
 setInterval(loadLive,2000);
+setInterval(loadScreens,5000);
 </script>
 </body>
 </html>

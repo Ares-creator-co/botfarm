@@ -1,0 +1,191 @@
+🦥 Unsloth: Will patch your computer to enable 2x faster free finetuning.
+Unsloth: xformers does not load with torch 2.11.0+cu128, using PyTorch attention (UNSLOTH_ENABLE_LOGGING=1 for the fix).
+🦥 Unsloth Zoo will now patch everything to make training faster!
+==((====))==  Unsloth 2026.12.5: Fast Llama patching. Transformers: 5.17.0.
+   \\   /|    Quadro RTX 5000. Num GPUs = 1. Max memory: 16.0 GB. Platform: Windows.
+O^O/ \_/ \    Torch: 2.11.0+cu128. CUDA: 7.5. CUDA Toolkit: 12.8. Triton: 3.2.0
+\        /    Bfloat16 = FALSE. FA [Xformers = None. FA2 = False]
+ "-____-"     Free license: http://github.com/unslothai/unsloth
+Unsloth: Fast downloading is enabled - ignore downloading bars which are red colored!
+Unsloth: compiling each transformer block as one region (LlamaDecoderLayer).
+Unsloth: steps 448 trained bfloat16 weights in float32 and rounds them back stochastically, so updates smaller than bfloat16's spacing are not lost. Set UNSLOTH_BF16_STOCHASTIC_ROUNDING=0 to turn this off.
+Unsloth: Will smartly offload gradients to save VRAM!
+Unsloth: gradient checkpointing keeps 0 of 32 decoder layers' activations instead of recomputing them, using 0.00 GB of a 0.00 GB budget taken from free VRAM; shorter batches keep more. Cap it with UNSLOTH_GC_KEEP_MAX_GB = N (GB, or N% of the card), or recompute every layer with UNSLOTH_GC_KEEP_LAYERS = 0.
+Unsloth: Double buffering enabled (parallel H2D + compute) for backward pass.
+Unsloth: one-pass bfloat16 stochastic rounding is unavailable on cuda:0 (`ptxas` failed with error code 4294967295
+`ptxas` stderr:
+ptxas C:\Users\Admin\AppData\Local\Temp\tmp820xw6h4.ptx, line 147; error   : Feature '.bf16' requires .target sm_80 or higher
+ptxas C:\Users\Admin\AppData\Local\Temp\tmp820xw6h4.ptx, line 147; error   : Feature 'cvt with .f32.bf16' requires .target sm_80 or higher
+ptxas C:\Users\Admin\AppData\Local\Temp\tmp820xw6h4.ptx, line 151; error   : Feature '.bf16' requires .target sm_80 or higher
+ptxas C:\Users\Admin\AppData\Local\Temp\tmp820xw6h4.ptx, line 151; error   : Feature 'cvt with .f32.bf16' requires .target sm_80 or higher
+ptxas C:\Users\Admin\AppData\Local\Temp\tmp820xw6h4.ptx, line 155; error   : Feature '.bf16' requires .target sm_80 or higher
+ptxas C:\Users\Admin\AppData\Local\Temp\tmp820xw6h4.ptx, line 155; error   : Feature 'cvt with .f32.bf16' requires .target sm_80 or higher
+ptxas C:\Users\Admin\AppData\Local\Temp\tmp820xw6h4.ptx, line 159; error   : Feature '.bf16' requires .target sm_80 or higher
+ptxas C:\Users\Admin\AppData\Local\Temp\tmp820xw6h4.ptx, line 159; error   : Feature 'cvt with .f32.bf16' requires .target sm_80 or higher
+ptxas C:\Users\Admin\AppData\Local\Temp\tmp820xw6h4.ptx, line 163; error   : Feature '.bf16' requires .target sm_80 or higher
+ptxas C:\Users\Admin\AppData\Local\Temp\tmp820xw6h4.ptx, line 163; error   : Feature 'cvt with .f32.bf16' requires .target sm_80 or higher
+ptxas C:\Users\Admin\AppData\Local\Temp\tmp820xw6h4.ptx, line 167; error   : Feature '.bf16' requires .target sm_80 or higher
+ptxas C:\Users\Admin\AppData\Local\Temp\tmp820xw6h4.ptx, line 167; error   : Feature 'cvt with .f32.bf16' requires .target sm_80 or higher
+ptxas C:\Users\Admin\AppData\Local\Temp\tmp820xw6h4.ptx, line 171; error   : Feature '.bf16' requires .target sm_80 or higher
+ptxas C:\Users\Admin\AppData\Local\Temp\tmp820xw6h4.ptx, line 171; error   : Feature 'cvt with .f32.bf16' requires .target sm_80 or higher
+ptxas C:\Users\Admin\AppData\Local\Temp\tmp820xw6h4.ptx, line 175; error   : Feature '.bf16' requires .target sm_80 or higher
+ptxas C:\Users\Admin\AppData\Local\Temp\tmp820xw6h4.ptx, line 175; error   : Feature 'cvt with .f32.bf16' requires .target sm_80 or higher
+ptxas C:\Users\Admin\AppData\Local\Temp\tmp820xw6h4.ptx, line 227; error   : Feature '.bf16' requires .target sm_80 or higher
+ptxas C:\Users\Admin\AppData\Local\Temp\tmp820xw6h4.ptx, line 227; error   : Feature 'cvt with .f32.bf16' requires .target sm_80 or higher
+ptxas C:\Users\Admin\AppData\Local\Temp\tmp820xw6h4.ptx, line 231; error   : Feature '.bf16' requires .target sm_80 or higher
+ptxas C:\Users\Admin\AppData\Local\Temp\tmp820xw6h4.ptx, line 231; error   : Feature 'cvt with .f32.bf16' requires .target sm_80 or higher
+ptxas C:\Users\Admin\AppData\Local\Temp\tmp820xw6h4.ptx, line 235; error   : Feature '.bf16' requires .target sm_80 or higher
+ptxas C:\Users\Admin\AppData\Local\Temp\tmp820xw6h4.ptx, line 235; error   : Feature 'cvt with .f32.bf16' requires .target sm_80 or higher
+ptxas C:\Users\Admin\AppData\Local\Temp\tmp820xw6h4.ptx, line 239; error   : Feature '.bf16' requires .target sm_80 or higher
+ptxas C:\Users\Admin\AppData\Local\Temp\tmp820xw6h4.ptx, line 239; error   : Feature 'cvt with .f32.bf16' requires .target sm_80 or higher
+ptxas C:\Users\Admin\AppData\Local\Temp\tmp820xw6h4.ptx, line 243; error   : Feature '.bf16' requires .target sm_80 or higher
+ptxas C:\Users\Admin\AppData\Local\Temp\tmp820xw6h4.ptx, line 243; error   : Feature 'cvt with .f32.bf16' requires .target sm_80 or higher
+ptxas C:\Users\Admin\AppData\Local\Temp\tmp820xw6h4.ptx, line 247; error   : Feature '.bf16' requires .target sm_80 or higher
+ptxas C:\Users\Admin\AppData\Local\Temp\tmp820xw6h4.ptx, line 247; error   : Feature 'cvt with .f32.bf16' requires .target sm_80 or higher
+ptxas C:\Users\Admin\AppData\Local\Temp\tmp820xw6h4.ptx, line 251; error   : Feature '.bf16' requires .target sm_80 or higher
+ptxas C:\Users\Admin\AppData\Local\Temp\tmp820xw6h4.ptx, line 251; error   : Feature 'cvt with .f32.bf16' requires .target sm_80 or higher
+ptxas C:\Users\Admin\AppData\Local\Temp\tmp820xw6h4.ptx, line 255; error   : Feature '.bf16' requires .target sm_80 or higher
+ptxas C:\Users\Admin\AppData\Local\Temp\tmp820xw6h4.ptx, line 255; error   : Feature 'cvt with .f32.bf16' requires .target sm_80 or higher
+ptxas C:\Users\Admin\AppData\Local\Temp\tmp820xw6h4.ptx, line 307; error   : Feature '.bf16' requires .target sm_80 or higher
+ptxas C:\Users\Admin\AppData\Local\Temp\tmp820xw6h4.ptx, line 307; error   : Feature 'cvt with .f32.bf16' requires .target sm_80 or higher
+ptxas C:\Users\Admin\AppData\Local\Temp\tmp820xw6h4.ptx, line 311; error   : Feature '.bf16' requires .target sm_80 or higher
+ptxas C:\Users\Admin\AppData\Local\Temp\tmp820xw6h4.ptx, line 311; error   : Feature 'cvt with .f32.bf16' requires .target sm_80 or higher
+ptxas C:\Users\Admin\AppData\Local\Temp\tmp820xw6h4.ptx, line 315; error   : Feature '.bf16' requires .target sm_80 or higher
+ptxas C:\Users\Admin\AppData\Local\Temp\tmp820xw6h4.ptx, line 315; error   : Feature 'cvt with .f32.bf16' requires .target sm_80 or higher
+ptxas C:\Users\Admin\AppData\Local\Temp\tmp820xw6h4.ptx, line 319; error   : Feature '.bf16' requires .target sm_80 or higher
+ptxas C:\Users\Admin\AppData\Local\Temp\tmp820xw6h4.ptx, line 319; error   : Feature 'cvt with .f32.bf16' requires .target sm_80 or higher
+ptxas C:\Users\Admin\AppData\Local\Temp\tmp820xw6h4.ptx, line 323; error   : Feature '.bf16' requires .target sm_80 or higher
+ptxas C:\Users\Admin\AppData\Local\Temp\tmp820xw6h4.ptx, line 323; error   : Feature 'cvt with .f32.bf16' requires .target sm_80 or higher
+ptxas C:\Users\Admin\AppData\Local\Temp\tmp820xw6h4.ptx, line 327; error   : Feature '.bf16' requires .target sm_80 or higher
+ptxas C:\Users\Admin\AppData\Local\Temp\tmp820xw6h4.ptx, line 327; error   : Feature 'cvt with .f32.bf16' requires .target sm_80 or higher
+ptxas C:\Users\Admin\AppData\Local\Temp\tmp820xw6h4.ptx, line 331; error   : Feature '.bf16' requires .target sm_80 or higher
+ptxas C:\Users\Admin\AppData\Local\Temp\tmp820xw6h4.ptx, line 331; error   : Feature 'cvt with .f32.bf16' requires .target sm_80 or higher
+ptxas C:\Users\Admin\AppData\Local\Temp\tmp820xw6h4.ptx, line 335; error   : Feature '.bf16' requires .target sm_80 or higher
+ptxas C:\Users\Admin\AppData\Local\Temp\tmp820xw6h4.ptx, line 335; error   : Feature 'cvt with .f32.bf16' requires .target sm_80 or higher
+ptxas C:\Users\Admin\AppData\Local\Temp\tmp820xw6h4.ptx, line 387; error   : Feature '.bf16' requires .target sm_80 or higher
+ptxas C:\Users\Admin\AppData\Local\Temp\tmp820xw6h4.ptx, line 387; error   : Feature 'cvt with .f32.bf16' requires .target sm_80 or higher
+ptxas C:\Users\Admin\AppData\Local\Temp\tmp820xw6h4.ptx, line 391; error   : Feature '.bf16' requires .target sm_80 or higher
+ptxas C:\Users\Admin\AppData\Local\Temp\tmp820xw6h4.ptx, line 391; error   : Feature 'cvt with .f32.bf16' requires .target sm_80 or higher
+ptxas C:\Users\Admin\AppData\Local\Temp\tmp820xw6h4.ptx, line 395; error   : Feature '.bf16' requires .target sm_80 or higher
+ptxas C:\Users\Admin\AppData\Local\Temp\tmp820xw6h4.ptx, line 395; error   : Feature 'cvt with .f32.bf16' requires .target sm_80 or higher
+ptxas C:\Users\Admin\AppData\Local\Temp\tmp820xw6h4.ptx, line 399; error   : Feature '.bf16' requires .target sm_80 or higher
+ptxas C:\Users\Admin\AppData\Local\Temp\tmp820xw6h4.ptx, line 399; error   : Feature 'cvt with .f32.bf16' requires .target sm_80 or higher
+ptxas C:\Users\Admin\AppData\Local\Temp\tmp820xw6h4.ptx, line 403; error   : Feature '.bf16' requires .target sm_80 or higher
+ptxas C:\Users\Admin\AppData\Local\Temp\tmp820xw6h4.ptx, line 403; error   : Feature 'cvt with .f32.bf16' requires .target sm_80 or higher
+ptxas C:\Users\Admin\AppData\Local\Temp\tmp820xw6h4.ptx, line 407; error   : Feature '.bf16' requires .target sm_80 or higher
+ptxas C:\Users\Admin\AppData\Local\Temp\tmp820xw6h4.ptx, line 407; error   : Feature 'cvt with .f32.bf16' requires .target sm_80 or higher
+ptxas C:\Users\Admin\AppData\Local\Temp\tmp820xw6h4.ptx, line 411; error   : Feature '.bf16' requires .target sm_80 or higher
+ptxas C:\Users\Admin\AppData\Local\Temp\tmp820xw6h4.ptx, line 411; error   : Feature 'cvt with .f32.bf16' requires .target sm_80 or higher
+ptxas C:\Users\Admin\AppData\Local\Temp\tmp820xw6h4.ptx, line 415; error   : Feature '.bf16' requires .target sm_80 or higher
+ptxas C:\Users\Admin\AppData\Local\Temp\tmp820xw6h4.ptx, line 415; error   : Feature 'cvt with .f32.bf16' requires .target sm_80 or higher
+ptxas C:\Users\Admin\AppData\Local\Temp\tmp820xw6h4.ptx, line 1366; error   : Feature '.bf16' requires .target sm_80 or higher
+ptxas C:\Users\Admin\AppData\Local\Temp\tmp820xw6h4.ptx, line 1366; error   : Feature 'cvt.bf16.f32' requires .target sm_80 or higher
+ptxas C:\Users\Admin\AppData\Local\Temp\tmp820xw6h4.ptx, line 1369; error   : Feature '.bf16' requires .target sm_80 or higher
+ptxas C:\Users\Admin\AppData\Local\Temp\tmp820xw6h4.ptx, line 1369; error   : Feature 'cvt.bf16.f32' requires .target sm_80 or higher
+ptxas C:\Users\Admin\AppData\Local\Temp\tmp820xw6h4.ptx, line 1372; error   : Feature '.bf16' requires .target sm_80 or higher
+ptxas C:\Users\Admin\AppData\Local\Temp\tmp820xw6h4.ptx, line 1372; error   : Feature 'cvt.bf16.f32' requires .target sm_80 or higher
+ptxas C:\Users\Admin\AppData\Local\Temp\tmp820xw6h4.ptx, line 1375; error   : Feature '.bf16' requires .target sm_80 or higher
+ptxas C:\Users\Admin\AppData\Local\Temp\tmp820xw6h4.ptx, line 1375; error   : Feature 'cvt.bf16.f32' requires .target sm_80 or higher
+ptxas C:\Users\Admin\AppData\Local\Temp\tmp820xw6h4.ptx, line 1378; error   : Feature '.bf16' requires .target sm_80 or higher
+ptxas C:\Users\Admin\AppData\Local\Temp\tmp820xw6h4.ptx, line 1378; error   : Feature 'cvt.bf16.f32' requires .target sm_80 or higher
+ptxas C:\Users\Admin\AppData\Local\Temp\tmp820xw6h4.ptx, line 1381; error   : Feature '.bf16' requires .target sm_80 or higher
+ptxas C:\Users\Admin\AppData\Local\Temp\tmp820xw6h4.ptx, line 1381; error   : Feature 'cvt.bf16.f32' requires .target sm_80 or higher
+ptxas C:\Users\Admin\AppData\Local\Temp\tmp820xw6h4.ptx, line 1384; error   : Feature '.bf16' requires .target sm_80 or higher
+ptxas C:\Users\Admin\AppData\Local\Temp\tmp820xw6h4.ptx, line 1384; error   : Feature 'cvt.bf16.f32' requires .target sm_80 or higher
+ptxas C:\Users\Admin\AppData\Local\Temp\tmp820xw6h4.ptx, line 1387; error   : Feature '.bf16' requires .target sm_80 or higher
+ptxas C:\Users\Admin\AppData\Local\Temp\tmp820xw6h4.ptx, line 1387; error   : Feature 'cvt.bf16.f32' requires .target sm_80 or higher
+ptxas C:\Users\Admin\AppData\Local\Temp\tmp820xw6h4.ptx, line 1430; error   : Feature '.bf16' requires .target sm_80 or higher
+ptxas C:\Users\Admin\AppData\Local\Temp\tmp820xw6h4.ptx, line 1430; error   : Feature 'cvt.bf16.f32' requires .target sm_80 or higher
+ptxas C:\Users\Admin\AppData\Local\Temp\tmp820xw6h4.ptx, line 1433; error   : Feature '.bf16' requires .target sm_80 or higher
+ptxas C:\Users\Admin\AppData\Local\Temp\tmp820xw6h4.ptx, line 1433; error   : Feature 'cvt.bf16.f32' requires .target sm_80 or higher
+ptxas C:\Users\Admin\AppData\Local\Temp\tmp820xw6h4.ptx, line 1436; error   : Feature '.bf16' requires .target sm_80 or higher
+ptxas C:\Users\Admin\AppData\Local\Temp\tmp820xw6h4.ptx, line 1436; error   : Feature 'cvt.bf16.f32' requires .target sm_80 or higher
+ptxas C:\Users\Admin\AppData\Local\Temp\tmp820xw6h4.ptx, line 1439; error   : Feature '.bf16' requires .target sm_80 or higher
+ptxas C:\Users\Admin\AppData\Local\Temp\tmp820xw6h4.ptx, line 1439; error   : Feature 'cvt.bf16.f32' requires .target sm_80 or higher
+ptxas C:\Users\Admin\AppData\Local\Temp\tmp820xw6h4.ptx, line 1442; error   : Feature '.bf16' requires .target sm_80 or higher
+ptxas C:\Users\Admin\AppData\Local\Temp\tmp820xw6h4.ptx, line 1442; error   : Feature 'cvt.bf16.f32' requires .target sm_80 or higher
+ptxas C:\Users\Admin\AppData\Local\Temp\tmp820xw6h4.ptx, line 1445; error   : Feature '.bf16' requires .target sm_80 or higher
+ptxas C:\Users\Admin\AppData\Local\Temp\tmp820xw6h4.ptx, line 1445; error   : Feature 'cvt.bf16.f32' requires .target sm_80 or higher
+ptxas C:\Users\Admin\AppData\Local\Temp\tmp820xw6h4.ptx, line 1448; error   : Feature '.bf16' requires .target sm_80 or higher
+ptxas C:\Users\Admin\AppData\Local\Temp\tmp820xw6h4.ptx, line 1448; error   : Feature 'cvt.bf16.f32' requires .target sm_80 or higher
+ptxas C:\Users\Admin\AppData\Local\Temp\tmp820xw6h4.ptx, line 1451; error   : Feature '.bf16' requires .target sm_80 or higher
+ptxas C:\Users\Admin\AppData\Local\Temp\tmp820xw6h4.ptx, line 1451; error   : Feature 'cvt.bf16.f32' requires .target sm_80 or higher
+ptxas C:\Users\Admin\AppData\Local\Temp\tmp820xw6h4.ptx, line 1542; error   : Feature '.bf16' requires .target sm_80 or higher
+ptxas C:\Users\Admin\AppData\Local\Temp\tmp820xw6h4.ptx, line 1542; error   : Feature 'cvt.bf16.f32' requires .target sm_80 or higher
+ptxas C:\Users\Admin\AppData\Local\Temp\tmp820xw6h4.ptx, line 1545; error   : Feature '.bf16' requires .target sm_80 or higher
+ptxas C:\Users\Admin\AppData\Local\Temp\tmp820xw6h4.ptx, line 1545; error   : Feature 'cvt.bf16.f32' requires .target sm_80 or higher
+ptxas C:\Users\Admin\AppData\Local\Temp\tmp820xw6h4.ptx, line 1548; error   : Feature '.bf16' requires .target sm_80 or higher
+ptxas C:\Users\Admin\AppData\Local\Temp\tmp820xw6h4.ptx, line 1548; error   : Feature 'cvt.bf16.f32' requires .target sm_80 or higher
+ptxas C:\Users\Admin\AppData\Local\Temp\tmp820xw6h4.ptx, line 1551; error   : Feature '.bf16' requires .target sm_80 or higher
+ptxas C:\Users\Admin\AppData\Local\Temp\tmp820xw6h4.ptx, line 1551; error   : Feature 'cvt.bf16.f32' requires .target sm_80 or higher
+ptxas C:\Users\Admin\AppData\Local\Temp\tmp820xw6h4.ptx, line 1554; error   : Feature '.bf16' requires .target sm_80 or higher
+ptxas C:\Users\Admin\AppData\Local\Temp\tmp820xw6h4.ptx, line 1554; error   : Feature 'cvt.bf16.f32' requires .target sm_80 or higher
+ptxas C:\Users\Admin\AppData\Local\Temp\tmp820xw6h4.ptx, line 1557; error   : Feature '.bf16' requires .target sm_80 or higher
+ptxas C:\Users\Admin\AppData\Local\Temp\tmp820xw6h4.ptx, line 1557; error   : Feature 'cvt.bf16.f32' requires .target sm_80 or higher
+ptxas C:\Users\Admin\AppData\Local\Temp\tmp820xw6h4.ptx, line 1560; error   : Feature '.bf16' requires .target sm_80 or higher
+ptxas C:\Users\Admin\AppData\Local\Temp\tmp820xw6h4.ptx, line 1560; error   : Feature 'cvt.bf16.f32' requires .target sm_80 or higher
+ptxas C:\Users\Admin\AppData\Local\Temp\tmp820xw6h4.ptx, line 1563; error   : Feature '.bf16' requires .target sm_80 or higher
+ptxas C:\Users\Admin\AppData\Local\Temp\tmp820xw6h4.ptx, line 1563; error   : Feature 'cvt.bf16.f32' requires .target sm_80 or higher
+ptxas fatal   : Ptx assembly aborted due to errors
+
+Repro command: C:\botfarm\venv\Lib\site-packages\triton\backends\nvidia\bin\ptxas.exe --fmad=false -v --gpu-name=sm_75 C:\Users\Admin\AppData\Local\Temp\tmp820xw6h4.ptx -o C:\Users\Admin\AppData\Local\Temp\tmp820xw6h4.ptx.o
+).
+{'loss': '3.038', 'grad_norm': '1.289', 'learning_rate': '0.0001125', 'entropy': '3.166', 'mean_token_accuracy': '0.4454', 'num_tokens': '2.632e+04', 'epoch': '0.05263'}
+{'loss': '1.598', 'grad_norm': '0.7305', 'learning_rate': '0.0002', 'entropy': '1.686', 'mean_token_accuracy': '0.6815', 'num_tokens': '5.264e+04', 'epoch': '0.1053'}
+{'loss': '0.9521', 'grad_norm': '0.4238', 'learning_rate': '0.0001997', 'entropy': '0.9275', 'mean_token_accuracy': '0.8006', 'num_tokens': '7.883e+04', 'epoch': '0.1579'}
+{'loss': '0.8533', 'grad_norm': '0.3555', 'learning_rate': '0.0001992', 'entropy': '0.864', 'mean_token_accuracy': '0.8118', 'num_tokens': '1.05e+05', 'epoch': '0.2105'}
+{'loss': '0.8461', 'grad_norm': '0.3301', 'learning_rate': '0.0001983', 'entropy': '0.8457', 'mean_token_accuracy': '0.8105', 'num_tokens': '1.315e+05', 'epoch': '0.2632'}
+{'loss': '0.8233', 'grad_norm': '0.2969', 'learning_rate': '0.000197', 'entropy': '0.8263', 'mean_token_accuracy': '0.8143', 'num_tokens': '1.579e+05', 'epoch': '0.3158'}
+{'loss': '0.8008', 'grad_norm': '0.3203', 'learning_rate': '0.0001955', 'entropy': '0.7914', 'mean_token_accuracy': '0.8155', 'num_tokens': '1.842e+05', 'epoch': '0.3684'}
+{'loss': '0.7908', 'grad_norm': '0.2773', 'learning_rate': '0.0001937', 'entropy': '0.79', 'mean_token_accuracy': '0.8197', 'num_tokens': '2.104e+05', 'epoch': '0.4211'}
+{'loss': '0.7883', 'grad_norm': '0.2578', 'learning_rate': '0.0001916', 'entropy': '0.7985', 'mean_token_accuracy': '0.8171', 'num_tokens': '2.366e+05', 'epoch': '0.4737'}
+{'loss': '0.7644', 'grad_norm': '0.2832', 'learning_rate': '0.0001891', 'entropy': '0.7511', 'mean_token_accuracy': '0.823', 'num_tokens': '2.626e+05', 'epoch': '0.5263'}
+{'loss': '0.7856', 'grad_norm': '0.2305', 'learning_rate': '0.0001864', 'entropy': '0.7859', 'mean_token_accuracy': '0.8164', 'num_tokens': '2.889e+05', 'epoch': '0.5789'}
+{'loss': '0.774', 'grad_norm': '0.2637', 'learning_rate': '0.0001834', 'entropy': '0.7777', 'mean_token_accuracy': '0.8203', 'num_tokens': '3.152e+05', 'epoch': '0.6316'}
+{'loss': '0.7513', 'grad_norm': '0.3047', 'learning_rate': '0.0001802', 'entropy': '0.7384', 'mean_token_accuracy': '0.8236', 'num_tokens': '3.414e+05', 'epoch': '0.6842'}
+{'loss': '0.7574', 'grad_norm': '0.2695', 'learning_rate': '0.0001766', 'entropy': '0.7524', 'mean_token_accuracy': '0.8223', 'num_tokens': '3.676e+05', 'epoch': '0.7368'}
+{'loss': '0.776', 'grad_norm': '0.252', 'learning_rate': '0.0001729', 'entropy': '0.7756', 'mean_token_accuracy': '0.821', 'num_tokens': '3.939e+05', 'epoch': '0.7895'}
+{'loss': '0.7859', 'grad_norm': '0.2598', 'learning_rate': '0.0001689', 'entropy': '0.7725', 'mean_token_accuracy': '0.8178', 'num_tokens': '4.204e+05', 'epoch': '0.8421'}
+{'loss': '0.7691', 'grad_norm': '0.2617', 'learning_rate': '0.0001647', 'entropy': '0.7823', 'mean_token_accuracy': '0.8212', 'num_tokens': '4.468e+05', 'epoch': '0.8947'}
+{'loss': '0.7734', 'grad_norm': '0.2451', 'learning_rate': '0.0001602', 'entropy': '0.7723', 'mean_token_accuracy': '0.8189', 'num_tokens': '4.735e+05', 'epoch': '0.9474'}
+{'loss': '0.7617', 'grad_norm': '0.252', 'learning_rate': '0.0001556', 'entropy': '0.7512', 'mean_token_accuracy': '0.8207', 'num_tokens': '4.997e+05', 'epoch': '1'}
+{'loss': '0.7164', 'grad_norm': '0.2598', 'learning_rate': '0.0001508', 'entropy': '0.7315', 'mean_token_accuracy': '0.8279', 'num_tokens': '5.259e+05', 'epoch': '1.053'}
+{'loss': '0.6937', 'grad_norm': '0.2949', 'learning_rate': '0.0001459', 'entropy': '0.6904', 'mean_token_accuracy': '0.8308', 'num_tokens': '5.521e+05', 'epoch': '1.105'}
+{'loss': '0.6807', 'grad_norm': '0.2461', 'learning_rate': '0.0001407', 'entropy': '0.6842', 'mean_token_accuracy': '0.8367', 'num_tokens': '5.781e+05', 'epoch': '1.158'}
+{'loss': '0.7308', 'grad_norm': '0.3184', 'learning_rate': '0.0001355', 'entropy': '0.7295', 'mean_token_accuracy': '0.8253', 'num_tokens': '6.046e+05', 'epoch': '1.211'}
+{'loss': '0.7368', 'grad_norm': '0.2988', 'learning_rate': '0.0001301', 'entropy': '0.7402', 'mean_token_accuracy': '0.8238', 'num_tokens': '6.312e+05', 'epoch': '1.263'}
+{'loss': '0.7261', 'grad_norm': '0.3477', 'learning_rate': '0.0001247', 'entropy': '0.725', 'mean_token_accuracy': '0.8271', 'num_tokens': '6.577e+05', 'epoch': '1.316'}
+{'loss': '0.6956', 'grad_norm': '0.2852', 'learning_rate': '0.0001192', 'entropy': '0.6955', 'mean_token_accuracy': '0.8323', 'num_tokens': '6.839e+05', 'epoch': '1.368'}
+{'loss': '0.7202', 'grad_norm': '0.3574', 'learning_rate': '0.0001136', 'entropy': '0.72', 'mean_token_accuracy': '0.8283', 'num_tokens': '7.105e+05', 'epoch': '1.421'}
+{'loss': '0.692', 'grad_norm': '0.3125', 'learning_rate': '0.0001079', 'entropy': '0.6942', 'mean_token_accuracy': '0.8349', 'num_tokens': '7.365e+05', 'epoch': '1.474'}
+{'loss': '0.6758', 'grad_norm': '0.3281', 'learning_rate': '0.0001023', 'entropy': '0.692', 'mean_token_accuracy': '0.8339', 'num_tokens': '7.628e+05', 'epoch': '1.526'}
+{'loss': '0.6697', 'grad_norm': '0.2969', 'learning_rate': '9.66e-05', 'entropy': '0.6599', 'mean_token_accuracy': '0.8396', 'num_tokens': '7.887e+05', 'epoch': '1.579'}
+{'loss': '0.6964', 'grad_norm': '0.3926', 'learning_rate': '9.094e-05', 'entropy': '0.7086', 'mean_token_accuracy': '0.8335', 'num_tokens': '8.151e+05', 'epoch': '1.632'}
+{'loss': '0.671', 'grad_norm': '0.3457', 'learning_rate': '8.531e-05', 'entropy': '0.6757', 'mean_token_accuracy': '0.8371', 'num_tokens': '8.413e+05', 'epoch': '1.684'}
+{'loss': '0.7132', 'grad_norm': '0.3711', 'learning_rate': '7.973e-05', 'entropy': '0.7021', 'mean_token_accuracy': '0.8312', 'num_tokens': '8.676e+05', 'epoch': '1.737'}
+{'loss': '0.6779', 'grad_norm': '0.3555', 'learning_rate': '7.421e-05', 'entropy': '0.6941', 'mean_token_accuracy': '0.8361', 'num_tokens': '8.939e+05', 'epoch': '1.789'}
+{'loss': '0.6821', 'grad_norm': '0.4277', 'learning_rate': '6.877e-05', 'entropy': '0.6775', 'mean_token_accuracy': '0.8363', 'num_tokens': '9.203e+05', 'epoch': '1.842'}
+{'loss': '0.6946', 'grad_norm': '0.3652', 'learning_rate': '6.344e-05', 'entropy': '0.7159', 'mean_token_accuracy': '0.8322', 'num_tokens': '9.467e+05', 'epoch': '1.895'}
+{'loss': '0.6817', 'grad_norm': '0.3711', 'learning_rate': '5.822e-05', 'entropy': '0.6877', 'mean_token_accuracy': '0.8381', 'num_tokens': '9.73e+05', 'epoch': '1.947'}
+{'loss': '0.7036', 'grad_norm': '0.377', 'learning_rate': '5.314e-05', 'entropy': '0.7048', 'mean_token_accuracy': '0.8335', 'num_tokens': '9.995e+05', 'epoch': '2'}
+{'loss': '0.5896', 'grad_norm': '0.5312', 'learning_rate': '4.821e-05', 'entropy': '0.6255', 'mean_token_accuracy': '0.8518', 'num_tokens': '1.026e+06', 'epoch': '2.053'}
+{'loss': '0.5661', 'grad_norm': '0.4824', 'learning_rate': '4.345e-05', 'entropy': '0.5729', 'mean_token_accuracy': '0.8578', 'num_tokens': '1.052e+06', 'epoch': '2.105'}
+{'loss': '0.5698', 'grad_norm': '0.5859', 'learning_rate': '3.886e-05', 'entropy': '0.59', 'mean_token_accuracy': '0.8561', 'num_tokens': '1.078e+06', 'epoch': '2.158'}
+{'loss': '0.574', 'grad_norm': '0.5781', 'learning_rate': '3.447e-05', 'entropy': '0.5983', 'mean_token_accuracy': '0.8553', 'num_tokens': '1.104e+06', 'epoch': '2.211'}
+{'loss': '0.5627', 'grad_norm': '0.5469', 'learning_rate': '3.03e-05', 'entropy': '0.5745', 'mean_token_accuracy': '0.8578', 'num_tokens': '1.131e+06', 'epoch': '2.263'}
+{'loss': '0.5795', 'grad_norm': '0.6055', 'learning_rate': '2.635e-05', 'entropy': '0.597', 'mean_token_accuracy': '0.8583', 'num_tokens': '1.157e+06', 'epoch': '2.316'}
+{'loss': '0.5517', 'grad_norm': '0.5273', 'learning_rate': '2.263e-05', 'entropy': '0.5865', 'mean_token_accuracy': '0.8649', 'num_tokens': '1.183e+06', 'epoch': '2.368'}
+{'loss': '0.5611', 'grad_norm': '0.6367', 'learning_rate': '1.917e-05', 'entropy': '0.5778', 'mean_token_accuracy': '0.8616', 'num_tokens': '1.21e+06', 'epoch': '2.421'}
+{'loss': '0.5873', 'grad_norm': '0.6602', 'learning_rate': '1.596e-05', 'entropy': '0.5905', 'mean_token_accuracy': '0.8574', 'num_tokens': '1.237e+06', 'epoch': '2.474'}
+{'loss': '0.5538', 'grad_norm': '0.5859', 'learning_rate': '1.302e-05', 'entropy': '0.5807', 'mean_token_accuracy': '0.8635', 'num_tokens': '1.263e+06', 'epoch': '2.526'}
+{'loss': '0.5309', 'grad_norm': '0.668', 'learning_rate': '1.037e-05', 'entropy': '0.559', 'mean_token_accuracy': '0.869', 'num_tokens': '1.289e+06', 'epoch': '2.579'}
+{'loss': '0.5545', 'grad_norm': '0.6523', 'learning_rate': '7.996e-06', 'entropy': '0.5686', 'mean_token_accuracy': '0.8631', 'num_tokens': '1.315e+06', 'epoch': '2.632'}
+{'loss': '0.5454', 'grad_norm': '0.7656', 'learning_rate': '5.923e-06', 'entropy': '0.5645', 'mean_token_accuracy': '0.8673', 'num_tokens': '1.342e+06', 'epoch': '2.684'}
+{'loss': '0.5464', 'grad_norm': '0.6523', 'learning_rate': '4.153e-06', 'entropy': '0.5676', 'mean_token_accuracy': '0.8679', 'num_tokens': '1.368e+06', 'epoch': '2.737'}
+{'loss': '0.5462', 'grad_norm': '0.6328', 'learning_rate': '2.691e-06', 'entropy': '0.573', 'mean_token_accuracy': '0.864', 'num_tokens': '1.395e+06', 'epoch': '2.789'}
+{'loss': '0.5301', 'grad_norm': '0.7031', 'learning_rate': '1.541e-06', 'entropy': '0.5433', 'mean_token_accuracy': '0.8701', 'num_tokens': '1.421e+06', 'epoch': '2.842'}
+{'loss': '0.5308', 'grad_norm': '0.7812', 'learning_rate': '7.082e-07', 'entropy': '0.5579', 'mean_token_accuracy': '0.8698', 'num_tokens': '1.447e+06', 'epoch': '2.895'}
+{'loss': '0.5288', 'grad_norm': '0.6445', 'learning_rate': '1.945e-07', 'entropy': '0.5482', 'mean_token_accuracy': '0.8704', 'num_tokens': '1.473e+06', 'epoch': '2.947'}
+{'loss': '0.5256', 'grad_norm': '0.7539', 'learning_rate': '1.608e-09', 'entropy': '0.5384', 'mean_token_accuracy': '0.8718', 'num_tokens': '1.499e+06', 'epoch': '3'}
+{'train_runtime': '2599', 'train_samples_per_second': '3.51', 'train_steps_per_second': '0.219', 'train_loss': '0.7365', 'epoch': '3'}
+adapter saved -> C:\botfarm\training\out3\adapter

@@ -3,18 +3,21 @@
     "uuid": "4efa3b5fd67d4fa3a3386e71331bebad",
     "label": "monster-002",
     "note": "aioyoumii@gmail.com - Gmail logged in",
-    "email": "aioyoumii@gmail.com"
+    "email": "aioyoumii@gmail.com",
+    "reddit": "kevinburke16821"
   },
   {
     "uuid": "f399774fddeb470bbff095be7d1d7912",
     "label": "monster-001",
     "note": "goalgosms",
-    "email": "goalgosms@gmail.com"
+    "email": "goalgosms@gmail.com",
+    "reddit": "marco6499074"
   },
   {
     "uuid": "35bc7c9bbf1147e6be67214b36121df2",
     "label": "third",
     "note": "unlabeled third profile",
-    "email": null
+    "email": null,
+    "reddit": "gilbertguichard1614"
   }
 ]

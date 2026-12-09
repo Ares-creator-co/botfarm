@@ -18,6 +18,7 @@ from config import settings, DATA_DIR
 from octo_session import OctoError, OctoSession
 from personas import Persona, load_or_create_personas
 from playwright.async_api import Page
+from scheduler import PRIORITY_CAMPAIGN, PRIORITY_IDLE, gate
 
 log = logging.getLogger("farm")
 
@@ -31,6 +32,7 @@ class ProfileRecord:
     label: str
     note: str = ""
     email: str | None = None
+    reddit: str | None = None
 
 
 def load_profile_registry(path: Path | None = None) -> list[ProfileRecord]:
@@ -39,7 +41,8 @@ def load_profile_registry(path: Path | None = None) -> list[ProfileRecord]:
         return []
     raw: list[dict[str, Any]] = json.loads(path.read_text())
     return [ProfileRecord(uuid=p["uuid"], label=p.get("label", p["uuid"][:8]),
-                          note=p.get("note", ""), email=p.get("email")) for p in raw]
+                          note=p.get("note", ""), email=p.get("email"),
+                          reddit=p.get("reddit")) for p in raw]
 
 
 def log_action(bot: str, persona: str, action: str, target: str, result: str,
@@ -64,7 +67,7 @@ def build_bots(personas: list[Persona], profiles: list[ProfileRecord]) -> list[A
     bots = []
     for i, (persona, profile) in enumerate(zip(personas, profiles)):
         cls = bot_classes[i % len(bot_classes)]
-        bots.append(cls(persona, profile.uuid, username=profile.email))
+        bots.append(cls(persona, profile.uuid, username=profile.reddit or profile.email))
     return bots
 
 
@@ -92,33 +95,40 @@ def bot_for_platform(uuid: str, persona: Persona, platform: str,
 
 
 async def run_bot_task(uuid: str, coro_fn: Callable[[Page], Awaitable[Any]],
-                       *, keep_running: bool = True) -> Any:
-    async with OctoSession(uuid, keep_running=keep_running) as ses:
-        page = await ses.new_page()
-        try:
-            return await coro_fn(page)
-        finally:
+                       *, keep_running: bool | None = None,
+                       priority: int = PRIORITY_IDLE) -> Any:
+    if keep_running is None:
+        keep_running = uuid in settings.demo_uuids
+    await gate.acquire(uuid, priority=priority, timeout=settings.gate_timeout_s)
+    try:
+        async with OctoSession(uuid, keep_running=keep_running) as ses:
+            page = await ses.new_page()
             try:
-                await page.close()
-            except Exception:
-                pass
+                return await coro_fn(page)
+            finally:
+                try:
+                    await page.close()
+                except Exception:
+                    pass
+    finally:
+        gate.release(uuid)
 
 
-async def _queue_loop(queue: asyncio.Queue, worker_id: int, sem: asyncio.Semaphore) -> None:
+async def _queue_loop(queue: asyncio.Queue, worker_id: int,
+                      sem: asyncio.Semaphore | None = None) -> None:
     while True:
         bot, task_name, coro_fn = await queue.get()
-        async with sem:
-            try:
-                log.info("worker%d running %s task=%s", worker_id, bot.persona.id, task_name)
-                await run_bot_task(bot.profile_uuid, coro_fn)
-                log.info("worker%d done %s task=%s", worker_id, bot.persona.id, task_name)
-                log_action(bot_label(bot), bot.persona.name, task_name, "-",
-                           "ok", "worker task complete")
-            except Exception as exc:
-                log.exception("worker%d bot %s task=%s failed: %s",
-                              worker_id, bot.persona.id, task_name, exc)
-                log_action(bot_label(bot), bot.persona.name, task_name, "-",
-                           "fail", f"{type(exc).__name__}: {exc}")
+        try:
+            log.info("worker%d running %s task=%s", worker_id, bot.persona.id, task_name)
+            await run_bot_task(bot.profile_uuid, coro_fn)
+            log.info("worker%d done %s task=%s", worker_id, bot.persona.id, task_name)
+            log_action(bot_label(bot), bot.persona.name, task_name, "-",
+                       "ok", "worker task complete")
+        except Exception as exc:
+            log.exception("worker%d bot %s task=%s failed: %s",
+                          worker_id, bot.persona.id, task_name, exc)
+            log_action(bot_label(bot), bot.persona.name, task_name, "-",
+                       "fail", f"{type(exc).__name__}: {exc}")
         queue.task_done()
 
 
@@ -160,7 +170,6 @@ async def run(run_once: bool = False, max_bots: int | None = None,
             tasks.append((bot, "google_status", bot.check_login))
 
     if run_once:
-        sem = asyncio.Semaphore(max_concurrent or settings.max_concurrent_bots)
         for bot, name, fn in tasks:
             try:
                 await run_bot_task(bot.profile_uuid, fn)
@@ -175,9 +184,8 @@ async def run(run_once: bool = False, max_bots: int | None = None,
     queue: asyncio.Queue = asyncio.Queue()
     for bot, name, fn in tasks:
         queue.put_nowait((bot, name, fn))
-    sem = asyncio.Semaphore(max_concurrent or settings.max_concurrent_bots)
-    workers = [asyncio.create_task(_queue_loop(queue, i, sem))
-               for i in range(min(len(bots), settings.max_concurrent_bots))]
+    workers = [asyncio.create_task(_queue_loop(queue, i))
+               for i in range(min(len(bots), settings.max_concurrent_browsers))]
     await queue.join()
     for w in workers:
         w.cancel()
@@ -322,6 +330,14 @@ async def execute_campaign_task(bot: Any, task: dict[str, Any], campaign: Any) -
     """Run one campaign task through the bot's real profile, log it in the
     structured farm.log format, and return {ok, detail, ...}."""
     target = task.get("subreddit") or task.get("target_url") or campaign.target_company or "-"
+    await gate.acquire(bot.profile_uuid, priority=PRIORITY_CAMPAIGN,
+                       timeout=settings.gate_timeout_s)
+    try:
+        result = await _execute_campaign_task_inner(bot, task, campaign)
+    except Exception as exc:
+        result = {"ok": False, "detail": f"{type(exc).__name__}: {exc}"[:300]}
+    finally:
+        gate.release(bot.profile_uuid)
     try:
         result = await _execute_campaign_task_inner(bot, task, campaign)
     except Exception as exc:

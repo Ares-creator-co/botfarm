@@ -14,7 +14,8 @@ from fastapi import FastAPI, HTTPException
 from fastapi.responses import FileResponse
 from pydantic import BaseModel, Field
 
-from accounts import accounts_summary, merge_accounts, parse_accounts, validate_accounts
+from accounts import accounts_summary, load_accounts, merge_accounts, parse_accounts, \
+    validate_accounts
 from campaign import Campaign, checks, create_campaign, get_campaign, load_campaigns, \
     next_due_task, progress, update_campaign
 from config import settings, DATA_DIR
@@ -188,6 +189,26 @@ def post_accounts(payload: AccountsImport) -> dict[str, Any]:
     added, total = merge_accounts(accounts)
     return {"parsed": len(accounts), "added": added, "total": total,
             "errors": errors, **accounts_summary(accounts)}
+
+
+@app.get("/api/accounts")
+def get_accounts() -> dict[str, Any]:
+    """Read-only view of data/accounts.csv for the Accounts tab."""
+    accounts = load_accounts()
+    return {"accounts": [{
+        "platform": a.platform,
+        "email": a.email,
+        "has_imap": bool(a.imap_pass),
+        "has_proxy": bool(a.proxy),
+        "status": "ok" if a.password else "missing password",
+    } for a in accounts], **accounts_summary(accounts)}
+
+
+@app.get("/api/settings")
+def get_settings() -> dict[str, Any]:
+    return {"octo_api_token_set": bool(settings.octo_api_token),
+            "byteful_proxy_key_set": bool(settings.byteful_proxy_key),
+            "llm_provider": settings.llm_provider}
 
 
 @app.post("/api/settings")
@@ -500,6 +521,382 @@ async def get_bot_screenshot(uuid: str) -> dict[str, Any]:
         raise HTTPException(status_code=503,
                             detail=f"profile not startable: {str(exc)[:200]}") from exc
     return _shot_payload(path)
+
+
+class ScreenManager:
+    """Captures scaled JPEG snapshots of active profiles over CDP.
+
+    Keeps one persistent CDP connection per profile, one capture lock per
+    profile (concurrent requests dedupe onto the in-flight/last capture) and
+    a short-lived cache so 1s polling never re-screenshots within 0.8s.
+    """
+
+    CACHE_TTL = 0.8
+    JPEG_QUALITY = 45
+    TARGET_WIDTH = 480
+    SHOT_TIMEOUT = 25.0
+
+    def __init__(self) -> None:
+        self._pw: Any = None
+        self._pw_lock = asyncio.Lock()
+        self._conns: dict[str, dict[str, Any]] = {}  # uuid -> {browser, port}
+        self._locks: dict[str, asyncio.Lock] = {}
+        self._cache: dict[str, dict[str, Any]] = {}  # uuid -> {b64, ts, url, state}
+
+    def _lock(self, uuid: str) -> asyncio.Lock:
+        if uuid not in self._locks:
+            self._locks[uuid] = asyncio.Lock()
+        return self._locks[uuid]
+
+    async def _ensure_pw(self) -> Any:
+        async with self._pw_lock:
+            if self._pw is None:
+                from playwright.async_api import async_playwright
+                self._pw = await async_playwright().start()
+            return self._pw
+
+    async def _connect(self, uuid: str) -> dict[str, Any]:
+        from octo_client import OctoLocalClient, OctoError
+        from octo_session import _inprocess_ports
+        info = await asyncio.to_thread(OctoLocalClient().get_active, uuid)
+        if not info:
+            raise OctoError(f"profile {uuid} not running")
+        port = info.get("debug_port")
+        ws = info.get("ws_endpoint")
+        if not port and not ws:
+            raise OctoError(f"profile {uuid} has no debug port")
+        pw = await self._ensure_pw()
+        cdp_url = f"http://127.0.0.1:{int(port)}" if port else ws
+        browser = await pw.chromium.connect_over_cdp(cdp_url, timeout=15000)
+        if port:
+            _inprocess_ports.add(int(port))
+        entry = {"browser": browser, "port": int(port) if port else None}
+        self._conns[uuid] = entry
+        return entry
+
+    async def _get_conn(self, uuid: str) -> dict[str, Any]:
+        entry = self._conns.get(uuid)
+        if entry and entry["browser"].is_connected():
+            return entry
+        if entry:
+            await self._drop(uuid)
+        return await self._connect(uuid)
+
+    async def _drop(self, uuid: str) -> None:
+        entry = self._conns.pop(uuid, None)
+        if entry:
+            try:
+                await entry["browser"].close()
+            except Exception:
+                pass
+
+    async def capture(self, uuid: str) -> dict[str, Any]:
+        """Return cache entry for uuid, capturing if no capture is in flight."""
+        lock = self._lock(uuid)
+        if lock.locked():
+            cached = self._cache.get(uuid)
+            if cached:
+                return {**cached, "state": "capturing" if cached["state"] == "live"
+                        else cached["state"]}
+            return {"b64": None, "url": "", "state": "capturing"}
+        async with lock:
+            cached = self._cache.get(uuid)
+            if cached and time.time() - cached["ts"] < self.CACHE_TTL:
+                return cached
+            entry: dict[str, Any] = {"b64": None, "url": "", "state": "idle",
+                                     "uuid": uuid}
+            try:
+                conn = await self._get_conn(uuid)
+                context = conn["browser"].contexts[0] if conn["browser"].contexts \
+                    else await conn["browser"].new_context()
+                # prefer the tab that is actually VISIBLE in the Octo window
+                target = None
+                http_pages = [p for p in context.pages if (p.url or "").startswith("http")]
+                visibilities = {}
+                for p in http_pages:
+                    try:
+                        visibilities[p] = await asyncio.wait_for(
+                            p.evaluate("() => document.visibilityState"),
+                            timeout=5.0)
+                    except Exception:
+                        visibilities[p] = "unknown"
+                visible = [p for p, v in visibilities.items() if v == "visible"]
+                if visible:
+                    target = visible[-1]
+                elif http_pages:
+                    target = http_pages[-1]
+                if target is not None:
+                    entry["url"] = target.url[:120]
+                    entry["state"] = "live"
+                    try:
+                        data = await asyncio.wait_for(
+                            target.screenshot(type="jpeg", quality=self.JPEG_QUALITY),
+                            timeout=self.SHOT_TIMEOUT)
+                    except Exception:
+                        # heavy page (e.g. Gmail under load) — retry on a lighter one
+                        fallback = None
+                        for page in context.pages:
+                            u = page.url or ""
+                            if u.startswith("http") and page is not target:
+                                fallback = page
+                                break
+                        if fallback is None:
+                            raise
+                        entry["url"] = fallback.url[:120]
+                        data = await asyncio.wait_for(
+                            fallback.screenshot(type="jpeg", quality=self.JPEG_QUALITY),
+                            timeout=self.SHOT_TIMEOUT)
+                    entry["b64"] = await asyncio.to_thread(
+                        _downscale_jpeg, data, self.TARGET_WIDTH, self.JPEG_QUALITY)
+            except Exception as exc:
+                await self._drop(uuid)
+                entry["state"] = "offline"
+                entry["error"] = str(exc)[:120]
+            if entry["state"] in ("live", "idle"):
+                entry["ts"] = time.time()
+                self._cache[uuid] = entry
+            else:
+                self._cache.pop(uuid, None)
+            return entry
+
+
+def _downscale_jpeg(data: bytes, width: int, quality: int) -> str:
+    try:
+        from io import BytesIO
+        from PIL import Image
+        img = Image.open(BytesIO(data))
+        if img.width > width:
+            ratio = width / img.width
+            img = img.resize((width, max(1, int(img.height * ratio))),
+                             Image.BILINEAR)
+        buf = BytesIO()
+        img.convert("RGB").save(buf, format="JPEG", quality=quality)
+        data = buf.getvalue()
+    except Exception:
+        pass  # fall back to original bytes (already low-quality JPEG)
+    return base64.b64encode(data).decode()
+
+
+screen_manager = ScreenManager()
+
+
+@app.get("/api/stream/{uuid}")
+async def stream_bot(uuid: str):
+    """SSE: pushes the live screencast frames of one bot's visible tab."""
+    profiles = {p.uuid for p in load_profile_registry()}
+    if uuid not in profiles:
+        raise HTTPException(status_code=404, detail=f"profile {uuid} not in registry")
+    stream = stream_manager.get(uuid)
+
+    async def gen():
+        # initial snapshot so the client paints immediately
+        snap = stream.snapshot()
+        payload = json.dumps(snap)
+        yield f"data: {payload}\n\n"
+        last_sent = snap.get("ts") or 0.0
+        while True:
+            try:
+                await asyncio.wait_for(stream._event.wait(), timeout=15.0)
+            except asyncio.TimeoutError:
+                yield ": ping\n\n"
+                continue
+            stream._event.clear()
+            snap = stream.snapshot()
+            if snap.get("ts") and snap["ts"] <= last_sent:
+                continue
+            last_sent = snap.get("ts") or 0.0
+            yield f"data: {json.dumps(snap)}\n\n"
+
+    from fastapi.responses import StreamingResponse
+    return StreamingResponse(gen(), media_type="text/event-stream",
+                             headers={"Cache-Control": "no-cache",
+                                      "X-Accel-Buffering": "no"})
+
+
+class ScreenStream:
+    """Per-profile CDP screencast: frames pushed by Chrome only when the
+    page changes (typing, scrolling, tab switches) — near-zero idle cost,
+    instant updates. Consumers read via SSE."""
+
+    FRAME_MIN_INTERVAL = 0.12   # cap ~8 fps
+    WATCH_INTERVAL = 1.0        # visible-tab re-check
+    MAX_WIDTH = 800
+
+    def __init__(self, manager: "ScreenStreamManager", uuid: str) -> None:
+        self.mgr = manager
+        self.uuid = uuid
+        self.latest: dict[str, Any] = {"b64": None, "url": "", "state": "connecting",
+                                       "ts": 0.0}
+        self._event: asyncio.Event = asyncio.Event()
+        self._task: asyncio.Task | None = None
+        self._cdp: Any = None
+        self._page: Any = None
+        self._last_push = 0.0
+
+    def snapshot(self) -> dict[str, Any]:
+        return dict(self.latest)
+
+    def _publish(self, state: str | None = None, b64: str | None = None,
+                 url: str | None = None) -> None:
+        if state is not None:
+            self.latest["state"] = state
+        if b64 is not None:
+            self.latest["b64"] = b64
+        if url is not None:
+            self.latest["url"] = url[:140]
+        self.latest["ts"] = time.time()
+        self._event.set()
+
+    async def _on_frame(self, params: dict[str, Any]) -> None:
+        data = params.get("data")
+        session_id = params.get("sessionId")
+        if self._cdp is not None and session_id is not None:
+            try:
+                await self._cdp.send("Page.screencastFrameAck",
+                                     {"sessionId": session_id})
+            except Exception:
+                pass
+        if not data:
+            return
+        now = time.time()
+        url = ""
+        try:
+            if self._page is not None:
+                url = self._page.url or ""
+        except Exception:
+            pass
+        self.latest["b64"] = data
+        self.latest["state"] = "live"
+        self.latest["url"] = url[:140]
+        self.latest["ts"] = now
+        # notify watchers, throttled so SSE pushes stay <= ~8fps
+        if now - self._last_push >= self.FRAME_MIN_INTERVAL:
+            self._last_push = now
+            self._event.set()
+
+    async def _stop_screencast(self) -> None:
+        if self._cdp is not None:
+            try:
+                await self._cdp.send("Page.stopScreencast")
+            except Exception:
+                pass
+            try:
+                await self._cdp.detach()
+            except Exception:
+                pass
+            self._cdp = None
+        self._page = None
+
+    async def _attach(self, conn: dict[str, Any], page: Any) -> None:
+        await self._stop_screencast()
+        context = conn["browser"].contexts[0] if conn["browser"].contexts else None
+        if context is None:
+            raise RuntimeError("no browser context for screencast")
+        cdp = await context.new_cdp_session(page)
+        cdp.on("Page.screencastFrame",
+               lambda p: asyncio.create_task(self._on_frame(p)))
+        self._cdp = cdp
+        self._page = page
+        await cdp.send("Page.startScreencast",
+                       {"format": "jpeg", "quality": 45,
+                        "maxWidth": self.MAX_WIDTH, "maxHeight": 1200,
+                        "everyNthFrame": 1})
+
+    async def _pick_visible(self, conn: dict[str, Any]) -> Any | None:
+        browser = conn["browser"]
+        context = browser.contexts[0] if browser.contexts else None
+        if context is None:
+            return None
+        http_pages = [p for p in context.pages if (p.url or "").startswith("http")]
+        if not http_pages:
+            return None
+        visibilities: dict[Any, str] = {}
+        for p in http_pages:
+            try:
+                visibilities[p] = await asyncio.wait_for(
+                    p.evaluate("() => document.visibilityState"), timeout=5.0)
+            except Exception:
+                visibilities[p] = "unknown"
+        visible = [p for p, v in visibilities.items() if v == "visible"]
+        return visible[-1] if visible else http_pages[-1]
+
+    async def run(self) -> None:
+        backoff = 3.0
+        while True:
+            conn = None
+            try:
+                conn = await self.mgr.screens._get_conn(self.uuid)
+                page = await self._pick_visible(conn)
+                if page is None:
+                    self._publish(state="idle")
+                    await asyncio.sleep(2.0)
+                    continue
+                _attach_marker = [time.time()]
+                await self._attach(conn, page)
+                self._publish(state="live")
+                backoff = 3.0
+                # wait for the first frame (proves screencast alive)
+                for _ in range(15):
+                    await asyncio.sleep(1.0)
+                    if self.latest["ts"] > _attach_marker[0]:
+                        break
+                else:
+                    await self._attach(conn, page)
+                # watch: page closed or tab switched
+                while True:
+                    await asyncio.sleep(self.WATCH_INTERVAL)
+                    if self._page is None or self._page.is_closed():
+                        break
+                    cur = await self._pick_visible(conn)
+                    if cur is not None and cur is not self._page:
+                        _attach_marker[0] = time.time()
+                        await self._attach(conn, cur)
+                        self._publish(state="live")
+            except asyncio.CancelledError:
+                await self._stop_screencast()
+                raise
+            except Exception as exc:
+                await self._stop_screencast()
+                self.mgr.screens._drop(self.uuid)
+                self._publish(state="offline")
+                await asyncio.sleep(backoff)
+                backoff = min(backoff * 1.5, 15.0)
+
+    def start(self) -> None:
+        if self._task is None or self._task.done():
+            self._task = asyncio.create_task(self.run(), name=f"stream-{self.uuid[:8]}")
+
+
+class ScreenStreamManager:
+    def __init__(self, screens: ScreenManager) -> None:
+        self.screens = screens
+        self._streams: dict[str, ScreenStream] = {}
+
+    def get(self, uuid: str) -> ScreenStream:
+        if uuid not in self._streams:
+            s = ScreenStream(self, uuid)
+            self._streams[uuid] = s
+            s.start()
+        return self._streams[uuid]
+
+
+stream_manager = ScreenStreamManager(screen_manager)
+
+
+@app.get("/api/screens")
+async def get_screens() -> dict[str, Any]:
+    """Live grid snapshots: cached between captures, captured concurrently."""
+    profiles = load_profile_registry()
+    results = await asyncio.gather(*(screen_manager.capture(p.uuid) for p in profiles))
+    screens = []
+    for p, entry in zip(profiles, results):
+        screens.append({"uuid": p.uuid, "label": p.label,
+                        "b64": entry.get("b64"),
+                        "url": entry.get("url", ""),
+                        "state": entry.get("state", "idle"),
+                        **({"error": entry["error"]}
+                           if entry.get("error") else {})})
+    return {"screens": screens, "ts": time.time()}
 
 
 def _shot_payload(path: Path) -> dict[str, Any]:

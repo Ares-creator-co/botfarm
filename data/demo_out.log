@@ -1,0 +1,24 @@
+thread: Just a guy 50 looking to chat with ladies (1 comments) -> /r/CasualUK/comments/1yg8ml4/just_a_guy_50_looking_to_chat_with_ladies/
+marco6499074 -> FAIL | aye well good luck to him i suppose. bit awkward this innit? feels a wee bit…for
+gilbertguichard1614 -> FAIL | hmm, to be fair, feels a bit… precarious, doesn't it? god luck to him, i suppose
+{
+  "thread": "/r/CasualUK/comments/1yg8ml4/just_a_guy_50_looking_to_chat_with_ladies/",
+  "results": [
+    {
+      "ok": false,
+      "status": 200,
+      "body": "{\"json\": {\"errors\": [], \"data\": {\"things\": [{\"kind\": \"t1\", \"data\": {\"parent\": \"t3_1yg8ml4\", \"content\": \"\\n\\n\\n\\n\\n\\n\\n\\n\\n&lt;div class=\\\"\\n  \\n  \\n  thing id-t1_19ttxn1lif10h\\n  noncollapsed \\n \\n  \\",
+      "text": "aye well good luck to him i suppose. bit awkward this innit? feels a wee bit\u2026forced tbh. hope he finds suomne decent. at the end of the day everyone deserves a chat yeah? just be yourself pal. don\u2019t overthink it. tbf.",
+      "username": "marco6499074",
+      "thread": "1yg8ml4"
+    },
+    {
+      "ok": false,
+      "status": 200,
+      "body": "{\"json\": {\"errors\": [], \"data\": {\"things\": [{\"kind\": \"t1\", \"data\": {\"parent\": \"t3_1yg8ml4\", \"content\": \"\\n\\n\\n\\n\\n\\n\\n\\n\\n&lt;div class=\\\"\\n  \\n  \\n  thing id-t1_19ttxtz2cco2q\\n  noncollapsed \\n \\n  \\",
+      "text": "hmm, to be fair, feels a bit\u2026 precarious, doesn't it? god luck to him, i suppose, but tread carefully ladies, alwys best to be cautious tbh.",
+      "username": "gilbertguichard1614",
+      "thread": "1yg8ml4"
+    }
+  ]
+}

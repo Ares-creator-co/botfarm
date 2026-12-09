@@ -19,6 +19,7 @@ from config import DATA_DIR, settings
 from farm import load_profile_registry
 from personas import Persona, load_or_create_personas
 from playwright.async_api import Page
+from scheduler import PRIORITY_WARMUP, gate
 
 log = logging.getLogger("warmup")
 
@@ -533,8 +534,6 @@ def _platform_for_action(act: str) -> str:
     return ACTION_PLATFORM.get(act, "")
 
 
-_proxy_lock = asyncio.Lock()
-_busy_uuids: set[str] = set()
 _imap_lookup: dict[str, tuple[str, str]] | None = None
 
 
@@ -593,16 +592,16 @@ async def execute_task(task: dict[str, Any], bot: BaseBot, *, dry: bool = False)
             return _run_gmail_imap(bot, action)
         except Exception as exc:
             return {"ok": False, "detail": f"{type(exc).__name__}: {exc}"[:200]}
-    async with _proxy_lock:
-        _busy_uuids.add(bot.profile_uuid)
-        try:
-            async with bot.page(keep_running=True) as page:
-                detail = str(await fn(bot, page))
-            return {"ok": True, "detail": detail}
-        except Exception as exc:
-            return {"ok": False, "detail": f"{type(exc).__name__}: {exc}"[:200]}
-        finally:
-            _busy_uuids.discard(bot.profile_uuid)
+    await gate.acquire(bot.profile_uuid, priority=PRIORITY_WARMUP,
+                       timeout=settings.gate_timeout_s)
+    try:
+        async with bot.page(keep_running=True) as page:
+            detail = str(await fn(bot, page))
+        return {"ok": True, "detail": detail}
+    except Exception as exc:
+        return {"ok": False, "detail": f"{type(exc).__name__}: {exc}"[:200]}
+    finally:
+        gate.release(bot.profile_uuid)
 
 
 async def run_warmup_cycle(bots: list[Any], *, dry: bool = False) -> int:

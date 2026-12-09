@@ -1,0 +1,964 @@
+🦥 Unsloth: Will patch your computer to enable 2x faster free finetuning.
+W1209 03:19:59.212000 32748 Lib\site-packages\torch\distributed\elastic\multiprocessing\redirects.py:29] NOTE: Redirects are currently not supported in Windows or MacOs.
+Unsloth: xformers does not load with torch 2.11.0+cu128, using PyTorch attention (UNSLOTH_ENABLE_LOGGING=1 for the fix).
+🦥 Unsloth Zoo will now patch everything to make training faster!
+==((====))==  Unsloth 2026.12.5: Fast Llama patching. Transformers: 5.17.0.
+   \\   /|    Quadro RTX 5000. Num GPUs = 1. Max memory: 16.0 GB. Platform: Windows.
+O^O/ \_/ \    Torch: 2.11.0+cu128. CUDA: 7.5. CUDA Toolkit: 12.8. Triton: 3.2.0
+\        /    Bfloat16 = FALSE. FA [Xformers = None. FA2 = False]
+ "-____-"     Free license: http://github.com/unslothai/unsloth
+Unsloth: Fast downloading is enabled - ignore downloading bars which are red colored!
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/291 [00:00<?, ?it/s]Loading weights:   1%|          | 2/291 [00:00<00:27, 10.65it/s]Loading weights:   3%|▎         | 10/291 [00:00<00:20, 13.99it/s]Loading weights:   5%|▍         | 14/291 [00:00<00:15, 18.09it/s]Loading weights:   7%|▋         | 19/291 [00:00<00:11, 23.86it/s]Loading weights:   9%|▉         | 27/291 [00:01<00:07, 34.39it/s]Loading weights:  11%|█         | 32/291 [00:01<00:07, 35.74it/s]Loading weights:  13%|█▎        | 37/291 [00:01<00:07, 35.86it/s]Loading weights:  14%|█▍        | 42/291 [00:01<00:07, 35.24it/s]Loading weights:  16%|█▌        | 46/291 [00:01<00:07, 34.19it/s]Loading weights:  18%|█▊        | 51/291 [00:01<00:06, 36.86it/s]Loading weights:  20%|██        | 59/291 [00:01<00:04, 47.06it/s]Loading weights:  22%|██▏       | 65/291 [00:01<00:05, 44.21it/s]Loading weights:  24%|██▍       | 71/291 [00:02<00:05, 43.89it/s]Loading weights:  26%|██▌       | 76/291 [00:02<00:04, 45.12it/s]Loading weights:  28%|██▊       | 81/291 [00:02<00:05, 41.11it/s]Loading weights:  30%|██▉       | 87/291 [00:02<00:04, 41.81it/s]Loading weights:  32%|███▏      | 94/291 [00:02<00:04, 44.40it/s]Loading weights:  34%|███▍      | 99/291 [00:02<00:04, 43.45it/s]Loading weights:  36%|███▌      | 105/291 [00:02<00:04, 43.65it/s]Loading weights:  38%|███▊      | 112/291 [00:03<00:03, 49.27it/s]Loading weights:  41%|████      | 118/291 [00:03<00:03, 46.03it/s]Loading weights:  42%|████▏     | 123/291 [00:03<00:04, 40.10it/s]Loading weights:  44%|████▍     | 128/291 [00:03<00:03, 42.28it/s]Loading weights:  46%|████▌     | 133/291 [00:03<00:03, 43.82it/s]Loading weights:  48%|████▊     | 139/291 [00:03<00:03, 41.86it/s]Loading weights:  49%|████▉     | 144/291 [00:03<00:03, 43.27it/s]Loading weights:  51%|█████     | 149/291 [00:03<00:03, 40.14it/s]Loading weights:  53%|█████▎    | 155/291 [00:04<00:03, 43.11it/s]Loading weights:  56%|█████▌    | 162/291 [00:04<00:02, 49.26it/s]Loading weights:  58%|█████▊    | 168/291 [00:04<00:02, 42.83it/s]Loading weights:  60%|██████    | 175/291 [00:04<00:02, 43.90it/s]Loading weights:  62%|██████▏   | 180/291 [00:04<00:02, 44.68it/s]Loading weights:  64%|██████▎   | 185/291 [00:04<00:02, 40.46it/s]Loading weights:  67%|██████▋   | 194/291 [00:04<00:02, 46.75it/s]Loading weights:  69%|██████▉   | 202/291 [00:05<00:01, 54.01it/s]Loading weights:  71%|███████▏  | 208/291 [00:05<00:01, 45.60it/s]Loading weights:  73%|███████▎  | 213/291 [00:05<00:01, 42.24it/s]Loading weights:  76%|███████▌  | 221/291 [00:05<00:01, 45.49it/s]Loading weights:  78%|███████▊  | 227/291 [00:05<00:01, 44.60it/s]Loading weights:  80%|████████  | 233/291 [00:05<00:01, 46.69it/s]Loading weights:  82%|████████▏ | 238/291 [00:05<00:01, 46.71it/s]Loading weights:  84%|████████▍ | 244/291 [00:05<00:00, 49.71it/s]Loading weights:  86%|████████▌ | 250/291 [00:06<00:00, 47.19it/s]Loading weights:  88%|████████▊ | 257/291 [00:06<00:00, 48.71it/s]Loading weights:  90%|█████████ | 263/291 [00:06<00:00, 47.15it/s]Loading weights:  92%|█████████▏| 268/291 [00:06<00:00, 45.93it/s]Loading weights:  94%|█████████▍| 273/291 [00:06<00:00, 42.11it/s]Loading weights:  96%|█████████▌| 278/291 [00:06<00:00, 43.49it/s]Loading weights: 100%|██████████| 291/291 [00:06<00:00, 42.99it/s]
+Unsloth: Will load C:\botfarm\training\out\adapter as a legacy tokenizer.
+Unsloth 2026.12.5 patched 32 layers with 32 QKV layers, 32 O layers and 32 MLP layers.
+Unsloth: compiling each transformer block as one region (LlamaDecoderLayer).
+Unsloth: Restored added_tokens_decoder metadata in C:\botfarm\training\out\merged\tokenizer_config.json.
+Unsloth: Preserved sentencepiece asset `tokenizer.model` in C:\botfarm\training\out\merged.
+Found HuggingFace hub cache directory: C:\Users\Admin\.cache\huggingface\hub
+Fetching 1 files:   0%|          | 0/1 [00:00<?, ?it/s]Fetching 1 files: 100%|██████████| 1/1 [00:00<00:00,  5.81it/s]Fetching 1 files: 100%|██████████| 1/1 [00:00<00:00,  5.78it/s]
+Checking cache directory for required files...
+Unsloth: Copying 4 files from cache to `C:\botfarm\training\out\merged`:   0%|          | 0/4 [00:00<?, ?it/s]Unsloth: Copying 4 files from cache to `C:\botfarm\training\out\merged`: 100%|██████████| 4/4 [00:00<00:00, 3993.62it/s]
+Successfully copied all 4 files from cache to `C:\botfarm\training\out\merged`
+Checking cache directory for required files...
+Cache check failed: tokenizer.model not found in local cache.
+Not all required files found in cache. Will proceed with downloading.
+Unsloth: Preparing safetensor model files:   0%|          | 0/4 [00:00<?, ?it/s]Unsloth: Preparing safetensor model files: 100%|██████████| 4/4 [00:00<00:00, 499.83it/s]
+Unsloth: Merging weights into 16bit:   0%|          | 0/4 [00:00<?, ?it/s]Unsloth: Merging weights into 16bit:  25%|██▌       | 1/4 [00:16<00:48, 16.18s/it]Unsloth: Merging weights into 16bit:  50%|█████     | 2/4 [00:37<00:38, 19.30s/it]Unsloth: Merging weights into 16bit:  75%|███████▌  | 3/4 [00:58<00:20, 20.04s/it]Unsloth: Merging weights into 16bit: 100%|██████████| 4/4 [01:02<00:00, 13.81s/it]Unsloth: Merging weights into 16bit: 100%|██████████| 4/4 [01:02<00:00, 15.71s/it]
+Unsloth: Merge process complete. Saved to `C:\botfarm\training\out\merged`
+merged safetensors -> C:\botfarm\training\out\merged
+converter: [WindowsPath('C:/Users/Admin/.unsloth/llama.cpp/convert_hf_to_gguf.py')]
+C:\botfarm\venv\Lib\site-packages\huggingface_hub\constants.py:302: FutureWarning: The `HF_HUB_ENABLE_HF_TRANSFER` environment variable is deprecated as 'hf_transfer' is not used anymore. Please use `HF_XET_HIGH_PERFORMANCE` instead to enable high performance transfer with Xet. Visit https://huggingface.co/docs/huggingface_hub/package_reference/environment_variables#hfxethighperformance for more details.
+  warnings.warn(
+INFO:hf-to-gguf:Loading model: merged
+INFO:hf-to-gguf:Model architecture: LlamaForCausalLM
+INFO:hf-to-gguf:gguf: loading model weight map from 'model.safetensors.index.json'
+INFO:hf-to-gguf:gguf: indexing model part 'model-00001-of-00004.safetensors'
+INFO:hf-to-gguf:gguf: indexing model part 'model-00002-of-00004.safetensors'
+INFO:hf-to-gguf:gguf: indexing model part 'model-00003-of-00004.safetensors'
+INFO:hf-to-gguf:gguf: indexing model part 'model-00004-of-00004.safetensors'
+INFO:gguf.gguf_writer:gguf: This GGUF file is for Little Endian only
+INFO:hf-to-gguf:Exporting model...
+INFO:hf-to-gguf:rope_freqs.weight,           torch.float32 --> F32, shape = {64}
+INFO:hf-to-gguf:token_embd.weight,           torch.bfloat16 --> F16, shape = {4096, 128256}
+INFO:hf-to-gguf:blk.0.attn_norm.weight,      torch.bfloat16 --> F32, shape = {4096}
+INFO:hf-to-gguf:blk.0.ffn_down.weight,       torch.bfloat16 --> F16, shape = {14336, 4096}
+INFO:hf-to-gguf:blk.0.ffn_gate.weight,       torch.bfloat16 --> F16, shape = {4096, 14336}
+INFO:hf-to-gguf:blk.0.ffn_up.weight,         torch.bfloat16 --> F16, shape = {4096, 14336}
+INFO:hf-to-gguf:blk.0.ffn_norm.weight,       torch.bfloat16 --> F32, shape = {4096}
+INFO:hf-to-gguf:blk.0.attn_k.weight,         torch.bfloat16 --> F16, shape = {4096, 1024}
+INFO:hf-to-gguf:blk.0.attn_output.weight,    torch.bfloat16 --> F16, shape = {4096, 4096}
+INFO:hf-to-gguf:blk.0.attn_q.weight,         torch.bfloat16 --> F16, shape = {4096, 4096}
+INFO:hf-to-gguf:blk.0.attn_v.weight,         torch.bfloat16 --> F16, shape = {4096, 1024}
+INFO:hf-to-gguf:blk.1.attn_norm.weight,      torch.bfloat16 --> F32, shape = {4096}
+INFO:hf-to-gguf:blk.1.ffn_down.weight,       torch.bfloat16 --> F16, shape = {14336, 4096}
+INFO:hf-to-gguf:blk.1.ffn_gate.weight,       torch.bfloat16 --> F16, shape = {4096, 14336}
+INFO:hf-to-gguf:blk.1.ffn_up.weight,         torch.bfloat16 --> F16, shape = {4096, 14336}
+INFO:hf-to-gguf:blk.1.ffn_norm.weight,       torch.bfloat16 --> F32, shape = {4096}
+INFO:hf-to-gguf:blk.1.attn_k.weight,         torch.bfloat16 --> F16, shape = {4096, 1024}
+INFO:hf-to-gguf:blk.1.attn_output.weight,    torch.bfloat16 --> F16, shape = {4096, 4096}
+INFO:hf-to-gguf:blk.1.attn_q.weight,         torch.bfloat16 --> F16, shape = {4096, 4096}
+INFO:hf-to-gguf:blk.1.attn_v.weight,         torch.bfloat16 --> F16, shape = {4096, 1024}
+INFO:hf-to-gguf:blk.2.attn_norm.weight,      torch.bfloat16 --> F32, shape = {4096}
+INFO:hf-to-gguf:blk.2.ffn_down.weight,       torch.bfloat16 --> F16, shape = {14336, 4096}
+INFO:hf-to-gguf:blk.2.ffn_gate.weight,       torch.bfloat16 --> F16, shape = {4096, 14336}
+INFO:hf-to-gguf:blk.2.ffn_up.weight,         torch.bfloat16 --> F16, shape = {4096, 14336}
+INFO:hf-to-gguf:blk.2.ffn_norm.weight,       torch.bfloat16 --> F32, shape = {4096}
+INFO:hf-to-gguf:blk.2.attn_k.weight,         torch.bfloat16 --> F16, shape = {4096, 1024}
+INFO:hf-to-gguf:blk.2.attn_output.weight,    torch.bfloat16 --> F16, shape = {4096, 4096}
+INFO:hf-to-gguf:blk.2.attn_q.weight,         torch.bfloat16 --> F16, shape = {4096, 4096}
+INFO:hf-to-gguf:blk.2.attn_v.weight,         torch.bfloat16 --> F16, shape = {4096, 1024}
+INFO:hf-to-gguf:blk.3.attn_norm.weight,      torch.bfloat16 --> F32, shape = {4096}
+INFO:hf-to-gguf:blk.3.ffn_down.weight,       torch.bfloat16 --> F16, shape = {14336, 4096}
+INFO:hf-to-gguf:blk.3.ffn_gate.weight,       torch.bfloat16 --> F16, shape = {4096, 14336}
+INFO:hf-to-gguf:blk.3.ffn_up.weight,         torch.bfloat16 --> F16, shape = {4096, 14336}
+INFO:hf-to-gguf:blk.3.ffn_norm.weight,       torch.bfloat16 --> F32, shape = {4096}
+INFO:hf-to-gguf:blk.3.attn_k.weight,         torch.bfloat16 --> F16, shape = {4096, 1024}
+INFO:hf-to-gguf:blk.3.attn_output.weight,    torch.bfloat16 --> F16, shape = {4096, 4096}
+INFO:hf-to-gguf:blk.3.attn_q.weight,         torch.bfloat16 --> F16, shape = {4096, 4096}
+INFO:hf-to-gguf:blk.3.attn_v.weight,         torch.bfloat16 --> F16, shape = {4096, 1024}
+INFO:hf-to-gguf:blk.4.attn_norm.weight,      torch.bfloat16 --> F32, shape = {4096}
+INFO:hf-to-gguf:blk.4.ffn_down.weight,       torch.bfloat16 --> F16, shape = {14336, 4096}
+INFO:hf-to-gguf:blk.4.ffn_gate.weight,       torch.bfloat16 --> F16, shape = {4096, 14336}
+INFO:hf-to-gguf:blk.4.ffn_up.weight,         torch.bfloat16 --> F16, shape = {4096, 14336}
+INFO:hf-to-gguf:blk.4.ffn_norm.weight,       torch.bfloat16 --> F32, shape = {4096}
+INFO:hf-to-gguf:blk.4.attn_k.weight,         torch.bfloat16 --> F16, shape = {4096, 1024}
+INFO:hf-to-gguf:blk.4.attn_output.weight,    torch.bfloat16 --> F16, shape = {4096, 4096}
+INFO:hf-to-gguf:blk.4.attn_q.weight,         torch.bfloat16 --> F16, shape = {4096, 4096}
+INFO:hf-to-gguf:blk.4.attn_v.weight,         torch.bfloat16 --> F16, shape = {4096, 1024}
+INFO:hf-to-gguf:blk.5.attn_norm.weight,      torch.bfloat16 --> F32, shape = {4096}
+INFO:hf-to-gguf:blk.5.ffn_down.weight,       torch.bfloat16 --> F16, shape = {14336, 4096}
+INFO:hf-to-gguf:blk.5.ffn_gate.weight,       torch.bfloat16 --> F16, shape = {4096, 14336}
+INFO:hf-to-gguf:blk.5.ffn_up.weight,         torch.bfloat16 --> F16, shape = {4096, 14336}
+INFO:hf-to-gguf:blk.5.ffn_norm.weight,       torch.bfloat16 --> F32, shape = {4096}
+INFO:hf-to-gguf:blk.5.attn_k.weight,         torch.bfloat16 --> F16, shape = {4096, 1024}
+INFO:hf-to-gguf:blk.5.attn_output.weight,    torch.bfloat16 --> F16, shape = {4096, 4096}
+INFO:hf-to-gguf:blk.5.attn_q.weight,         torch.bfloat16 --> F16, shape = {4096, 4096}
+INFO:hf-to-gguf:blk.5.attn_v.weight,         torch.bfloat16 --> F16, shape = {4096, 1024}
+INFO:hf-to-gguf:blk.6.attn_norm.weight,      torch.bfloat16 --> F32, shape = {4096}
+INFO:hf-to-gguf:blk.6.ffn_down.weight,       torch.bfloat16 --> F16, shape = {14336, 4096}
+INFO:hf-to-gguf:blk.6.ffn_gate.weight,       torch.bfloat16 --> F16, shape = {4096, 14336}
+INFO:hf-to-gguf:blk.6.ffn_up.weight,         torch.bfloat16 --> F16, shape = {4096, 14336}
+INFO:hf-to-gguf:blk.6.ffn_norm.weight,       torch.bfloat16 --> F32, shape = {4096}
+INFO:hf-to-gguf:blk.6.attn_k.weight,         torch.bfloat16 --> F16, shape = {4096, 1024}
+INFO:hf-to-gguf:blk.6.attn_output.weight,    torch.bfloat16 --> F16, shape = {4096, 4096}
+INFO:hf-to-gguf:blk.6.attn_q.weight,         torch.bfloat16 --> F16, shape = {4096, 4096}
+INFO:hf-to-gguf:blk.6.attn_v.weight,         torch.bfloat16 --> F16, shape = {4096, 1024}
+INFO:hf-to-gguf:blk.7.attn_norm.weight,      torch.bfloat16 --> F32, shape = {4096}
+INFO:hf-to-gguf:blk.7.ffn_down.weight,       torch.bfloat16 --> F16, shape = {14336, 4096}
+INFO:hf-to-gguf:blk.7.ffn_gate.weight,       torch.bfloat16 --> F16, shape = {4096, 14336}
+INFO:hf-to-gguf:blk.7.ffn_up.weight,         torch.bfloat16 --> F16, shape = {4096, 14336}
+INFO:hf-to-gguf:blk.7.ffn_norm.weight,       torch.bfloat16 --> F32, shape = {4096}
+INFO:hf-to-gguf:blk.7.attn_k.weight,         torch.bfloat16 --> F16, shape = {4096, 1024}
+INFO:hf-to-gguf:blk.7.attn_output.weight,    torch.bfloat16 --> F16, shape = {4096, 4096}
+INFO:hf-to-gguf:blk.7.attn_q.weight,         torch.bfloat16 --> F16, shape = {4096, 4096}
+INFO:hf-to-gguf:blk.7.attn_v.weight,         torch.bfloat16 --> F16, shape = {4096, 1024}
+INFO:hf-to-gguf:blk.8.attn_norm.weight,      torch.bfloat16 --> F32, shape = {4096}
+INFO:hf-to-gguf:blk.8.ffn_down.weight,       torch.bfloat16 --> F16, shape = {14336, 4096}
+INFO:hf-to-gguf:blk.8.ffn_gate.weight,       torch.bfloat16 --> F16, shape = {4096, 14336}
+INFO:hf-to-gguf:blk.8.ffn_up.weight,         torch.bfloat16 --> F16, shape = {4096, 14336}
+INFO:hf-to-gguf:blk.8.ffn_norm.weight,       torch.bfloat16 --> F32, shape = {4096}
+INFO:hf-to-gguf:blk.8.attn_k.weight,         torch.bfloat16 --> F16, shape = {4096, 1024}
+INFO:hf-to-gguf:blk.8.attn_output.weight,    torch.bfloat16 --> F16, shape = {4096, 4096}
+INFO:hf-to-gguf:blk.8.attn_q.weight,         torch.bfloat16 --> F16, shape = {4096, 4096}
+INFO:hf-to-gguf:blk.8.attn_v.weight,         torch.bfloat16 --> F16, shape = {4096, 1024}
+INFO:hf-to-gguf:blk.10.attn_norm.weight,     torch.bfloat16 --> F32, shape = {4096}
+INFO:hf-to-gguf:blk.10.ffn_down.weight,      torch.bfloat16 --> F16, shape = {14336, 4096}
+INFO:hf-to-gguf:blk.10.ffn_gate.weight,      torch.bfloat16 --> F16, shape = {4096, 14336}
+INFO:hf-to-gguf:blk.10.ffn_up.weight,        torch.bfloat16 --> F16, shape = {4096, 14336}
+INFO:hf-to-gguf:blk.10.ffn_norm.weight,      torch.bfloat16 --> F32, shape = {4096}
+INFO:hf-to-gguf:blk.10.attn_k.weight,        torch.bfloat16 --> F16, shape = {4096, 1024}
+INFO:hf-to-gguf:blk.10.attn_output.weight,   torch.bfloat16 --> F16, shape = {4096, 4096}
+INFO:hf-to-gguf:blk.10.attn_q.weight,        torch.bfloat16 --> F16, shape = {4096, 4096}
+INFO:hf-to-gguf:blk.10.attn_v.weight,        torch.bfloat16 --> F16, shape = {4096, 1024}
+INFO:hf-to-gguf:blk.11.attn_norm.weight,     torch.bfloat16 --> F32, shape = {4096}
+INFO:hf-to-gguf:blk.11.ffn_down.weight,      torch.bfloat16 --> F16, shape = {14336, 4096}
+INFO:hf-to-gguf:blk.11.ffn_gate.weight,      torch.bfloat16 --> F16, shape = {4096, 14336}
+INFO:hf-to-gguf:blk.11.ffn_up.weight,        torch.bfloat16 --> F16, shape = {4096, 14336}
+INFO:hf-to-gguf:blk.11.ffn_norm.weight,      torch.bfloat16 --> F32, shape = {4096}
+INFO:hf-to-gguf:blk.11.attn_k.weight,        torch.bfloat16 --> F16, shape = {4096, 1024}
+INFO:hf-to-gguf:blk.11.attn_output.weight,   torch.bfloat16 --> F16, shape = {4096, 4096}
+INFO:hf-to-gguf:blk.11.attn_q.weight,        torch.bfloat16 --> F16, shape = {4096, 4096}
+INFO:hf-to-gguf:blk.11.attn_v.weight,        torch.bfloat16 --> F16, shape = {4096, 1024}
+INFO:hf-to-gguf:blk.12.attn_norm.weight,     torch.bfloat16 --> F32, shape = {4096}
+INFO:hf-to-gguf:blk.12.ffn_down.weight,      torch.bfloat16 --> F16, shape = {14336, 4096}
+INFO:hf-to-gguf:blk.12.ffn_gate.weight,      torch.bfloat16 --> F16, shape = {4096, 14336}
+INFO:hf-to-gguf:blk.12.ffn_up.weight,        torch.bfloat16 --> F16, shape = {4096, 14336}
+INFO:hf-to-gguf:blk.12.ffn_norm.weight,      torch.bfloat16 --> F32, shape = {4096}
+INFO:hf-to-gguf:blk.12.attn_k.weight,        torch.bfloat16 --> F16, shape = {4096, 1024}
+INFO:hf-to-gguf:blk.12.attn_output.weight,   torch.bfloat16 --> F16, shape = {4096, 4096}
+INFO:hf-to-gguf:blk.12.attn_q.weight,        torch.bfloat16 --> F16, shape = {4096, 4096}
+INFO:hf-to-gguf:blk.12.attn_v.weight,        torch.bfloat16 --> F16, shape = {4096, 1024}
+INFO:hf-to-gguf:blk.13.attn_norm.weight,     torch.bfloat16 --> F32, shape = {4096}
+INFO:hf-to-gguf:blk.13.ffn_down.weight,      torch.bfloat16 --> F16, shape = {14336, 4096}
+INFO:hf-to-gguf:blk.13.ffn_gate.weight,      torch.bfloat16 --> F16, shape = {4096, 14336}
+INFO:hf-to-gguf:blk.13.ffn_up.weight,        torch.bfloat16 --> F16, shape = {4096, 14336}
+INFO:hf-to-gguf:blk.13.ffn_norm.weight,      torch.bfloat16 --> F32, shape = {4096}
+INFO:hf-to-gguf:blk.13.attn_k.weight,        torch.bfloat16 --> F16, shape = {4096, 1024}
+INFO:hf-to-gguf:blk.13.attn_output.weight,   torch.bfloat16 --> F16, shape = {4096, 4096}
+INFO:hf-to-gguf:blk.13.attn_q.weight,        torch.bfloat16 --> F16, shape = {4096, 4096}
+INFO:hf-to-gguf:blk.13.attn_v.weight,        torch.bfloat16 --> F16, shape = {4096, 1024}
+INFO:hf-to-gguf:blk.14.attn_norm.weight,     torch.bfloat16 --> F32, shape = {4096}
+INFO:hf-to-gguf:blk.14.ffn_down.weight,      torch.bfloat16 --> F16, shape = {14336, 4096}
+INFO:hf-to-gguf:blk.14.ffn_gate.weight,      torch.bfloat16 --> F16, shape = {4096, 14336}
+INFO:hf-to-gguf:blk.14.ffn_up.weight,        torch.bfloat16 --> F16, shape = {4096, 14336}
+INFO:hf-to-gguf:blk.14.ffn_norm.weight,      torch.bfloat16 --> F32, shape = {4096}
+INFO:hf-to-gguf:blk.14.attn_k.weight,        torch.bfloat16 --> F16, shape = {4096, 1024}
+INFO:hf-to-gguf:blk.14.attn_output.weight,   torch.bfloat16 --> F16, shape = {4096, 4096}
+INFO:hf-to-gguf:blk.14.attn_q.weight,        torch.bfloat16 --> F16, shape = {4096, 4096}
+INFO:hf-to-gguf:blk.14.attn_v.weight,        torch.bfloat16 --> F16, shape = {4096, 1024}
+INFO:hf-to-gguf:blk.15.attn_norm.weight,     torch.bfloat16 --> F32, shape = {4096}
+INFO:hf-to-gguf:blk.15.ffn_down.weight,      torch.bfloat16 --> F16, shape = {14336, 4096}
+INFO:hf-to-gguf:blk.15.ffn_gate.weight,      torch.bfloat16 --> F16, shape = {4096, 14336}
+INFO:hf-to-gguf:blk.15.ffn_up.weight,        torch.bfloat16 --> F16, shape = {4096, 14336}
+INFO:hf-to-gguf:blk.15.ffn_norm.weight,      torch.bfloat16 --> F32, shape = {4096}
+INFO:hf-to-gguf:blk.15.attn_k.weight,        torch.bfloat16 --> F16, shape = {4096, 1024}
+INFO:hf-to-gguf:blk.15.attn_output.weight,   torch.bfloat16 --> F16, shape = {4096, 4096}
+INFO:hf-to-gguf:blk.15.attn_q.weight,        torch.bfloat16 --> F16, shape = {4096, 4096}
+INFO:hf-to-gguf:blk.15.attn_v.weight,        torch.bfloat16 --> F16, shape = {4096, 1024}
+INFO:hf-to-gguf:blk.16.attn_norm.weight,     torch.bfloat16 --> F32, shape = {4096}
+INFO:hf-to-gguf:blk.16.ffn_down.weight,      torch.bfloat16 --> F16, shape = {14336, 4096}
+INFO:hf-to-gguf:blk.16.ffn_gate.weight,      torch.bfloat16 --> F16, shape = {4096, 14336}
+INFO:hf-to-gguf:blk.16.ffn_up.weight,        torch.bfloat16 --> F16, shape = {4096, 14336}
+INFO:hf-to-gguf:blk.16.ffn_norm.weight,      torch.bfloat16 --> F32, shape = {4096}
+INFO:hf-to-gguf:blk.16.attn_k.weight,        torch.bfloat16 --> F16, shape = {4096, 1024}
+INFO:hf-to-gguf:blk.16.attn_output.weight,   torch.bfloat16 --> F16, shape = {4096, 4096}
+INFO:hf-to-gguf:blk.16.attn_q.weight,        torch.bfloat16 --> F16, shape = {4096, 4096}
+INFO:hf-to-gguf:blk.16.attn_v.weight,        torch.bfloat16 --> F16, shape = {4096, 1024}
+INFO:hf-to-gguf:blk.17.attn_norm.weight,     torch.bfloat16 --> F32, shape = {4096}
+INFO:hf-to-gguf:blk.17.ffn_down.weight,      torch.bfloat16 --> F16, shape = {14336, 4096}
+INFO:hf-to-gguf:blk.17.ffn_gate.weight,      torch.bfloat16 --> F16, shape = {4096, 14336}
+INFO:hf-to-gguf:blk.17.ffn_up.weight,        torch.bfloat16 --> F16, shape = {4096, 14336}
+INFO:hf-to-gguf:blk.17.ffn_norm.weight,      torch.bfloat16 --> F32, shape = {4096}
+INFO:hf-to-gguf:blk.17.attn_k.weight,        torch.bfloat16 --> F16, shape = {4096, 1024}
+INFO:hf-to-gguf:blk.17.attn_output.weight,   torch.bfloat16 --> F16, shape = {4096, 4096}
+INFO:hf-to-gguf:blk.17.attn_q.weight,        torch.bfloat16 --> F16, shape = {4096, 4096}
+INFO:hf-to-gguf:blk.17.attn_v.weight,        torch.bfloat16 --> F16, shape = {4096, 1024}
+INFO:hf-to-gguf:blk.18.attn_norm.weight,     torch.bfloat16 --> F32, shape = {4096}
+INFO:hf-to-gguf:blk.18.ffn_down.weight,      torch.bfloat16 --> F16, shape = {14336, 4096}
+INFO:hf-to-gguf:blk.18.ffn_gate.weight,      torch.bfloat16 --> F16, shape = {4096, 14336}
+INFO:hf-to-gguf:blk.18.ffn_up.weight,        torch.bfloat16 --> F16, shape = {4096, 14336}
+INFO:hf-to-gguf:blk.18.ffn_norm.weight,      torch.bfloat16 --> F32, shape = {4096}
+INFO:hf-to-gguf:blk.18.attn_k.weight,        torch.bfloat16 --> F16, shape = {4096, 1024}
+INFO:hf-to-gguf:blk.18.attn_output.weight,   torch.bfloat16 --> F16, shape = {4096, 4096}
+INFO:hf-to-gguf:blk.18.attn_q.weight,        torch.bfloat16 --> F16, shape = {4096, 4096}
+INFO:hf-to-gguf:blk.18.attn_v.weight,        torch.bfloat16 --> F16, shape = {4096, 1024}
+INFO:hf-to-gguf:blk.19.attn_norm.weight,     torch.bfloat16 --> F32, shape = {4096}
+INFO:hf-to-gguf:blk.19.ffn_down.weight,      torch.bfloat16 --> F16, shape = {14336, 4096}
+INFO:hf-to-gguf:blk.19.ffn_gate.weight,      torch.bfloat16 --> F16, shape = {4096, 14336}
+INFO:hf-to-gguf:blk.19.ffn_up.weight,        torch.bfloat16 --> F16, shape = {4096, 14336}
+INFO:hf-to-gguf:blk.19.ffn_norm.weight,      torch.bfloat16 --> F32, shape = {4096}
+INFO:hf-to-gguf:blk.19.attn_k.weight,        torch.bfloat16 --> F16, shape = {4096, 1024}
+INFO:hf-to-gguf:blk.19.attn_output.weight,   torch.bfloat16 --> F16, shape = {4096, 4096}
+INFO:hf-to-gguf:blk.19.attn_q.weight,        torch.bfloat16 --> F16, shape = {4096, 4096}
+INFO:hf-to-gguf:blk.19.attn_v.weight,        torch.bfloat16 --> F16, shape = {4096, 1024}
+INFO:hf-to-gguf:blk.20.ffn_gate.weight,      torch.bfloat16 --> F16, shape = {4096, 14336}
+INFO:hf-to-gguf:blk.20.attn_k.weight,        torch.bfloat16 --> F16, shape = {4096, 1024}
+INFO:hf-to-gguf:blk.20.attn_output.weight,   torch.bfloat16 --> F16, shape = {4096, 4096}
+INFO:hf-to-gguf:blk.20.attn_q.weight,        torch.bfloat16 --> F16, shape = {4096, 4096}
+INFO:hf-to-gguf:blk.20.attn_v.weight,        torch.bfloat16 --> F16, shape = {4096, 1024}
+INFO:hf-to-gguf:blk.9.attn_norm.weight,      torch.bfloat16 --> F32, shape = {4096}
+INFO:hf-to-gguf:blk.9.ffn_down.weight,       torch.bfloat16 --> F16, shape = {14336, 4096}
+INFO:hf-to-gguf:blk.9.ffn_gate.weight,       torch.bfloat16 --> F16, shape = {4096, 14336}
+INFO:hf-to-gguf:blk.9.ffn_up.weight,         torch.bfloat16 --> F16, shape = {4096, 14336}
+INFO:hf-to-gguf:blk.9.ffn_norm.weight,       torch.bfloat16 --> F32, shape = {4096}
+INFO:hf-to-gguf:blk.9.attn_k.weight,         torch.bfloat16 --> F16, shape = {4096, 1024}
+INFO:hf-to-gguf:blk.9.attn_output.weight,    torch.bfloat16 --> F16, shape = {4096, 4096}
+INFO:hf-to-gguf:blk.9.attn_q.weight,         torch.bfloat16 --> F16, shape = {4096, 4096}
+INFO:hf-to-gguf:blk.9.attn_v.weight,         torch.bfloat16 --> F16, shape = {4096, 1024}
+INFO:hf-to-gguf:blk.20.attn_norm.weight,     torch.bfloat16 --> F32, shape = {4096}
+INFO:hf-to-gguf:blk.20.ffn_down.weight,      torch.bfloat16 --> F16, shape = {14336, 4096}
+INFO:hf-to-gguf:blk.20.ffn_up.weight,        torch.bfloat16 --> F16, shape = {4096, 14336}
+INFO:hf-to-gguf:blk.20.ffn_norm.weight,      torch.bfloat16 --> F32, shape = {4096}
+INFO:hf-to-gguf:blk.21.attn_norm.weight,     torch.bfloat16 --> F32, shape = {4096}
+INFO:hf-to-gguf:blk.21.ffn_down.weight,      torch.bfloat16 --> F16, shape = {14336, 4096}
+INFO:hf-to-gguf:blk.21.ffn_gate.weight,      torch.bfloat16 --> F16, shape = {4096, 14336}
+INFO:hf-to-gguf:blk.21.ffn_up.weight,        torch.bfloat16 --> F16, shape = {4096, 14336}
+INFO:hf-to-gguf:blk.21.ffn_norm.weight,      torch.bfloat16 --> F32, shape = {4096}
+INFO:hf-to-gguf:blk.21.attn_k.weight,        torch.bfloat16 --> F16, shape = {4096, 1024}
+INFO:hf-to-gguf:blk.21.attn_output.weight,   torch.bfloat16 --> F16, shape = {4096, 4096}
+INFO:hf-to-gguf:blk.21.attn_q.weight,        torch.bfloat16 --> F16, shape = {4096, 4096}
+INFO:hf-to-gguf:blk.21.attn_v.weight,        torch.bfloat16 --> F16, shape = {4096, 1024}
+INFO:hf-to-gguf:blk.22.attn_norm.weight,     torch.bfloat16 --> F32, shape = {4096}
+INFO:hf-to-gguf:blk.22.ffn_down.weight,      torch.bfloat16 --> F16, shape = {14336, 4096}
+INFO:hf-to-gguf:blk.22.ffn_gate.weight,      torch.bfloat16 --> F16, shape = {4096, 14336}
+INFO:hf-to-gguf:blk.22.ffn_up.weight,        torch.bfloat16 --> F16, shape = {4096, 14336}
+INFO:hf-to-gguf:blk.22.ffn_norm.weight,      torch.bfloat16 --> F32, shape = {4096}
+INFO:hf-to-gguf:blk.22.attn_k.weight,        torch.bfloat16 --> F16, shape = {4096, 1024}
+INFO:hf-to-gguf:blk.22.attn_output.weight,   torch.bfloat16 --> F16, shape = {4096, 4096}
+INFO:hf-to-gguf:blk.22.attn_q.weight,        torch.bfloat16 --> F16, shape = {4096, 4096}
+INFO:hf-to-gguf:blk.22.attn_v.weight,        torch.bfloat16 --> F16, shape = {4096, 1024}
+INFO:hf-to-gguf:blk.23.attn_norm.weight,     torch.bfloat16 --> F32, shape = {4096}
+INFO:hf-to-gguf:blk.23.ffn_down.weight,      torch.bfloat16 --> F16, shape = {14336, 4096}
+INFO:hf-to-gguf:blk.23.ffn_gate.weight,      torch.bfloat16 --> F16, shape = {4096, 14336}
+INFO:hf-to-gguf:blk.23.ffn_up.weight,        torch.bfloat16 --> F16, shape = {4096, 14336}
+INFO:hf-to-gguf:blk.23.ffn_norm.weight,      torch.bfloat16 --> F32, shape = {4096}
+INFO:hf-to-gguf:blk.23.attn_k.weight,        torch.bfloat16 --> F16, shape = {4096, 1024}
+INFO:hf-to-gguf:blk.23.attn_output.weight,   torch.bfloat16 --> F16, shape = {4096, 4096}
+INFO:hf-to-gguf:blk.23.attn_q.weight,        torch.bfloat16 --> F16, shape = {4096, 4096}
+INFO:hf-to-gguf:blk.23.attn_v.weight,        torch.bfloat16 --> F16, shape = {4096, 1024}
+INFO:hf-to-gguf:blk.24.attn_norm.weight,     torch.bfloat16 --> F32, shape = {4096}
+INFO:hf-to-gguf:blk.24.ffn_down.weight,      torch.bfloat16 --> F16, shape = {14336, 4096}
+INFO:hf-to-gguf:blk.24.ffn_gate.weight,      torch.bfloat16 --> F16, shape = {4096, 14336}
+INFO:hf-to-gguf:blk.24.ffn_up.weight,        torch.bfloat16 --> F16, shape = {4096, 14336}
+INFO:hf-to-gguf:blk.24.ffn_norm.weight,      torch.bfloat16 --> F32, shape = {4096}
+INFO:hf-to-gguf:blk.24.attn_k.weight,        torch.bfloat16 --> F16, shape = {4096, 1024}
+INFO:hf-to-gguf:blk.24.attn_output.weight,   torch.bfloat16 --> F16, shape = {4096, 4096}
+INFO:hf-to-gguf:blk.24.attn_q.weight,        torch.bfloat16 --> F16, shape = {4096, 4096}
+INFO:hf-to-gguf:blk.24.attn_v.weight,        torch.bfloat16 --> F16, shape = {4096, 1024}
+INFO:hf-to-gguf:blk.25.attn_norm.weight,     torch.bfloat16 --> F32, shape = {4096}
+INFO:hf-to-gguf:blk.25.ffn_down.weight,      torch.bfloat16 --> F16, shape = {14336, 4096}
+INFO:hf-to-gguf:blk.25.ffn_gate.weight,      torch.bfloat16 --> F16, shape = {4096, 14336}
+INFO:hf-to-gguf:blk.25.ffn_up.weight,        torch.bfloat16 --> F16, shape = {4096, 14336}
+INFO:hf-to-gguf:blk.25.ffn_norm.weight,      torch.bfloat16 --> F32, shape = {4096}
+INFO:hf-to-gguf:blk.25.attn_k.weight,        torch.bfloat16 --> F16, shape = {4096, 1024}
+INFO:hf-to-gguf:blk.25.attn_output.weight,   torch.bfloat16 --> F16, shape = {4096, 4096}
+INFO:hf-to-gguf:blk.25.attn_q.weight,        torch.bfloat16 --> F16, shape = {4096, 4096}
+INFO:hf-to-gguf:blk.25.attn_v.weight,        torch.bfloat16 --> F16, shape = {4096, 1024}
+INFO:hf-to-gguf:blk.26.attn_norm.weight,     torch.bfloat16 --> F32, shape = {4096}
+INFO:hf-to-gguf:blk.26.ffn_down.weight,      torch.bfloat16 --> F16, shape = {14336, 4096}
+INFO:hf-to-gguf:blk.26.ffn_gate.weight,      torch.bfloat16 --> F16, shape = {4096, 14336}
+INFO:hf-to-gguf:blk.26.ffn_up.weight,        torch.bfloat16 --> F16, shape = {4096, 14336}
+INFO:hf-to-gguf:blk.26.ffn_norm.weight,      torch.bfloat16 --> F32, shape = {4096}
+INFO:hf-to-gguf:blk.26.attn_k.weight,        torch.bfloat16 --> F16, shape = {4096, 1024}
+INFO:hf-to-gguf:blk.26.attn_output.weight,   torch.bfloat16 --> F16, shape = {4096, 4096}
+INFO:hf-to-gguf:blk.26.attn_q.weight,        torch.bfloat16 --> F16, shape = {4096, 4096}
+INFO:hf-to-gguf:blk.26.attn_v.weight,        torch.bfloat16 --> F16, shape = {4096, 1024}
+INFO:hf-to-gguf:blk.27.attn_norm.weight,     torch.bfloat16 --> F32, shape = {4096}
+INFO:hf-to-gguf:blk.27.ffn_down.weight,      torch.bfloat16 --> F16, shape = {14336, 4096}
+INFO:hf-to-gguf:blk.27.ffn_gate.weight,      torch.bfloat16 --> F16, shape = {4096, 14336}
+INFO:hf-to-gguf:blk.27.ffn_up.weight,        torch.bfloat16 --> F16, shape = {4096, 14336}
+INFO:hf-to-gguf:blk.27.ffn_norm.weight,      torch.bfloat16 --> F32, shape = {4096}
+INFO:hf-to-gguf:blk.27.attn_k.weight,        torch.bfloat16 --> F16, shape = {4096, 1024}
+INFO:hf-to-gguf:blk.27.attn_output.weight,   torch.bfloat16 --> F16, shape = {4096, 4096}
+INFO:hf-to-gguf:blk.27.attn_q.weight,        torch.bfloat16 --> F16, shape = {4096, 4096}
+INFO:hf-to-gguf:blk.27.attn_v.weight,        torch.bfloat16 --> F16, shape = {4096, 1024}
+INFO:hf-to-gguf:blk.28.attn_norm.weight,     torch.bfloat16 --> F32, shape = {4096}
+INFO:hf-to-gguf:blk.28.ffn_down.weight,      torch.bfloat16 --> F16, shape = {14336, 4096}
+INFO:hf-to-gguf:blk.28.ffn_gate.weight,      torch.bfloat16 --> F16, shape = {4096, 14336}
+INFO:hf-to-gguf:blk.28.ffn_up.weight,        torch.bfloat16 --> F16, shape = {4096, 14336}
+INFO:hf-to-gguf:blk.28.ffn_norm.weight,      torch.bfloat16 --> F32, shape = {4096}
+INFO:hf-to-gguf:blk.28.attn_k.weight,        torch.bfloat16 --> F16, shape = {4096, 1024}
+INFO:hf-to-gguf:blk.28.attn_output.weight,   torch.bfloat16 --> F16, shape = {4096, 4096}
+INFO:hf-to-gguf:blk.28.attn_q.weight,        torch.bfloat16 --> F16, shape = {4096, 4096}
+INFO:hf-to-gguf:blk.28.attn_v.weight,        torch.bfloat16 --> F16, shape = {4096, 1024}
+INFO:hf-to-gguf:blk.29.attn_norm.weight,     torch.bfloat16 --> F32, shape = {4096}
+INFO:hf-to-gguf:blk.29.ffn_down.weight,      torch.bfloat16 --> F16, shape = {14336, 4096}
+INFO:hf-to-gguf:blk.29.ffn_gate.weight,      torch.bfloat16 --> F16, shape = {4096, 14336}
+INFO:hf-to-gguf:blk.29.ffn_up.weight,        torch.bfloat16 --> F16, shape = {4096, 14336}
+INFO:hf-to-gguf:blk.29.ffn_norm.weight,      torch.bfloat16 --> F32, shape = {4096}
+INFO:hf-to-gguf:blk.29.attn_k.weight,        torch.bfloat16 --> F16, shape = {4096, 1024}
+INFO:hf-to-gguf:blk.29.attn_output.weight,   torch.bfloat16 --> F16, shape = {4096, 4096}
+INFO:hf-to-gguf:blk.29.attn_q.weight,        torch.bfloat16 --> F16, shape = {4096, 4096}
+INFO:hf-to-gguf:blk.29.attn_v.weight,        torch.bfloat16 --> F16, shape = {4096, 1024}
+INFO:hf-to-gguf:blk.30.attn_norm.weight,     torch.bfloat16 --> F32, shape = {4096}
+INFO:hf-to-gguf:blk.30.ffn_down.weight,      torch.bfloat16 --> F16, shape = {14336, 4096}
+INFO:hf-to-gguf:blk.30.ffn_gate.weight,      torch.bfloat16 --> F16, shape = {4096, 14336}
+INFO:hf-to-gguf:blk.30.ffn_up.weight,        torch.bfloat16 --> F16, shape = {4096, 14336}
+INFO:hf-to-gguf:blk.30.ffn_norm.weight,      torch.bfloat16 --> F32, shape = {4096}
+INFO:hf-to-gguf:blk.30.attn_k.weight,        torch.bfloat16 --> F16, shape = {4096, 1024}
+INFO:hf-to-gguf:blk.30.attn_output.weight,   torch.bfloat16 --> F16, shape = {4096, 4096}
+INFO:hf-to-gguf:blk.30.attn_q.weight,        torch.bfloat16 --> F16, shape = {4096, 4096}
+INFO:hf-to-gguf:blk.30.attn_v.weight,        torch.bfloat16 --> F16, shape = {4096, 1024}
+INFO:hf-to-gguf:blk.31.ffn_gate.weight,      torch.bfloat16 --> F16, shape = {4096, 14336}
+INFO:hf-to-gguf:blk.31.ffn_up.weight,        torch.bfloat16 --> F16, shape = {4096, 14336}
+INFO:hf-to-gguf:blk.31.attn_k.weight,        torch.bfloat16 --> F16, shape = {4096, 1024}
+INFO:hf-to-gguf:blk.31.attn_output.weight,   torch.bfloat16 --> F16, shape = {4096, 4096}
+INFO:hf-to-gguf:blk.31.attn_q.weight,        torch.bfloat16 --> F16, shape = {4096, 4096}
+INFO:hf-to-gguf:blk.31.attn_v.weight,        torch.bfloat16 --> F16, shape = {4096, 1024}
+INFO:hf-to-gguf:output.weight,               torch.bfloat16 --> F16, shape = {4096, 128256}
+INFO:hf-to-gguf:blk.31.attn_norm.weight,     torch.bfloat16 --> F32, shape = {4096}
+INFO:hf-to-gguf:blk.31.ffn_down.weight,      torch.bfloat16 --> F16, shape = {14336, 4096}
+INFO:hf-to-gguf:blk.31.ffn_norm.weight,      torch.bfloat16 --> F32, shape = {4096}
+INFO:hf-to-gguf:output_norm.weight,          torch.bfloat16 --> F32, shape = {4096}
+INFO:hf-to-gguf:Set meta model
+INFO:hf-to-gguf:Set model parameters
+INFO:hf-to-gguf:gguf: context length = 131072
+INFO:hf-to-gguf:gguf: embedding length = 4096
+INFO:hf-to-gguf:gguf: feed forward length = 14336
+INFO:hf-to-gguf:gguf: head count = 32
+INFO:hf-to-gguf:gguf: key-value head count = 8
+INFO:hf-to-gguf:gguf: rope scaling type = NONE
+INFO:hf-to-gguf:gguf: rope theta = 500000.0
+INFO:hf-to-gguf:gguf: rms norm epsilon = 1e-05
+INFO:hf-to-gguf:gguf: file type = 1
+INFO:hf-to-gguf:Set model quantization version
+INFO:hf-to-gguf:Set model tokenizer
+WARNING:hf-to-gguf:ignore tokens from 128256: id is out of range, max=128255
+WARNING:hf-to-gguf:replacing token 128000: 'Dll' -> '<|begin_of_text|>'
+WARNING:hf-to-gguf:replacing token 128001: '\u2581\u0e19\u0e32\u0e22' -> '<|end_of_text|>'
+WARNING:hf-to-gguf:replacing token 128002: '\u2581Cull' -> '<|reserved_special_token_0|>'
+WARNING:hf-to-gguf:replacing token 128003: '\u2581stink' -> '<|reserved_special_token_1|>'
+WARNING:hf-to-gguf:replacing token 128004: '\u2581\u0938\u0941\u092d\u093e\u0937' -> '<|finetune_right_pad_id|>'
+WARNING:hf-to-gguf:replacing token 128005: '\u2581folly' -> '<|reserved_special_token_2|>'
+WARNING:hf-to-gguf:replacing token 128006: '\u2581lekar' -> '<|start_header_id|>'
+WARNING:hf-to-gguf:replacing token 128007: 'Election' -> '<|end_header_id|>'
+WARNING:hf-to-gguf:replacing token 128008: 'eser' -> '<|eom_id|>'
+WARNING:hf-to-gguf:replacing token 128009: 'Menus' -> '<|eot_id|>'
+WARNING:hf-to-gguf:replacing token 128010: 'evidence' -> '<|python_tag|>'
+WARNING:hf-to-gguf:replacing token 128011: '\u2581s�yledi' -> '<|reserved_special_token_3|>'
+WARNING:hf-to-gguf:replacing token 128012: '\u2581\u092c\u0940\u092a\u0940\u090f\u0938\u0938\u0940' -> '<|reserved_special_token_4|>'
+WARNING:hf-to-gguf:replacing token 128013: 'watercolor' -> '<|reserved_special_token_5|>'
+WARNING:hf-to-gguf:replacing token 128014: 'Wayne' -> '<|reserved_special_token_6|>'
+WARNING:hf-to-gguf:replacing token 128015: '\u2581maximized' -> '<|reserved_special_token_7|>'
+WARNING:hf-to-gguf:replacing token 128016: '\u2581neuroscience' -> '<|reserved_special_token_8|>'
+WARNING:hf-to-gguf:replacing token 128017: '\u751f\u5f92' -> '<|reserved_special_token_9|>'
+WARNING:hf-to-gguf:replacing token 128018: '\u2581\u0a06\u0a2a\u0a23' -> '<|reserved_special_token_10|>'
+WARNING:hf-to-gguf:replacing token 128019: '\u2581\u0930\u093e\u0902\u091a\u0940' -> '<|reserved_special_token_11|>'
+WARNING:hf-to-gguf:replacing token 128020: '\ubc84\uc9c0' -> '<|reserved_special_token_12|>'
+WARNING:hf-to-gguf:replacing token 128021: '\u2581\u0936\u0930\u094d\u092e' -> '<|reserved_special_token_13|>'
+WARNING:hf-to-gguf:replacing token 128022: '\u2581mohou' -> '<|reserved_special_token_14|>'
+WARNING:hf-to-gguf:replacing token 128023: '\u2581\u0905\u0902\u0915\u094b\u0902' -> '<|reserved_special_token_15|>'
+WARNING:hf-to-gguf:replacing token 128024: '\u2581restos' -> '<|reserved_special_token_16|>'
+WARNING:hf-to-gguf:replacing token 128025: 'jag' -> '<|reserved_special_token_17|>'
+WARNING:hf-to-gguf:replacing token 128026: '\u2581\u062a\u0693' -> '<|reserved_special_token_18|>'
+WARNING:hf-to-gguf:replacing token 128027: '\u2581\u306a\u304f' -> '<|reserved_special_token_19|>'
+WARNING:hf-to-gguf:replacing token 128028: 'irem' -> '<|reserved_special_token_20|>'
+WARNING:hf-to-gguf:replacing token 128029: 'feeling' -> '<|reserved_special_token_21|>'
+WARNING:hf-to-gguf:replacing token 128030: '\u2581GLC' -> '<|reserved_special_token_22|>'
+WARNING:hf-to-gguf:replacing token 128031: '\u0e40\u0e09\u0e1e\u0e32\u0e30' -> '<|reserved_special_token_23|>'
+WARNING:hf-to-gguf:replacing token 128032: 'arbeitet' -> '<|reserved_special_token_24|>'
+WARNING:hf-to-gguf:replacing token 128033: '\u2581h\u1ea1' -> '<|reserved_special_token_25|>'
+WARNING:hf-to-gguf:replacing token 128034: '\u2581Fabio' -> '<|reserved_special_token_26|>'
+WARNING:hf-to-gguf:replacing token 128035: '\u2581unattended' -> '<|reserved_special_token_27|>'
+WARNING:hf-to-gguf:replacing token 128036: '\u2581rechten' -> '<|reserved_special_token_28|>'
+WARNING:hf-to-gguf:replacing token 128037: '\u2581saddened' -> '<|reserved_special_token_29|>'
+WARNING:hf-to-gguf:replacing token 128038: 'Ether' -> '<|reserved_special_token_30|>'
+WARNING:hf-to-gguf:replacing token 128039: '\u2581diaspora' -> '<|reserved_special_token_31|>'
+WARNING:hf-to-gguf:replacing token 128040: '\u2581closeness' -> '<|reserved_special_token_32|>'
+WARNING:hf-to-gguf:replacing token 128041: '\u2581\u0645\u062f\u06cc\u0631\u06cc\u062a' -> '<|reserved_special_token_33|>'
+WARNING:hf-to-gguf:replacing token 128042: 'userInfo' -> '<|reserved_special_token_34|>'
+WARNING:hf-to-gguf:replacing token 128043: '\u0442\u0435\u0440\u0430\u0442\u0443\u0440\u0430' -> '<|reserved_special_token_35|>'
+WARNING:hf-to-gguf:replacing token 128044: '\u2581wildfires' -> '<|reserved_special_token_36|>'
+WARNING:hf-to-gguf:replacing token 128045: '\u2581\u099a\u09cd\u09af\u09be\u09b2\u09c7\u099e\u09cd\u099c' -> '<|reserved_special_token_37|>'
+WARNING:hf-to-gguf:replacing token 128046: '\u2581HAD' -> '<|reserved_special_token_38|>'
+WARNING:hf-to-gguf:replacing token 128047: '\u2581Peri' -> '<|reserved_special_token_39|>'
+WARNING:hf-to-gguf:replacing token 128048: '\u2581gevol' -> '<|reserved_special_token_40|>'
+WARNING:hf-to-gguf:replacing token 128049: '\u2581Vishnu' -> '<|reserved_special_token_41|>'
+WARNING:hf-to-gguf:replacing token 128050: '\u2581oggetti' -> '<|reserved_special_token_42|>'
+WARNING:hf-to-gguf:replacing token 128051: '\u2581streptomycin' -> '<|reserved_special_token_43|>'
+WARNING:hf-to-gguf:replacing token 128052: '\u099a\u09be\u0987' -> '<|reserved_special_token_44|>'
+WARNING:hf-to-gguf:replacing token 128053: '\u2581\u30d6\u30e9' -> '<|reserved_special_token_45|>'
+WARNING:hf-to-gguf:replacing token 128054: '\u2581\u0627\u0644\u0634\u0643\u0644' -> '<|reserved_special_token_46|>'
+WARNING:hf-to-gguf:replacing token 128055: '�valuation' -> '<|reserved_special_token_47|>'
+WARNING:hf-to-gguf:replacing token 128056: '\u2581\u092a\u094d\u0930\u092e\u093e\u0923\u092a\u0924\u094d\u0930' -> '<|reserved_special_token_48|>'
+WARNING:hf-to-gguf:replacing token 128057: '\u5f93\u6765' -> '<|reserved_special_token_49|>'
+WARNING:hf-to-gguf:replacing token 128058: '\u2581Ensuite' -> '<|reserved_special_token_50|>'
+WARNING:hf-to-gguf:replacing token 128059: '\u2581Annot' -> '<|reserved_special_token_51|>'
+WARNING:hf-to-gguf:replacing token 128060: '\u2581vreme' -> '<|reserved_special_token_52|>'
+WARNING:hf-to-gguf:replacing token 128061: '\u2581virtuous' -> '<|reserved_special_token_53|>'
+WARNING:hf-to-gguf:replacing token 128062: 'streetlight' -> '<|reserved_special_token_54|>'
+WARNING:hf-to-gguf:replacing token 128063: '\u2581^{-' -> '<|reserved_special_token_55|>'
+WARNING:hf-to-gguf:replacing token 128064: 'ouille' -> '<|reserved_special_token_56|>'
+WARNING:hf-to-gguf:replacing token 128065: '\u2581Beaumont' -> '<|reserved_special_token_57|>'
+WARNING:hf-to-gguf:replacing token 128066: 'FIND' -> '<|reserved_special_token_58|>'
+WARNING:hf-to-gguf:replacing token 128067: 'pray' -> '<|reserved_special_token_59|>'
+WARNING:hf-to-gguf:replacing token 128068: '\u2581odm' -> '<|reserved_special_token_60|>'
+WARNING:hf-to-gguf:replacing token 128069: 'Poker' -> '<|reserved_special_token_61|>'
+WARNING:hf-to-gguf:replacing token 128070: '\u2581Sanjay' -> '<|reserved_special_token_62|>'
+WARNING:hf-to-gguf:replacing token 128071: 'COG' -> '<|reserved_special_token_63|>'
+WARNING:hf-to-gguf:replacing token 128072: 'naph' -> '<|reserved_special_token_64|>'
+WARNING:hf-to-gguf:replacing token 128073: '\u2581Dickson' -> '<|reserved_special_token_65|>'
+WARNING:hf-to-gguf:replacing token 128074: '\u2581Supervision' -> '<|reserved_special_token_66|>'
+WARNING:hf-to-gguf:replacing token 128075: 'Deleg' -> '<|reserved_special_token_67|>'
+WARNING:hf-to-gguf:replacing token 128076: 'zten' -> '<|reserved_special_token_68|>'
+WARNING:hf-to-gguf:replacing token 128077: '\u2581ap\u0103' -> '<|reserved_special_token_69|>'
+WARNING:hf-to-gguf:replacing token 128078: '\u2581tr\u1ed1ng' -> '<|reserved_special_token_70|>'
+WARNING:hf-to-gguf:replacing token 128079: '\u2581\u043f\u043e\u0441\u0442\u0435\u043f\u0435\u043d' -> '<|reserved_special_token_71|>'
+WARNING:hf-to-gguf:replacing token 128080: 'IDI' -> '<|reserved_special_token_72|>'
+WARNING:hf-to-gguf:replacing token 128081: 'etor' -> '<|reserved_special_token_73|>'
+WARNING:hf-to-gguf:replacing token 128082: '\u2581Ztg' -> '<|reserved_special_token_74|>'
+WARNING:hf-to-gguf:replacing token 128083: '\u0abe\u0ab0\u0acd\u0aa5\u0ac0' -> '<|reserved_special_token_75|>'
+WARNING:hf-to-gguf:replacing token 128084: '\u2581\u092a\u093e\u0902\u0921' -> '<|reserved_special_token_76|>'
+WARNING:hf-to-gguf:replacing token 128085: '\u2581Jumat' -> '<|reserved_special_token_77|>'
+WARNING:hf-to-gguf:replacing token 128086: '\u2581przeg' -> '<|reserved_special_token_78|>'
+WARNING:hf-to-gguf:replacing token 128087: '\u2581\u0938\u0930\u0938\u094d\u0935\u0924\u0940' -> '<|reserved_special_token_79|>'
+WARNING:hf-to-gguf:replacing token 128088: '\uc704\ub97c' -> '<|reserved_special_token_80|>'
+WARNING:hf-to-gguf:replacing token 128089: '\u2581Birk' -> '<|reserved_special_token_81|>'
+WARNING:hf-to-gguf:replacing token 128090: '\u0435\u0434\u0438\u043d\u0435\u043d' -> '<|reserved_special_token_82|>'
+WARNING:hf-to-gguf:replacing token 128091: '\u2581savez' -> '<|reserved_special_token_83|>'
+WARNING:hf-to-gguf:replacing token 128092: '\u2581interfered' -> '<|reserved_special_token_84|>'
+WARNING:hf-to-gguf:replacing token 128093: '\u2581\ubc24' -> '<|reserved_special_token_85|>'
+WARNING:hf-to-gguf:replacing token 128094: '\u2581\u09b8\u09a8\u09cd\u09a7\u09be\u09a8' -> '<|reserved_special_token_86|>'
+WARNING:hf-to-gguf:replacing token 128095: '\u2581ophthalm' -> '<|reserved_special_token_87|>'
+WARNING:hf-to-gguf:replacing token 128096: '\u2581\u0627\u0644\u0633\u0639\u0648\u062f\u064a\u0629' -> '<|reserved_special_token_88|>'
+WARNING:hf-to-gguf:replacing token 128097: '\u30aa\u30a4\u30eb' -> '<|reserved_special_token_89|>'
+WARNING:hf-to-gguf:replacing token 128098: '\u2581\u0644\u0644\u0639' -> '<|reserved_special_token_90|>'
+WARNING:hf-to-gguf:replacing token 128099: '\u2581lahat' -> '<|reserved_special_token_91|>'
+WARNING:hf-to-gguf:replacing token 128100: '\u3088\u3046\u306b\u306a\u3063\u305f' -> '<|reserved_special_token_92|>'
+WARNING:hf-to-gguf:replacing token 128101: '\u2581marqu�es' -> '<|reserved_special_token_93|>'
+WARNING:hf-to-gguf:replacing token 128102: '\u2581therewith' -> '<|reserved_special_token_94|>'
+WARNING:hf-to-gguf:replacing token 128103: 'aspis' -> '<|reserved_special_token_95|>'
+WARNING:hf-to-gguf:replacing token 128104: '\u2581fracciones' -> '<|reserved_special_token_96|>'
+WARNING:hf-to-gguf:replacing token 128105: '\u09a4\u09be\u09a8' -> '<|reserved_special_token_97|>'
+WARNING:hf-to-gguf:replacing token 128106: '\u2581pr�b' -> '<|reserved_special_token_98|>'
+WARNING:hf-to-gguf:replacing token 128107: '\u6e29\u6696' -> '<|reserved_special_token_99|>'
+WARNING:hf-to-gguf:replacing token 128108: '\u2581foco' -> '<|reserved_special_token_100|>'
+WARNING:hf-to-gguf:replacing token 128109: '\u2581\u043e\u0431\u0435\u0441\u043f\u0435\u0447\u0438\u0432\u0430\u0435\u0442' -> '<|reserved_special_token_101|>'
+WARNING:hf-to-gguf:replacing token 128110: 'Fuente' -> '<|reserved_special_token_102|>'
+WARNING:hf-to-gguf:replacing token 128111: '\u0bb5\u0bbf\u0bb1\u0bcd\u0b95\u0bc1' -> '<|reserved_special_token_103|>'
+WARNING:hf-to-gguf:replacing token 128112: '\u2581Breeding' -> '<|reserved_special_token_104|>'
+WARNING:hf-to-gguf:replacing token 128113: '\u2581Pee' -> '<|reserved_special_token_105|>'
+WARNING:hf-to-gguf:replacing token 128114: '\u2581\u0d38\u0d3e\u0d39' -> '<|reserved_special_token_106|>'
+WARNING:hf-to-gguf:replacing token 128115: '\u0441\u0442\u043e\u0440\u0456' -> '<|reserved_special_token_107|>'
+WARNING:hf-to-gguf:replacing token 128116: 'Postal' -> '<|reserved_special_token_108|>'
+WARNING:hf-to-gguf:replacing token 128117: 'politik' -> '<|reserved_special_token_109|>'
+WARNING:hf-to-gguf:replacing token 128118: '\u2581Gourmet' -> '<|reserved_special_token_110|>'
+WARNING:hf-to-gguf:replacing token 128119: '\u10d0\u10dc\u10e1' -> '<|reserved_special_token_111|>'
+WARNING:hf-to-gguf:replacing token 128120: 'veri' -> '<|reserved_special_token_112|>'
+WARNING:hf-to-gguf:replacing token 128121: 'retching' -> '<|reserved_special_token_113|>'
+WARNING:hf-to-gguf:replacing token 128122: '\u2581updater' -> '<|reserved_special_token_114|>'
+WARNING:hf-to-gguf:replacing token 128123: '\uc790\uae30' -> '<|reserved_special_token_115|>'
+WARNING:hf-to-gguf:replacing token 128124: '\u0e01\u0e23\u0e21' -> '<|reserved_special_token_116|>'
+WARNING:hf-to-gguf:replacing token 128125: '\u2581\u0646\u0627\u062d' -> '<|reserved_special_token_117|>'
+WARNING:hf-to-gguf:replacing token 128126: '\u2581Brab' -> '<|reserved_special_token_118|>'
+WARNING:hf-to-gguf:replacing token 128127: '\u2581\u0938\u0948\u0932\u0930\u0940' -> '<|reserved_special_token_119|>'
+WARNING:hf-to-gguf:replacing token 128128: '\u2581\u092f\u0947\u0924\u0947' -> '<|reserved_special_token_120|>'
+WARNING:hf-to-gguf:replacing token 128129: '\u2581\u0995\u09c2\u099f\u09a8\u09c0\u09a4\u09bf\u0995' -> '<|reserved_special_token_121|>'
+WARNING:hf-to-gguf:replacing token 128130: '\uc2a4\uac00' -> '<|reserved_special_token_122|>'
+WARNING:hf-to-gguf:replacing token 128131: '\u2581co�' -> '<|reserved_special_token_123|>'
+WARNING:hf-to-gguf:replacing token 128132: '\u2581gud' -> '<|reserved_special_token_124|>'
+WARNING:hf-to-gguf:replacing token 128133: '\u2581frantic' -> '<|reserved_special_token_125|>'
+WARNING:hf-to-gguf:replacing token 128134: '\u4f4f\u6240' -> '<|reserved_special_token_126|>'
+WARNING:hf-to-gguf:replacing token 128135: 'Yan' -> '<|reserved_special_token_127|>'
+WARNING:hf-to-gguf:replacing token 128136: '\u093f\u092a\u0932' -> '<|reserved_special_token_128|>'
+WARNING:hf-to-gguf:replacing token 128137: 'skii' -> '<|reserved_special_token_129|>'
+WARNING:hf-to-gguf:replacing token 128138: 'reform' -> '<|reserved_special_token_130|>'
+WARNING:hf-to-gguf:replacing token 128139: 'Vas' -> '<|reserved_special_token_131|>'
+WARNING:hf-to-gguf:replacing token 128140: '\u2581\u0b89\u0bb3\u0bcd' -> '<|reserved_special_token_132|>'
+WARNING:hf-to-gguf:replacing token 128141: 'ideas' -> '<|reserved_special_token_133|>'
+WARNING:hf-to-gguf:replacing token 128142: '\u2581\u0997\u09a8\u09cd\u09a7' -> '<|reserved_special_token_134|>'
+WARNING:hf-to-gguf:replacing token 128143: '\u0db8\u0dd2' -> '<|reserved_special_token_135|>'
+WARNING:hf-to-gguf:replacing token 128144: 'riffe' -> '<|reserved_special_token_136|>'
+WARNING:hf-to-gguf:replacing token 128145: '\u2581Hamlin' -> '<|reserved_special_token_137|>'
+WARNING:hf-to-gguf:replacing token 128146: '\u2581Benchmark' -> '<|reserved_special_token_138|>'
+WARNING:hf-to-gguf:replacing token 128147: '\u092d\u093e\u091c' -> '<|reserved_special_token_139|>'
+WARNING:hf-to-gguf:replacing token 128148: '\u2581\u0b86\u0baa' -> '<|reserved_special_token_140|>'
+WARNING:hf-to-gguf:replacing token 128149: '\u2581[]*' -> '<|reserved_special_token_141|>'
+WARNING:hf-to-gguf:replacing token 128150: 'oodoo' -> '<|reserved_special_token_142|>'
+WARNING:hf-to-gguf:replacing token 128151: 'appelijke' -> '<|reserved_special_token_143|>'
+WARNING:hf-to-gguf:replacing token 128152: 'marginTop' -> '<|reserved_special_token_144|>'
+WARNING:hf-to-gguf:replacing token 128153: '\u0987\u09df' -> '<|reserved_special_token_145|>'
+WARNING:hf-to-gguf:replacing token 128154: 'noons' -> '<|reserved_special_token_146|>'
+WARNING:hf-to-gguf:replacing token 128155: '\u2581K���k' -> '<|reserved_special_token_147|>'
+WARNING:hf-to-gguf:replacing token 128156: '\u2581revolve' -> '<|reserved_special_token_148|>'
+WARNING:hf-to-gguf:replacing token 128157: '\u2581D�couvrez' -> '<|reserved_special_token_149|>'
+WARNING:hf-to-gguf:replacing token 128158: '\u2581Typography' -> '<|reserved_special_token_150|>'
+WARNING:hf-to-gguf:replacing token 128159: '\u2581obsz' -> '<|reserved_special_token_151|>'
+WARNING:hf-to-gguf:replacing token 128160: '\u2581\u091a\u094c\u092a\u091f' -> '<|reserved_special_token_152|>'
+WARNING:hf-to-gguf:replacing token 128161: '\u2581\u0cad\u0cbe\u0cb0\u0ca4' -> '<|reserved_special_token_153|>'
+WARNING:hf-to-gguf:replacing token 128162: '\u2581\u0b95\u0bcb\u0bb5\u0bbf\u0bb2' -> '<|reserved_special_token_154|>'
+WARNING:hf-to-gguf:replacing token 128163: '\u2581\u0938\u094d\u0925\u0917\u093f\u0924' -> '<|reserved_special_token_155|>'
+WARNING:hf-to-gguf:replacing token 128164: '\u2581Maul' -> '<|reserved_special_token_156|>'
+WARNING:hf-to-gguf:replacing token 128165: '\u2581getTotal' -> '<|reserved_special_token_157|>'
+WARNING:hf-to-gguf:replacing token 128166: 'zky' -> '<|reserved_special_token_158|>'
+WARNING:hf-to-gguf:replacing token 128167: '})}{' -> '<|reserved_special_token_159|>'
+WARNING:hf-to-gguf:replacing token 128168: '\u2581\u0915\u0941\u0920' -> '<|reserved_special_token_160|>'
+WARNING:hf-to-gguf:replacing token 128169: 'matism' -> '<|reserved_special_token_161|>'
+WARNING:hf-to-gguf:replacing token 128170: '\u2581\u043d\u0430\u0447\u0430\u0442\u044c' -> '<|reserved_special_token_162|>'
+WARNING:hf-to-gguf:replacing token 128171: '\u2581robbers' -> '<|reserved_special_token_163|>'
+WARNING:hf-to-gguf:replacing token 128172: 'Sistema' -> '<|reserved_special_token_164|>'
+WARNING:hf-to-gguf:replacing token 128173: '\u2581el�trica' -> '<|reserved_special_token_165|>'
+WARNING:hf-to-gguf:replacing token 128174: '\u2581Translated' -> '<|reserved_special_token_166|>'
+WARNING:hf-to-gguf:replacing token 128175: '\u5e26\u6709' -> '<|reserved_special_token_167|>'
+WARNING:hf-to-gguf:replacing token 128176: '\u015blin' -> '<|reserved_special_token_168|>'
+WARNING:hf-to-gguf:replacing token 128177: '\u2581Omni' -> '<|reserved_special_token_169|>'
+WARNING:hf-to-gguf:replacing token 128178: '\u2581\u0989\u099a\u09cd\u099a\u09be\u09b0' -> '<|reserved_special_token_170|>'
+WARNING:hf-to-gguf:replacing token 128179: '\u2581reincarn' -> '<|reserved_special_token_171|>'
+WARNING:hf-to-gguf:replacing token 128180: '\u2581factoryName' -> '<|reserved_special_token_172|>'
+WARNING:hf-to-gguf:replacing token 128181: 'looks' -> '<|reserved_special_token_173|>'
+WARNING:hf-to-gguf:replacing token 128182: '\u2581b�ng' -> '<|reserved_special_token_174|>'
+WARNING:hf-to-gguf:replacing token 128183: '\u2581\u0987\u09a8\u09cd\u09a6\u09cd\u09b0' -> '<|reserved_special_token_175|>'
+WARNING:hf-to-gguf:replacing token 128184: '\u2581COMPUTER' -> '<|reserved_special_token_176|>'
+WARNING:hf-to-gguf:replacing token 128185: '\u0caf\u0ccd' -> '<|reserved_special_token_177|>'
+WARNING:hf-to-gguf:replacing token 128186: 'prits' -> '<|reserved_special_token_178|>'
+WARNING:hf-to-gguf:replacing token 128187: '\u2581droga' -> '<|reserved_special_token_179|>'
+WARNING:hf-to-gguf:replacing token 128188: '\u2581Faites' -> '<|reserved_special_token_180|>'
+WARNING:hf-to-gguf:replacing token 128189: '\u2581fechas' -> '<|reserved_special_token_181|>'
+WARNING:hf-to-gguf:replacing token 128190: '\u2581provisioning' -> '<|reserved_special_token_182|>'
+WARNING:hf-to-gguf:replacing token 128191: '\u7d93\u9a57' -> '<|reserved_special_token_183|>'
+WARNING:hf-to-gguf:replacing token 128192: '\u2581\u0436\u0435\u0440' -> '<|reserved_special_token_184|>'
+WARNING:hf-to-gguf:replacing token 128193: '\u2581versucht' -> '<|reserved_special_token_185|>'
+WARNING:hf-to-gguf:replacing token 128194: 'PWR' -> '<|reserved_special_token_186|>'
+WARNING:hf-to-gguf:replacing token 128195: 'ROCK' -> '<|reserved_special_token_187|>'
+WARNING:hf-to-gguf:replacing token 128196: '\u2581\u062a\u0641\u0633' -> '<|reserved_special_token_188|>'
+WARNING:hf-to-gguf:replacing token 128197: 'Castle' -> '<|reserved_special_token_189|>'
+WARNING:hf-to-gguf:replacing token 128198: 'reveal' -> '<|reserved_special_token_190|>'
+WARNING:hf-to-gguf:replacing token 128199: '\u2581postav' -> '<|reserved_special_token_191|>'
+WARNING:hf-to-gguf:replacing token 128200: '\u2581komplex' -> '<|reserved_special_token_192|>'
+WARNING:hf-to-gguf:replacing token 128201: '�sse' -> '<|reserved_special_token_193|>'
+WARNING:hf-to-gguf:replacing token 128202: '\u0928\u093e\u091a\u093e' -> '<|reserved_special_token_194|>'
+WARNING:hf-to-gguf:replacing token 128203: '\u2581cuch' -> '<|reserved_special_token_195|>'
+WARNING:hf-to-gguf:replacing token 128204: 'CGPoint' -> '<|reserved_special_token_196|>'
+WARNING:hf-to-gguf:replacing token 128205: '\u2581\u0627\u0644\u0639\u0631\u0628\u064a\u0647' -> '<|reserved_special_token_197|>'
+WARNING:hf-to-gguf:replacing token 128206: 'ocyst' -> '<|reserved_special_token_198|>'
+WARNING:hf-to-gguf:replacing token 128207: '\u2581bootstra' -> '<|reserved_special_token_199|>'
+WARNING:hf-to-gguf:replacing token 128208: '\u2581wasteful' -> '<|reserved_special_token_200|>'
+WARNING:hf-to-gguf:replacing token 128209: '\u0d36\u0d3e' -> '<|reserved_special_token_201|>'
+WARNING:hf-to-gguf:replacing token 128210: '\u75bc\u75db' -> '<|reserved_special_token_202|>'
+WARNING:hf-to-gguf:replacing token 128211: '\u7d93\u5178' -> '<|reserved_special_token_203|>'
+WARNING:hf-to-gguf:replacing token 128212: 'HUD' -> '<|reserved_special_token_204|>'
+WARNING:hf-to-gguf:replacing token 128213: '\u2581\u0627\u0644\u06af' -> '<|reserved_special_token_205|>'
+WARNING:hf-to-gguf:replacing token 128214: '\u2581SECURITY' -> '<|reserved_special_token_206|>'
+WARNING:hf-to-gguf:replacing token 128215: '�tzt' -> '<|reserved_special_token_207|>'
+WARNING:hf-to-gguf:replacing token 128216: '\u2581isoforms' -> '<|reserved_special_token_208|>'
+WARNING:hf-to-gguf:replacing token 128217: 'adhy' -> '<|reserved_special_token_209|>'
+WARNING:hf-to-gguf:replacing token 128218: '\u2581NDC' -> '<|reserved_special_token_210|>'
+WARNING:hf-to-gguf:replacing token 128219: '\u2581sinful' -> '<|reserved_special_token_211|>'
+WARNING:hf-to-gguf:replacing token 128220: '\u5dde\u5e02' -> '<|reserved_special_token_212|>'
+WARNING:hf-to-gguf:replacing token 128221: '\u2581\u043a\u0430\u043c\u0435\u0440\u044b' -> '<|reserved_special_token_213|>'
+WARNING:hf-to-gguf:replacing token 128222: '\u2581excelled' -> '<|reserved_special_token_214|>'
+WARNING:hf-to-gguf:replacing token 128223: '\u2581Allowance' -> '<|reserved_special_token_215|>'
+WARNING:hf-to-gguf:replacing token 128224: '\u2581QUESTIONS' -> '<|reserved_special_token_216|>'
+WARNING:hf-to-gguf:replacing token 128225: 'hej' -> '<|reserved_special_token_217|>'
+WARNING:hf-to-gguf:replacing token 128226: '\u0440\u0430\u045e' -> '<|reserved_special_token_218|>'
+WARNING:hf-to-gguf:replacing token 128227: '\u2581\u03bb\u03af' -> '<|reserved_special_token_219|>'
+WARNING:hf-to-gguf:replacing token 128228: 'endis' -> '<|reserved_special_token_220|>'
+WARNING:hf-to-gguf:replacing token 128229: '\u2581rRNA' -> '<|reserved_special_token_221|>'
+WARNING:hf-to-gguf:replacing token 128230: '\u2581trivially' -> '<|reserved_special_token_222|>'
+WARNING:hf-to-gguf:replacing token 128231: '\u2581Polynomial' -> '<|reserved_special_token_223|>'
+WARNING:hf-to-gguf:replacing token 128232: '\u2581enclosures' -> '<|reserved_special_token_224|>'
+WARNING:hf-to-gguf:replacing token 128233: '\u2581\u0437\u0430\u0441' -> '<|reserved_special_token_225|>'
+WARNING:hf-to-gguf:replacing token 128234: 'Tablet' -> '<|reserved_special_token_226|>'
+WARNING:hf-to-gguf:replacing token 128235: '\u2581merid' -> '<|reserved_special_token_227|>'
+WARNING:hf-to-gguf:replacing token 128236: 'opoietic' -> '<|reserved_special_token_228|>'
+WARNING:hf-to-gguf:replacing token 128237: '\u2581Trusted' -> '<|reserved_special_token_229|>'
+WARNING:hf-to-gguf:replacing token 128238: '\u2581patrols' -> '<|reserved_special_token_230|>'
+WARNING:hf-to-gguf:replacing token 128239: '\u2581part�culas' -> '<|reserved_special_token_231|>'
+WARNING:hf-to-gguf:replacing token 128240: '\u2581bombardment' -> '<|reserved_special_token_232|>'
+WARNING:hf-to-gguf:replacing token 128241: '\u2581AAC' -> '<|reserved_special_token_233|>'
+WARNING:hf-to-gguf:replacing token 128242: '\u306b\u3088\u3063\u3066\u306f' -> '<|reserved_special_token_234|>'
+WARNING:hf-to-gguf:replacing token 128243: '\u2581Slate' -> '<|reserved_special_token_235|>'
+WARNING:hf-to-gguf:replacing token 128244: '\u2581Toutefois' -> '<|reserved_special_token_236|>'
+WARNING:hf-to-gguf:replacing token 128245: '\u5f00\u6e90' -> '<|reserved_special_token_237|>'
+WARNING:hf-to-gguf:replacing token 128246: '\u2581\u0628\u06cc\u06a9' -> '<|reserved_special_token_238|>'
+WARNING:hf-to-gguf:replacing token 128247: '\u2581Leuk' -> '<|reserved_special_token_239|>'
+WARNING:hf-to-gguf:replacing token 128248: 'fangen' -> '<|reserved_special_token_240|>'
+WARNING:hf-to-gguf:replacing token 128249: 'newValue' -> '<|reserved_special_token_241|>'
+WARNING:hf-to-gguf:replacing token 128250: '\u2581sphinct' -> '<|reserved_special_token_242|>'
+WARNING:hf-to-gguf:replacing token 128251: '\u2581collapses' -> '<|reserved_special_token_243|>'
+WARNING:hf-to-gguf:replacing token 128252: '\u2581\u0627\u0644\u0627\u0628\u062a\u062f\u0627\u0626\u064a' -> '<|reserved_special_token_244|>'
+WARNING:hf-to-gguf:replacing token 128253: '\u2581\u091f\u094d\u0930\u0948\u092b\u093f\u0915' -> '<|reserved_special_token_245|>'
+WARNING:hf-to-gguf:replacing token 128254: '\uc5ec\ud589' -> '<|reserved_special_token_246|>'
+WARNING:hf-to-gguf:replacing token 128255: '\u2581oauth' -> '<|reserved_special_token_247|>'
+WARNING:gguf.vocab:Unknown separator token '<|begin_of_text|>' in TemplateProcessing<pair>
+INFO:gguf.vocab:Setting special token type bos to 128000
+INFO:gguf.vocab:Setting special token type eos to 128001
+INFO:gguf.vocab:Setting special token type pad to 128004
+INFO:gguf.vocab:Setting add_bos_token to True
+INFO:gguf.vocab:Setting add_eos_token to False
+INFO:gguf.vocab:Setting add_sep_token to False
+INFO:gguf.vocab:Setting chat_template to {% for message in messages %}{% set role = 'user' if message['role'] in ('user', 'system') else 'model' %}<start_of_turn>{{ role }}
+{{ message['content'] }}<end_of_turn>
+{% endfor %}{% if add_generation_prompt %}<start_of_turn>model
+{% endif %}
+INFO:gguf.vocab:Setting clean_spaces to True
+INFO:gguf.gguf_writer:Writing the following files:
+INFO:gguf.gguf_writer:C:\botfarm\training\out\gguf-f16_gguf\Llama-3.1-8B.F16.gguf: n_tensors = 292, total_size = 16.1G
+Writing:   0%|          | 0.00/16.1G [00:00<?, ?byte/s]Writing:   7%|6         | 1.05G/16.1G [00:04<01:10, 213Mbyte/s]Writing:   7%|7         | 1.17G/16.1G [00:05<01:15, 197Mbyte/s]Writing:   8%|8         | 1.29G/16.1G [00:06<01:14, 199Mbyte/s]Writing:   9%|8         | 1.40G/16.1G [00:06<01:13, 200Mbyte/s]Writing:   9%|8         | 1.44G/16.1G [00:07<01:13, 199Mbyte/s]Writing:   9%|9         | 1.48G/16.1G [00:07<01:13, 199Mbyte/s]Writing:  10%|9         | 1.60G/16.1G [00:07<01:09, 209Mbyte/s]Writing:  11%|#         | 1.72G/16.1G [00:08<01:07, 213Mbyte/s]Writing:  11%|#1        | 1.84G/16.1G [00:08<01:06, 213Mbyte/s]Writing:  12%|#1        | 1.88G/16.1G [00:09<01:17, 184Mbyte/s]Writing:  12%|#1        | 1.91G/16.1G [00:09<01:34, 149Mbyte/s]Writing:  13%|#2        | 2.04G/16.1G [00:10<01:21, 172Mbyte/s]Writing:  13%|#3        | 2.16G/16.1G [00:10<01:14, 187Mbyte/s]Writing:  14%|#4        | 2.28G/16.1G [00:11<01:11, 193Mbyte/s]Writing:  14%|#4        | 2.32G/16.1G [00:11<01:11, 193Mbyte/s]Writing:  15%|#4        | 2.35G/16.1G [00:11<01:09, 197Mbyte/s]Writing:  15%|#5        | 2.48G/16.1G [00:12<01:05, 208Mbyte/s]Writing:  16%|#6        | 2.59G/16.1G [00:12<01:02, 217Mbyte/s]Writing:  17%|#6        | 2.71G/16.1G [00:13<01:00, 219Mbyte/s]Writing:  17%|#7        | 2.75G/16.1G [00:13<01:02, 213Mbyte/s]Writing:  17%|#7        | 2.79G/16.1G [00:13<01:01, 217Mbyte/s]Writing:  18%|#8        | 2.91G/16.1G [00:14<00:58, 225Mbyte/s]Writing:  19%|#8        | 3.03G/16.1G [00:14<00:57, 226Mbyte/s]Writing:  20%|#9        | 3.15G/16.1G [00:15<00:59, 219Mbyte/s]Writing:  20%|#9        | 3.19G/16.1G [00:15<00:58, 220Mbyte/s]Writing:  20%|##        | 3.22G/16.1G [00:15<00:57, 223Mbyte/s]Writing:  21%|##        | 3.35G/16.1G [00:16<00:56, 226Mbyte/s]Writing:  22%|##1       | 3.47G/16.1G [00:16<00:57, 221Mbyte/s]Writing:  22%|##2       | 3.58G/16.1G [00:17<00:57, 218Mbyte/s]Writing:  23%|##2       | 3.63G/16.1G [00:17<00:56, 221Mbyte/s]Writing:  23%|##2       | 3.66G/16.1G [00:17<00:54, 226Mbyte/s]Writing:  24%|##3       | 3.79G/16.1G [00:18<00:55, 220Mbyte/s]Writing:  24%|##4       | 3.90G/16.1G [00:18<00:54, 223Mbyte/s]Writing:  25%|##5       | 4.02G/16.1G [00:19<00:54, 220Mbyte/s]Writing:  25%|##5       | 4.06G/16.1G [00:19<00:56, 213Mbyte/s]Writing:  26%|##5       | 4.10G/16.1G [00:19<00:54, 219Mbyte/s]Writing:  26%|##6       | 4.22G/16.1G [00:20<00:53, 220Mbyte/s]Writing:  27%|##7       | 4.34G/16.1G [00:20<00:52, 222Mbyte/s]Writing:  28%|##7       | 4.46G/16.1G [00:21<00:52, 220Mbyte/s]Writing:  28%|##8       | 4.50G/16.1G [00:21<00:53, 216Mbyte/s]Writing:  28%|##8       | 4.53G/16.1G [00:21<00:52, 220Mbyte/s]Writing:  29%|##9       | 4.66G/16.1G [00:22<00:54, 209Mbyte/s]Writing:  30%|##9       | 4.78G/16.1G [00:22<00:54, 207Mbyte/s]Writing:  30%|###       | 4.89G/16.1G [00:23<00:53, 211Mbyte/s]Writing:  31%|###       | 4.93G/16.1G [00:23<00:55, 200Mbyte/s]Writing:  31%|###       | 4.97G/16.1G [00:23<00:54, 205Mbyte/s]Writing:  32%|###1      | 5.09G/16.1G [00:24<00:52, 209Mbyte/s]Writing:  32%|###2      | 5.21G/16.1G [00:25<00:54, 200Mbyte/s]Writing:  33%|###3      | 5.33G/16.1G [00:25<00:52, 206Mbyte/s]Writing:  33%|###3      | 5.37G/16.1G [00:25<00:54, 198Mbyte/s]Writing:  34%|###3      | 5.40G/16.1G [00:26<00:53, 199Mbyte/s]Writing:  34%|###4      | 5.53G/16.1G [00:26<00:51, 206Mbyte/s]Writing:  35%|###5      | 5.65G/16.1G [00:27<00:50, 207Mbyte/s]Writing:  36%|###5      | 5.77G/16.1G [00:27<00:49, 208Mbyte/s]Writing:  36%|###6      | 5.81G/16.1G [00:28<00:49, 206Mbyte/s]Writing:  36%|###6      | 5.84G/16.1G [00:28<00:48, 209Mbyte/s]Writing:  37%|###7      | 5.97G/16.1G [00:28<00:46, 215Mbyte/s]Writing:  38%|###7      | 6.08G/16.1G [00:29<00:50, 198Mbyte/s]Writing:  39%|###8      | 6.20G/16.1G [00:29<00:47, 208Mbyte/s]Writing:  39%|###8      | 6.24G/16.1G [00:30<00:46, 210Mbyte/s]Writing:  39%|###9      | 6.28G/16.1G [00:30<00:45, 215Mbyte/s]Writing:  40%|###9      | 6.40G/16.1G [00:30<00:45, 213Mbyte/s]Writing:  41%|####      | 6.52G/16.1G [00:31<01:01, 155Mbyte/s]Writing:  41%|####1     | 6.64G/16.1G [00:32<00:54, 172Mbyte/s]Writing:  42%|####1     | 6.68G/16.1G [00:32<00:53, 176Mbyte/s]Writing:  42%|####1     | 6.71G/16.1G [00:32<00:51, 182Mbyte/s]Writing:  43%|####2     | 6.84G/16.1G [00:33<00:47, 195Mbyte/s]Writing:  43%|####3     | 6.96G/16.1G [00:33<00:45, 201Mbyte/s]Writing:  44%|####4     | 7.07G/16.1G [00:34<00:43, 206Mbyte/s]Writing:  44%|####4     | 7.12G/16.1G [00:34<00:44, 199Mbyte/s]Writing:  45%|####4     | 7.15G/16.1G [00:35<00:47, 189Mbyte/s]Writing:  45%|####5     | 7.28G/16.1G [00:35<00:43, 202Mbyte/s]Writing:  46%|####6     | 7.39G/16.1G [00:36<00:57, 150Mbyte/s]Writing:  47%|####6     | 7.51G/16.1G [00:37<00:50, 169Mbyte/s]Writing:  47%|####7     | 7.55G/16.1G [00:37<00:49, 173Mbyte/s]Writing:  47%|####7     | 7.59G/16.1G [00:37<00:47, 179Mbyte/s]Writing:  48%|####8     | 7.71G/16.1G [00:38<00:43, 190Mbyte/s]Writing:  49%|####8     | 7.83G/16.1G [00:38<00:41, 198Mbyte/s]Writing:  49%|####9     | 7.95G/16.1G [00:39<00:39, 206Mbyte/s]Writing:  50%|####9     | 7.99G/16.1G [00:39<00:39, 204Mbyte/s]Writing:  50%|####9     | 8.02G/16.1G [00:39<00:38, 206Mbyte/s]Writing:  51%|#####     | 8.15G/16.1G [00:40<00:38, 204Mbyte/s]Writing:  51%|#####1    | 8.27G/16.1G [00:40<00:40, 191Mbyte/s]Writing:  52%|#####2    | 8.38G/16.1G [00:42<00:51, 150Mbyte/s]Writing:  52%|#####2    | 8.42G/16.1G [00:42<00:51, 149Mbyte/s]Writing:  53%|#####2    | 8.46G/16.1G [00:42<00:48, 155Mbyte/s]Writing:  53%|#####3    | 8.58G/16.1G [00:43<00:41, 179Mbyte/s]Writing:  54%|#####4    | 8.70G/16.1G [00:43<00:39, 188Mbyte/s]Writing:  55%|#####4    | 8.82G/16.1G [00:44<00:36, 196Mbyte/s]Writing:  55%|#####5    | 8.86G/16.1G [00:44<00:37, 192Mbyte/s]Writing:  55%|#####5    | 8.89G/16.1G [00:44<00:35, 199Mbyte/s]Writing:  56%|#####6    | 9.02G/16.1G [00:45<00:33, 208Mbyte/s]Writing:  57%|#####6    | 9.14G/16.1G [00:45<00:35, 198Mbyte/s]Writing:  58%|#####7    | 9.26G/16.1G [00:46<00:33, 204Mbyte/s]Writing:  58%|#####7    | 9.30G/16.1G [00:46<00:33, 202Mbyte/s]Writing:  58%|#####8    | 9.33G/16.1G [00:46<00:32, 208Mbyte/s]Writing:  59%|#####8    | 9.46G/16.1G [00:47<00:31, 211Mbyte/s]Writing:  59%|#####9    | 9.50G/16.1G [00:47<00:30, 213Mbyte/s]Writing:  59%|#####9    | 9.53G/16.1G [00:47<00:30, 215Mbyte/s]Writing:  60%|######    | 9.66G/16.1G [00:48<00:30, 213Mbyte/s]Writing:  61%|######    | 9.78G/16.1G [00:48<00:29, 215Mbyte/s]Writing:  62%|######1   | 9.89G/16.1G [00:49<00:29, 209Mbyte/s]Writing:  62%|######1   | 9.93G/16.1G [00:49<00:29, 206Mbyte/s]Writing:  62%|######2   | 9.97G/16.1G [00:49<00:28, 210Mbyte/s]Writing:  63%|######2   | 10.1G/16.1G [00:50<00:27, 217Mbyte/s]Writing:  64%|######3   | 10.2G/16.1G [00:50<00:26, 218Mbyte/s]Writing:  64%|######4   | 10.3G/16.1G [00:51<00:26, 216Mbyte/s]Writing:  65%|######5   | 10.4G/16.1G [00:51<00:26, 214Mbyte/s]Writing:  66%|######5   | 10.6G/16.1G [00:52<00:25, 213Mbyte/s]Writing:  66%|######6   | 10.6G/16.1G [00:52<00:25, 211Mbyte/s]Writing:  66%|######6   | 10.6G/16.1G [00:52<00:25, 214Mbyte/s]Writing:  67%|######7   | 10.8G/16.1G [00:53<00:24, 219Mbyte/s]Writing:  68%|######7   | 10.9G/16.1G [00:53<00:24, 215Mbyte/s]Writing:  68%|######8   | 11.0G/16.1G [00:54<00:23, 212Mbyte/s]Writing:  69%|######8   | 11.0G/16.1G [00:54<00:24, 209Mbyte/s]Writing:  69%|######8   | 11.1G/16.1G [00:54<00:23, 209Mbyte/s]Writing:  70%|######9   | 11.2G/16.1G [00:55<00:22, 217Mbyte/s]Writing:  70%|#######   | 11.3G/16.1G [00:55<00:22, 214Mbyte/s]Writing:  71%|#######1  | 11.4G/16.1G [00:56<00:22, 204Mbyte/s]Writing:  71%|#######1  | 11.5G/16.1G [00:56<00:22, 203Mbyte/s]Writing:  72%|#######1  | 11.5G/16.1G [00:56<00:21, 211Mbyte/s]Writing:  72%|#######2  | 11.6G/16.1G [00:57<00:21, 206Mbyte/s]Writing:  73%|#######3  | 11.8G/16.1G [00:58<00:21, 204Mbyte/s]Writing:  74%|#######3  | 11.9G/16.1G [00:58<00:20, 205Mbyte/s]Writing:  74%|#######4  | 11.9G/16.1G [00:58<00:20, 204Mbyte/s]Writing:  74%|#######4  | 11.9G/16.1G [00:59<00:19, 209Mbyte/s]Writing:  75%|#######5  | 12.1G/16.1G [00:59<00:18, 215Mbyte/s]Writing:  76%|#######5  | 12.2G/16.1G [01:00<00:18, 214Mbyte/s]Writing:  77%|#######6  | 12.3G/16.1G [01:00<00:17, 213Mbyte/s]Writing:  77%|#######6  | 12.4G/16.1G [01:00<00:17, 211Mbyte/s]Writing:  77%|#######7  | 12.4G/16.1G [01:01<00:17, 210Mbyte/s]Writing:  78%|#######7  | 12.5G/16.1G [01:01<00:16, 213Mbyte/s]Writing:  79%|#######8  | 12.6G/16.1G [01:02<00:16, 209Mbyte/s]Writing:  79%|#######9  | 12.7G/16.1G [01:02<00:15, 209Mbyte/s]Writing:  80%|#######9  | 12.8G/16.1G [01:03<00:15, 208Mbyte/s]Writing:  80%|#######9  | 12.8G/16.1G [01:03<00:15, 210Mbyte/s]Writing:  81%|########  | 12.9G/16.1G [01:03<00:14, 212Mbyte/s]Writing:  81%|########1 | 13.1G/16.1G [01:04<00:15, 197Mbyte/s]Writing:  82%|########2 | 13.2G/16.1G [01:05<00:14, 201Mbyte/s]Writing:  82%|########2 | 13.2G/16.1G [01:05<00:14, 202Mbyte/s]Writing:  83%|########2 | 13.3G/16.1G [01:05<00:13, 207Mbyte/s]Writing:  83%|########3 | 13.4G/16.1G [01:06<00:13, 201Mbyte/s]Writing:  84%|########4 | 13.5G/16.1G [01:06<00:12, 208Mbyte/s]Writing:  85%|########4 | 13.6G/16.1G [01:07<00:11, 210Mbyte/s]Writing:  85%|########5 | 13.7G/16.1G [01:07<00:11, 209Mbyte/s]Writing:  85%|########5 | 13.7G/16.1G [01:07<00:11, 209Mbyte/s]Writing:  86%|########6 | 13.8G/16.1G [01:08<00:10, 218Mbyte/s]Writing:  87%|########6 | 13.9G/16.1G [01:08<00:10, 212Mbyte/s]Writing:  88%|########7 | 14.1G/16.1G [01:09<00:09, 215Mbyte/s]Writing:  88%|########7 | 14.1G/16.1G [01:09<00:09, 215Mbyte/s]Writing:  88%|########7 | 14.1G/16.1G [01:09<00:08, 215Mbyte/s]Writing:  89%|########8 | 14.3G/16.1G [01:10<00:08, 218Mbyte/s]Writing:  89%|########9 | 14.4G/16.1G [01:10<00:07, 222Mbyte/s]Writing:  90%|######### | 14.5G/16.1G [01:11<00:07, 220Mbyte/s]Writing:  90%|######### | 14.5G/16.1G [01:11<00:06, 219Mbyte/s]Writing:  91%|######### | 14.6G/16.1G [01:11<00:06, 224Mbyte/s]Writing:  91%|#########1| 14.7G/16.1G [01:11<00:06, 227Mbyte/s]Writing:  92%|#########2| 14.8G/16.1G [01:12<00:05, 223Mbyte/s]Writing:  92%|#########2| 14.9G/16.1G [01:12<00:05, 219Mbyte/s]Writing:  93%|#########2| 14.9G/16.1G [01:12<00:05, 222Mbyte/s]Writing:  99%|#########9| 15.9G/16.1G [01:17<00:00, 211Mbyte/s]Writing: 100%|#########9| 16.1G/16.1G [01:18<00:00, 206Mbyte/s]Writing: 100%|##########| 16.1G/16.1G [01:18<00:00, 204Mbyte/s]
+INFO:hf-to-gguf:Model successfully exported to C:\botfarm\training\out\gguf-f16_gguf\Llama-3.1-8B.F16.gguf
+f16 gguf -> C:\botfarm\training\out\gguf-f16_gguf\Llama-3.1-8B.F16.gguf
+load_backend: loaded RPC backend from C:\Users\Admin\.unsloth\llama.cpp\build\bin\Release\ggml-rpc.dll
+load_backend: loaded CPU backend from C:\Users\Admin\.unsloth\llama.cpp\build\bin\Release\ggml-cpu-cascadelake.dll
+version: 1.1.1-dev (build 13069, commit b53dfe984)
+built with Clang 22.1.8 for Windows x86_64 (Compiled by the Unsloth team)
+llama_quantize: quantizing 'C:\botfarm\training\out\gguf-f16_gguf\Llama-3.1-8B.F16.gguf' to 'C:\botfarm\training\out\gguf-q4_gguf\Llama-3.1-8B.Q4_K_M.gguf' as Q4_K_M
+llama_model_loader: loaded meta data with 36 key-value pairs and 292 tensors from C:\botfarm\training\out\gguf-f16_gguf\Llama-3.1-8B.F16.gguf (version GGUF V3 (latest))
+llama_model_loader: Dumping metadata keys/values. Note: KV overrides do not apply in this output.
+llama_model_loader: - kv   0:                       general.architecture str              = llama
+llama_model_loader: - kv   1:                               general.type str              = model
+llama_model_loader: - kv   2:                     general.sampling.top_p f32              = 0.900000
+llama_model_loader: - kv   3:                      general.sampling.temp f32              = 0.600000
+llama_model_loader: - kv   4:                               general.name str              = Merged
+llama_model_loader: - kv   5:                       general.quantized_by str              = Unsloth
+llama_model_loader: - kv   6:                         general.size_label str              = 8.0B
+llama_model_loader: - kv   7:                           general.repo_url str              = https://huggingface.co/unsloth
+llama_model_loader: - kv   8:                               general.tags arr[str,2]       = ["unsloth", "llama.cpp"]
+llama_model_loader: - kv   9:                          llama.block_count u32              = 32
+llama_model_loader: - kv  10:                       llama.context_length u32              = 131072
+llama_model_loader: - kv  11:                     llama.embedding_length u32              = 4096
+llama_model_loader: - kv  12:                  llama.feed_forward_length u32              = 14336
+llama_model_loader: - kv  13:                 llama.attention.head_count u32              = 32
+llama_model_loader: - kv  14:              llama.attention.head_count_kv u32              = 8
+llama_model_loader: - kv  15:                       llama.rope.freq_base f32              = 500000.000000
+llama_model_loader: - kv  16:     llama.attention.layer_norm_rms_epsilon f32              = 0.000010
+llama_model_loader: - kv  17:                 llama.attention.key_length u32              = 128
+llama_model_loader: - kv  18:               llama.attention.value_length u32              = 128
+llama_model_loader: - kv  19:                          general.file_type u32              = 1
+llama_model_loader: - kv  20:                           llama.vocab_size u32              = 128256
+llama_model_loader: - kv  21:                 llama.rope.dimension_count u32              = 128
+llama_model_loader: - kv  22:               general.quantization_version u32              = 2
+llama_model_loader: - kv  23:                       tokenizer.ggml.model str              = llama
+llama_model_loader: - kv  24:                         tokenizer.ggml.pre str              = default
+llama_model_loader: - kv  25:                      tokenizer.ggml.tokens arr[str,128256]  = ["<pad>", "<eos>", "<bos>", "<unk>", ...
+llama_model_loader: - kv  26:                      tokenizer.ggml.scores arr[f32,128256]  = [0.000000, 0.000000, 0.000000, 0.0000...
+llama_model_loader: - kv  27:                  tokenizer.ggml.token_type arr[i32,128256]  = [3, 3, 3, 2, 1, 1, 1, 1, 1, 1, 1, 1, ...
+llama_model_loader: - kv  28:                tokenizer.ggml.bos_token_id u32              = 128000
+llama_model_loader: - kv  29:                tokenizer.ggml.eos_token_id u32              = 128001
+llama_model_loader: - kv  30:            tokenizer.ggml.padding_token_id u32              = 128004
+llama_model_loader: - kv  31:               tokenizer.ggml.add_bos_token bool             = true
+llama_model_loader: - kv  32:               tokenizer.ggml.add_eos_token bool             = false
+llama_model_loader: - kv  33:               tokenizer.ggml.add_sep_token bool             = false
+llama_model_loader: - kv  34:                    tokenizer.chat_template str              = {% for message in messages %}{% set r...
+llama_model_loader: - kv  35:                tokenizer.ggml.clean_spaces bool             = true
+llama_model_loader: - type  f32:   66 tensors
+llama_model_loader: - type  f16:  226 tensors
+
+[   1/ 292] output.weight                        - [  4096, 128256,      1,      1], type =    f16, converting to    q6_K size = 1002.00 MiB -> 410.98 MiB
+[   2/ 292] output_norm.weight                   - [  4096,      1,      1,      1], type =    f32, size = 0.02 MiB
+[   3/ 292] rope_freqs.weight                    - [    64,      1,      1,      1], type =    f32, size = 0.00 MiB
+[   4/ 292] token_embd.weight                    - [  4096, 128256,      1,      1], type =    f16, converting to    q4_K size = 1002.00 MiB -> 281.81 MiB
+[   5/ 292] blk.0.attn_k.weight                  - [  4096,   1024,      1,      1], type =    f16, converting to    q4_K size = 8.00 MiB -> 2.25 MiB
+[   6/ 292] blk.0.attn_norm.weight               - [  4096,      1,      1,      1], type =    f32, size = 0.02 MiB
+[   7/ 292] blk.0.attn_output.weight             - [  4096,   4096,      1,      1], type =    f16, converting to    q4_K size = 32.00 MiB -> 9.00 MiB
+[   8/ 292] blk.0.attn_q.weight                  - [  4096,   4096,      1,      1], type =    f16, converting to    q4_K size = 32.00 MiB -> 9.00 MiB
+[   9/ 292] blk.0.attn_v.weight                  - [  4096,   1024,      1,      1], type =    f16, converting to    q6_K size = 8.00 MiB -> 3.28 MiB
+[  10/ 292] blk.0.ffn_down.weight                - [ 14336,   4096,      1,      1], type =    f16, converting to    q6_K size = 112.00 MiB -> 45.94 MiB
+[  11/ 292] blk.0.ffn_gate.weight                - [  4096,  14336,      1,      1], type =    f16, converting to    q4_K size = 112.00 MiB -> 31.50 MiB
+[  12/ 292] blk.0.ffn_norm.weight                - [  4096,      1,      1,      1], type =    f32, size = 0.02 MiB
+[  13/ 292] blk.0.ffn_up.weight                  - [  4096,  14336,      1,      1], type =    f16, converting to    q4_K size = 112.00 MiB -> 31.50 MiB
+[  14/ 292] blk.1.attn_k.weight                  - [  4096,   1024,      1,      1], type =    f16, converting to    q4_K size = 8.00 MiB -> 2.25 MiB
+[  15/ 292] blk.1.attn_norm.weight               - [  4096,      1,      1,      1], type =    f32, size = 0.02 MiB
+[  16/ 292] blk.1.attn_output.weight             - [  4096,   4096,      1,      1], type =    f16, converting to    q4_K size = 32.00 MiB -> 9.00 MiB
+[  17/ 292] blk.1.attn_q.weight                  - [  4096,   4096,      1,      1], type =    f16, converting to    q4_K size = 32.00 MiB -> 9.00 MiB
+[  18/ 292] blk.1.attn_v.weight                  - [  4096,   1024,      1,      1], type =    f16, converting to    q6_K size = 8.00 MiB -> 3.28 MiB
+[  19/ 292] blk.1.ffn_down.weight                - [ 14336,   4096,      1,      1], type =    f16, converting to    q6_K size = 112.00 MiB -> 45.94 MiB
+[  20/ 292] blk.1.ffn_gate.weight                - [  4096,  14336,      1,      1], type =    f16, converting to    q4_K size = 112.00 MiB -> 31.50 MiB
+[  21/ 292] blk.1.ffn_norm.weight                - [  4096,      1,      1,      1], type =    f32, size = 0.02 MiB
+[  22/ 292] blk.1.ffn_up.weight                  - [  4096,  14336,      1,      1], type =    f16, converting to    q4_K size = 112.00 MiB -> 31.50 MiB
+[  23/ 292] blk.2.attn_k.weight                  - [  4096,   1024,      1,      1], type =    f16, converting to    q4_K size = 8.00 MiB -> 2.25 MiB
+[  24/ 292] blk.2.attn_norm.weight               - [  4096,      1,      1,      1], type =    f32, size = 0.02 MiB
+[  25/ 292] blk.2.attn_output.weight             - [  4096,   4096,      1,      1], type =    f16, converting to    q4_K size = 32.00 MiB -> 9.00 MiB
+[  26/ 292] blk.2.attn_q.weight                  - [  4096,   4096,      1,      1], type =    f16, converting to    q4_K size = 32.00 MiB -> 9.00 MiB
+[  27/ 292] blk.2.attn_v.weight                  - [  4096,   1024,      1,      1], type =    f16, converting to    q6_K size = 8.00 MiB -> 3.28 MiB
+[  28/ 292] blk.2.ffn_down.weight                - [ 14336,   4096,      1,      1], type =    f16, converting to    q6_K size = 112.00 MiB -> 45.94 MiB
+[  29/ 292] blk.2.ffn_gate.weight                - [  4096,  14336,      1,      1], type =    f16, converting to    q4_K size = 112.00 MiB -> 31.50 MiB
+[  30/ 292] blk.2.ffn_norm.weight                - [  4096,      1,      1,      1], type =    f32, size = 0.02 MiB
+[  31/ 292] blk.2.ffn_up.weight                  - [  4096,  14336,      1,      1], type =    f16, converting to    q4_K size = 112.00 MiB -> 31.50 MiB
+[  32/ 292] blk.3.attn_k.weight                  - [  4096,   1024,      1,      1], type =    f16, converting to    q4_K size = 8.00 MiB -> 2.25 MiB
+[  33/ 292] blk.3.attn_norm.weight               - [  4096,      1,      1,      1], type =    f32, size = 0.02 MiB
+[  34/ 292] blk.3.attn_output.weight             - [  4096,   4096,      1,      1], type =    f16, converting to    q4_K size = 32.00 MiB -> 9.00 MiB
+[  35/ 292] blk.3.attn_q.weight                  - [  4096,   4096,      1,      1], type =    f16, converting to    q4_K size = 32.00 MiB -> 9.00 MiB
+[  36/ 292] blk.3.attn_v.weight                  - [  4096,   1024,      1,      1], type =    f16, converting to    q6_K size = 8.00 MiB -> 3.28 MiB
+[  37/ 292] blk.3.ffn_down.weight                - [ 14336,   4096,      1,      1], type =    f16, converting to    q6_K size = 112.00 MiB -> 45.94 MiB
+[  38/ 292] blk.3.ffn_gate.weight                - [  4096,  14336,      1,      1], type =    f16, converting to    q4_K size = 112.00 MiB -> 31.50 MiB
+[  39/ 292] blk.3.ffn_norm.weight                - [  4096,      1,      1,      1], type =    f32, size = 0.02 MiB
+[  40/ 292] blk.3.ffn_up.weight                  - [  4096,  14336,      1,      1], type =    f16, converting to    q4_K size = 112.00 MiB -> 31.50 MiB
+[  41/ 292] blk.4.attn_k.weight                  - [  4096,   1024,      1,      1], type =    f16, converting to    q4_K size = 8.00 MiB -> 2.25 MiB
+[  42/ 292] blk.4.attn_norm.weight               - [  4096,      1,      1,      1], type =    f32, size = 0.02 MiB
+[  43/ 292] blk.4.attn_output.weight             - [  4096,   4096,      1,      1], type =    f16, converting to    q4_K size = 32.00 MiB -> 9.00 MiB
+[  44/ 292] blk.4.attn_q.weight                  - [  4096,   4096,      1,      1], type =    f16, converting to    q4_K size = 32.00 MiB -> 9.00 MiB
+[  45/ 292] blk.4.attn_v.weight                  - [  4096,   1024,      1,      1], type =    f16, converting to    q4_K size = 8.00 MiB -> 2.25 MiB
+[  46/ 292] blk.4.ffn_down.weight                - [ 14336,   4096,      1,      1], type =    f16, converting to    q4_K size = 112.00 MiB -> 31.50 MiB
+[  47/ 292] blk.4.ffn_gate.weight                - [  4096,  14336,      1,      1], type =    f16, converting to    q4_K size = 112.00 MiB -> 31.50 MiB
+[  48/ 292] blk.4.ffn_norm.weight                - [  4096,      1,      1,      1], type =    f32, size = 0.02 MiB
+[  49/ 292] blk.4.ffn_up.weight                  - [  4096,  14336,      1,      1], type =    f16, converting to    q4_K size = 112.00 MiB -> 31.50 MiB
+[  50/ 292] blk.5.attn_k.weight                  - [  4096,   1024,      1,      1], type =    f16, converting to    q4_K size = 8.00 MiB -> 2.25 MiB
+[  51/ 292] blk.5.attn_norm.weight               - [  4096,      1,      1,      1], type =    f32, size = 0.02 MiB
+[  52/ 292] blk.5.attn_output.weight             - [  4096,   4096,      1,      1], type =    f16, converting to    q4_K size = 32.00 MiB -> 9.00 MiB
+[  53/ 292] blk.5.attn_q.weight                  - [  4096,   4096,      1,      1], type =    f16, converting to    q4_K size = 32.00 MiB -> 9.00 MiB
+[  54/ 292] blk.5.attn_v.weight                  - [  4096,   1024,      1,      1], type =    f16, converting to    q4_K size = 8.00 MiB -> 2.25 MiB
+[  55/ 292] blk.5.ffn_down.weight                - [ 14336,   4096,      1,      1], type =    f16, converting to    q4_K size = 112.00 MiB -> 31.50 MiB
+[  56/ 292] blk.5.ffn_gate.weight                - [  4096,  14336,      1,      1], type =    f16, converting to    q4_K size = 112.00 MiB -> 31.50 MiB
+[  57/ 292] blk.5.ffn_norm.weight                - [  4096,      1,      1,      1], type =    f32, size = 0.02 MiB
+[  58/ 292] blk.5.ffn_up.weight                  - [  4096,  14336,      1,      1], type =    f16, converting to    q4_K size = 112.00 MiB -> 31.50 MiB
+[  59/ 292] blk.6.attn_k.weight                  - [  4096,   1024,      1,      1], type =    f16, converting to    q4_K size = 8.00 MiB -> 2.25 MiB
+[  60/ 292] blk.6.attn_norm.weight               - [  4096,      1,      1,      1], type =    f32, size = 0.02 MiB
+[  61/ 292] blk.6.attn_output.weight             - [  4096,   4096,      1,      1], type =    f16, converting to    q4_K size = 32.00 MiB -> 9.00 MiB
+[  62/ 292] blk.6.attn_q.weight                  - [  4096,   4096,      1,      1], type =    f16, converting to    q4_K size = 32.00 MiB -> 9.00 MiB
+[  63/ 292] blk.6.attn_v.weight                  - [  4096,   1024,      1,      1], type =    f16, converting to    q6_K size = 8.00 MiB -> 3.28 MiB
+[  64/ 292] blk.6.ffn_down.weight                - [ 14336,   4096,      1,      1], type =    f16, converting to    q6_K size = 112.00 MiB -> 45.94 MiB
+[  65/ 292] blk.6.ffn_gate.weight                - [  4096,  14336,      1,      1], type =    f16, converting to    q4_K size = 112.00 MiB -> 31.50 MiB
+[  66/ 292] blk.6.ffn_norm.weight                - [  4096,      1,      1,      1], type =    f32, size = 0.02 MiB
+[  67/ 292] blk.6.ffn_up.weight                  - [  4096,  14336,      1,      1], type =    f16, converting to    q4_K size = 112.00 MiB -> 31.50 MiB
+[  68/ 292] blk.7.attn_k.weight                  - [  4096,   1024,      1,      1], type =    f16, converting to    q4_K size = 8.00 MiB -> 2.25 MiB
+[  69/ 292] blk.7.attn_norm.weight               - [  4096,      1,      1,      1], type =    f32, size = 0.02 MiB
+[  70/ 292] blk.7.attn_output.weight             - [  4096,   4096,      1,      1], type =    f16, converting to    q4_K size = 32.00 MiB -> 9.00 MiB
+[  71/ 292] blk.7.attn_q.weight                  - [  4096,   4096,      1,      1], type =    f16, converting to    q4_K size = 32.00 MiB -> 9.00 MiB
+[  72/ 292] blk.7.attn_v.weight                  - [  4096,   1024,      1,      1], type =    f16, converting to    q4_K size = 8.00 MiB -> 2.25 MiB
+[  73/ 292] blk.7.ffn_down.weight                - [ 14336,   4096,      1,      1], type =    f16, converting to    q4_K size = 112.00 MiB -> 31.50 MiB
+[  74/ 292] blk.7.ffn_gate.weight                - [  4096,  14336,      1,      1], type =    f16, converting to    q4_K size = 112.00 MiB -> 31.50 MiB
+[  75/ 292] blk.7.ffn_norm.weight                - [  4096,      1,      1,      1], type =    f32, size = 0.02 MiB
+[  76/ 292] blk.7.ffn_up.weight                  - [  4096,  14336,      1,      1], type =    f16, converting to    q4_K size = 112.00 MiB -> 31.50 MiB
+[  77/ 292] blk.8.attn_k.weight                  - [  4096,   1024,      1,      1], type =    f16, converting to    q4_K size = 8.00 MiB -> 2.25 MiB
+[  78/ 292] blk.8.attn_norm.weight               - [  4096,      1,      1,      1], type =    f32, size = 0.02 MiB
+[  79/ 292] blk.8.attn_output.weight             - [  4096,   4096,      1,      1], type =    f16, converting to    q4_K size = 32.00 MiB -> 9.00 MiB
+[  80/ 292] blk.8.attn_q.weight                  - [  4096,   4096,      1,      1], type =    f16, converting to    q4_K size = 32.00 MiB -> 9.00 MiB
+[  81/ 292] blk.8.attn_v.weight                  - [  4096,   1024,      1,      1], type =    f16, converting to    q4_K size = 8.00 MiB -> 2.25 MiB
+[  82/ 292] blk.8.ffn_down.weight                - [ 14336,   4096,      1,      1], type =    f16, converting to    q4_K size = 112.00 MiB -> 31.50 MiB
+[  83/ 292] blk.8.ffn_gate.weight                - [  4096,  14336,      1,      1], type =    f16, converting to    q4_K size = 112.00 MiB -> 31.50 MiB
+[  84/ 292] blk.8.ffn_norm.weight                - [  4096,      1,      1,      1], type =    f32, size = 0.02 MiB
+[  85/ 292] blk.8.ffn_up.weight                  - [  4096,  14336,      1,      1], type =    f16, converting to    q4_K size = 112.00 MiB -> 31.50 MiB
+[  86/ 292] blk.9.attn_k.weight                  - [  4096,   1024,      1,      1], type =    f16, converting to    q4_K size = 8.00 MiB -> 2.25 MiB
+[  87/ 292] blk.9.attn_norm.weight               - [  4096,      1,      1,      1], type =    f32, size = 0.02 MiB
+[  88/ 292] blk.9.attn_output.weight             - [  4096,   4096,      1,      1], type =    f16, converting to    q4_K size = 32.00 MiB -> 9.00 MiB
+[  89/ 292] blk.9.attn_q.weight                  - [  4096,   4096,      1,      1], type =    f16, converting to    q4_K size = 32.00 MiB -> 9.00 MiB
+[  90/ 292] blk.9.attn_v.weight                  - [  4096,   1024,      1,      1], type =    f16, converting to    q6_K size = 8.00 MiB -> 3.28 MiB
+[  91/ 292] blk.9.ffn_down.weight                - [ 14336,   4096,      1,      1], type =    f16, converting to    q6_K size = 112.00 MiB -> 45.94 MiB
+[  92/ 292] blk.9.ffn_gate.weight                - [  4096,  14336,      1,      1], type =    f16, converting to    q4_K size = 112.00 MiB -> 31.50 MiB
+[  93/ 292] blk.9.ffn_norm.weight                - [  4096,      1,      1,      1], type =    f32, size = 0.02 MiB
+[  94/ 292] blk.9.ffn_up.weight                  - [  4096,  14336,      1,      1], type =    f16, converting to    q4_K size = 112.00 MiB -> 31.50 MiB
+[  95/ 292] blk.10.attn_k.weight                 - [  4096,   1024,      1,      1], type =    f16, converting to    q4_K size = 8.00 MiB -> 2.25 MiB
+[  96/ 292] blk.10.attn_norm.weight              - [  4096,      1,      1,      1], type =    f32, size = 0.02 MiB
+[  97/ 292] blk.10.attn_output.weight            - [  4096,   4096,      1,      1], type =    f16, converting to    q4_K size = 32.00 MiB -> 9.00 MiB
+[  98/ 292] blk.10.attn_q.weight                 - [  4096,   4096,      1,      1], type =    f16, converting to    q4_K size = 32.00 MiB -> 9.00 MiB
+[  99/ 292] blk.10.attn_v.weight                 - [  4096,   1024,      1,      1], type =    f16, converting to    q4_K size = 8.00 MiB -> 2.25 MiB
+[ 100/ 292] blk.10.ffn_down.weight               - [ 14336,   4096,      1,      1], type =    f16, converting to    q4_K size = 112.00 MiB -> 31.50 MiB
+[ 101/ 292] blk.10.ffn_gate.weight               - [  4096,  14336,      1,      1], type =    f16, converting to    q4_K size = 112.00 MiB -> 31.50 MiB
+[ 102/ 292] blk.10.ffn_norm.weight               - [  4096,      1,      1,      1], type =    f32, size = 0.02 MiB
+[ 103/ 292] blk.10.ffn_up.weight                 - [  4096,  14336,      1,      1], type =    f16, converting to    q4_K size = 112.00 MiB -> 31.50 MiB
+[ 104/ 292] blk.11.attn_k.weight                 - [  4096,   1024,      1,      1], type =    f16, converting to    q4_K size = 8.00 MiB -> 2.25 MiB
+[ 105/ 292] blk.11.attn_norm.weight              - [  4096,      1,      1,      1], type =    f32, size = 0.02 MiB
+[ 106/ 292] blk.11.attn_output.weight            - [  4096,   4096,      1,      1], type =    f16, converting to    q4_K size = 32.00 MiB -> 9.00 MiB
+[ 107/ 292] blk.11.attn_q.weight                 - [  4096,   4096,      1,      1], type =    f16, converting to    q4_K size = 32.00 MiB -> 9.00 MiB
+[ 108/ 292] blk.11.attn_v.weight                 - [  4096,   1024,      1,      1], type =    f16, converting to    q4_K size = 8.00 MiB -> 2.25 MiB
+[ 109/ 292] blk.11.ffn_down.weight               - [ 14336,   4096,      1,      1], type =    f16, converting to    q4_K size = 112.00 MiB -> 31.50 MiB
+[ 110/ 292] blk.11.ffn_gate.weight               - [  4096,  14336,      1,      1], type =    f16, converting to    q4_K size = 112.00 MiB -> 31.50 MiB
+[ 111/ 292] blk.11.ffn_norm.weight               - [  4096,      1,      1,      1], type =    f32, size = 0.02 MiB
+[ 112/ 292] blk.11.ffn_up.weight                 - [  4096,  14336,      1,      1], type =    f16, converting to    q4_K size = 112.00 MiB -> 31.50 MiB
+[ 113/ 292] blk.12.attn_k.weight                 - [  4096,   1024,      1,      1], type =    f16, converting to    q4_K size = 8.00 MiB -> 2.25 MiB
+[ 114/ 292] blk.12.attn_norm.weight              - [  4096,      1,      1,      1], type =    f32, size = 0.02 MiB
+[ 115/ 292] blk.12.attn_output.weight            - [  4096,   4096,      1,      1], type =    f16, converting to    q4_K size = 32.00 MiB -> 9.00 MiB
+[ 116/ 292] blk.12.attn_q.weight                 - [  4096,   4096,      1,      1], type =    f16, converting to    q4_K size = 32.00 MiB -> 9.00 MiB
+[ 117/ 292] blk.12.attn_v.weight                 - [  4096,   1024,      1,      1], type =    f16, converting to    q6_K size = 8.00 MiB -> 3.28 MiB
+[ 118/ 292] blk.12.ffn_down.weight               - [ 14336,   4096,      1,      1], type =    f16, converting to    q6_K size = 112.00 MiB -> 45.94 MiB
+[ 119/ 292] blk.12.ffn_gate.weight               - [  4096,  14336,      1,      1], type =    f16, converting to    q4_K size = 112.00 MiB -> 31.50 MiB
+[ 120/ 292] blk.12.ffn_norm.weight               - [  4096,      1,      1,      1], type =    f32, size = 0.02 MiB
+[ 121/ 292] blk.12.ffn_up.weight                 - [  4096,  14336,      1,      1], type =    f16, converting to    q4_K size = 112.00 MiB -> 31.50 MiB
+[ 122/ 292] blk.13.attn_k.weight                 - [  4096,   1024,      1,      1], type =    f16, converting to    q4_K size = 8.00 MiB -> 2.25 MiB
+[ 123/ 292] blk.13.attn_norm.weight              - [  4096,      1,      1,      1], type =    f32, size = 0.02 MiB
+[ 124/ 292] blk.13.attn_output.weight            - [  4096,   4096,      1,      1], type =    f16, converting to    q4_K size = 32.00 MiB -> 9.00 MiB
+[ 125/ 292] blk.13.attn_q.weight                 - [  4096,   4096,      1,      1], type =    f16, converting to    q4_K size = 32.00 MiB -> 9.00 MiB
+[ 126/ 292] blk.13.attn_v.weight                 - [  4096,   1024,      1,      1], type =    f16, converting to    q4_K size = 8.00 MiB -> 2.25 MiB
+[ 127/ 292] blk.13.ffn_down.weight               - [ 14336,   4096,      1,      1], type =    f16, converting to    q4_K size = 112.00 MiB -> 31.50 MiB
+[ 128/ 292] blk.13.ffn_gate.weight               - [  4096,  14336,      1,      1], type =    f16, converting to    q4_K size = 112.00 MiB -> 31.50 MiB
+[ 129/ 292] blk.13.ffn_norm.weight               - [  4096,      1,      1,      1], type =    f32, size = 0.02 MiB
+[ 130/ 292] blk.13.ffn_up.weight                 - [  4096,  14336,      1,      1], type =    f16, converting to    q4_K size = 112.00 MiB -> 31.50 MiB
+[ 131/ 292] blk.14.attn_k.weight                 - [  4096,   1024,      1,      1], type =    f16, converting to    q4_K size = 8.00 MiB -> 2.25 MiB
+[ 132/ 292] blk.14.attn_norm.weight              - [  4096,      1,      1,      1], type =    f32, size = 0.02 MiB
+[ 133/ 292] blk.14.attn_output.weight            - [  4096,   4096,      1,      1], type =    f16, converting to    q4_K size = 32.00 MiB -> 9.00 MiB
+[ 134/ 292] blk.14.attn_q.weight                 - [  4096,   4096,      1,      1], type =    f16, converting to    q4_K size = 32.00 MiB -> 9.00 MiB
+[ 135/ 292] blk.14.attn_v.weight                 - [  4096,   1024,      1,      1], type =    f16, converting to    q4_K size = 8.00 MiB -> 2.25 MiB
+[ 136/ 292] blk.14.ffn_down.weight               - [ 14336,   4096,      1,      1], type =    f16, converting to    q4_K size = 112.00 MiB -> 31.50 MiB
+[ 137/ 292] blk.14.ffn_gate.weight               - [  4096,  14336,      1,      1], type =    f16, converting to    q4_K size = 112.00 MiB -> 31.50 MiB
+[ 138/ 292] blk.14.ffn_norm.weight               - [  4096,      1,      1,      1], type =    f32, size = 0.02 MiB
+[ 139/ 292] blk.14.ffn_up.weight                 - [  4096,  14336,      1,      1], type =    f16, converting to    q4_K size = 112.00 MiB -> 31.50 MiB
+[ 140/ 292] blk.15.attn_k.weight                 - [  4096,   1024,      1,      1], type =    f16, converting to    q4_K size = 8.00 MiB -> 2.25 MiB
+[ 141/ 292] blk.15.attn_norm.weight              - [  4096,      1,      1,      1], type =    f32, size = 0.02 MiB
+[ 142/ 292] blk.15.attn_output.weight            - [  4096,   4096,      1,      1], type =    f16, converting to    q4_K size = 32.00 MiB -> 9.00 MiB
+[ 143/ 292] blk.15.attn_q.weight                 - [  4096,   4096,      1,      1], type =    f16, converting to    q4_K size = 32.00 MiB -> 9.00 MiB
+[ 144/ 292] blk.15.attn_v.weight                 - [  4096,   1024,      1,      1], type =    f16, converting to    q6_K size = 8.00 MiB -> 3.28 MiB
+[ 145/ 292] blk.15.ffn_down.weight               - [ 14336,   4096,      1,      1], type =    f16, converting to    q6_K size = 112.00 MiB -> 45.94 MiB
+[ 146/ 292] blk.15.ffn_gate.weight               - [  4096,  14336,      1,      1], type =    f16, converting to    q4_K size = 112.00 MiB -> 31.50 MiB
+[ 147/ 292] blk.15.ffn_norm.weight               - [  4096,      1,      1,      1], type =    f32, size = 0.02 MiB
+[ 148/ 292] blk.15.ffn_up.weight                 - [  4096,  14336,      1,      1], type =    f16, converting to    q4_K size = 112.00 MiB -> 31.50 MiB
+[ 149/ 292] blk.16.attn_k.weight                 - [  4096,   1024,      1,      1], type =    f16, converting to    q4_K size = 8.00 MiB -> 2.25 MiB
+[ 150/ 292] blk.16.attn_norm.weight              - [  4096,      1,      1,      1], type =    f32, size = 0.02 MiB
+[ 151/ 292] blk.16.attn_output.weight            - [  4096,   4096,      1,      1], type =    f16, converting to    q4_K size = 32.00 MiB -> 9.00 MiB
+[ 152/ 292] blk.16.attn_q.weight                 - [  4096,   4096,      1,      1], type =    f16, converting to    q4_K size = 32.00 MiB -> 9.00 MiB
+[ 153/ 292] blk.16.attn_v.weight                 - [  4096,   1024,      1,      1], type =    f16, converting to    q4_K size = 8.00 MiB -> 2.25 MiB
+[ 154/ 292] blk.16.ffn_down.weight               - [ 14336,   4096,      1,      1], type =    f16, converting to    q4_K size = 112.00 MiB -> 31.50 MiB
+[ 155/ 292] blk.16.ffn_gate.weight               - [  4096,  14336,      1,      1], type =    f16, converting to    q4_K size = 112.00 MiB -> 31.50 MiB
+[ 156/ 292] blk.16.ffn_norm.weight               - [  4096,      1,      1,      1], type =    f32, size = 0.02 MiB
+[ 157/ 292] blk.16.ffn_up.weight                 - [  4096,  14336,      1,      1], type =    f16, converting to    q4_K size = 112.00 MiB -> 31.50 MiB
+[ 158/ 292] blk.17.attn_k.weight                 - [  4096,   1024,      1,      1], type =    f16, converting to    q4_K size = 8.00 MiB -> 2.25 MiB
+[ 159/ 292] blk.17.attn_norm.weight              - [  4096,      1,      1,      1], type =    f32, size = 0.02 MiB
+[ 160/ 292] blk.17.attn_output.weight            - [  4096,   4096,      1,      1], type =    f16, converting to    q4_K size = 32.00 MiB -> 9.00 MiB
+[ 161/ 292] blk.17.attn_q.weight                 - [  4096,   4096,      1,      1], type =    f16, converting to    q4_K size = 32.00 MiB -> 9.00 MiB
+[ 162/ 292] blk.17.attn_v.weight                 - [  4096,   1024,      1,      1], type =    f16, converting to    q4_K size = 8.00 MiB -> 2.25 MiB
+[ 163/ 292] blk.17.ffn_down.weight               - [ 14336,   4096,      1,      1], type =    f16, converting to    q4_K size = 112.00 MiB -> 31.50 MiB
+[ 164/ 292] blk.17.ffn_gate.weight               - [  4096,  14336,      1,      1], type =    f16, converting to    q4_K size = 112.00 MiB -> 31.50 MiB
+[ 165/ 292] blk.17.ffn_norm.weight               - [  4096,      1,      1,      1], type =    f32, size = 0.02 MiB
+[ 166/ 292] blk.17.ffn_up.weight                 - [  4096,  14336,      1,      1], type =    f16, converting to    q4_K size = 112.00 MiB -> 31.50 MiB
+[ 167/ 292] blk.18.attn_k.weight                 - [  4096,   1024,      1,      1], type =    f16, converting to    q4_K size = 8.00 MiB -> 2.25 MiB
+[ 168/ 292] blk.18.attn_norm.weight              - [  4096,      1,      1,      1], type =    f32, size = 0.02 MiB
+[ 169/ 292] blk.18.attn_output.weight            - [  4096,   4096,      1,      1], type =    f16, converting to    q4_K size = 32.00 MiB -> 9.00 MiB
+[ 170/ 292] blk.18.attn_q.weight                 - [  4096,   4096,      1,      1], type =    f16, converting to    q4_K size = 32.00 MiB -> 9.00 MiB
+[ 171/ 292] blk.18.attn_v.weight                 - [  4096,   1024,      1,      1], type =    f16, converting to    q6_K size = 8.00 MiB -> 3.28 MiB
+[ 172/ 292] blk.18.ffn_down.weight               - [ 14336,   4096,      1,      1], type =    f16, converting to    q6_K size = 112.00 MiB -> 45.94 MiB
+[ 173/ 292] blk.18.ffn_gate.weight               - [  4096,  14336,      1,      1], type =    f16, converting to    q4_K size = 112.00 MiB -> 31.50 MiB
+[ 174/ 292] blk.18.ffn_norm.weight               - [  4096,      1,      1,      1], type =    f32, size = 0.02 MiB
+[ 175/ 292] blk.18.ffn_up.weight                 - [  4096,  14336,      1,      1], type =    f16, converting to    q4_K size = 112.00 MiB -> 31.50 MiB
+[ 176/ 292] blk.19.attn_k.weight                 - [  4096,   1024,      1,      1], type =    f16, converting to    q4_K size = 8.00 MiB -> 2.25 MiB
+[ 177/ 292] blk.19.attn_norm.weight              - [  4096,      1,      1,      1], type =    f32, size = 0.02 MiB
+[ 178/ 292] blk.19.attn_output.weight            - [  4096,   4096,      1,      1], type =    f16, converting to    q4_K size = 32.00 MiB -> 9.00 MiB
+[ 179/ 292] blk.19.attn_q.weight                 - [  4096,   4096,      1,      1], type =    f16, converting to    q4_K size = 32.00 MiB -> 9.00 MiB
+[ 180/ 292] blk.19.attn_v.weight                 - [  4096,   1024,      1,      1], type =    f16, converting to    q4_K size = 8.00 MiB -> 2.25 MiB
+[ 181/ 292] blk.19.ffn_down.weight               - [ 14336,   4096,      1,      1], type =    f16, converting to    q4_K size = 112.00 MiB -> 31.50 MiB
+[ 182/ 292] blk.19.ffn_gate.weight               - [  4096,  14336,      1,      1], type =    f16, converting to    q4_K size = 112.00 MiB -> 31.50 MiB
+[ 183/ 292] blk.19.ffn_norm.weight               - [  4096,      1,      1,      1], type =    f32, size = 0.02 MiB
+[ 184/ 292] blk.19.ffn_up.weight                 - [  4096,  14336,      1,      1], type =    f16, converting to    q4_K size = 112.00 MiB -> 31.50 MiB
+[ 185/ 292] blk.20.attn_k.weight                 - [  4096,   1024,      1,      1], type =    f16, converting to    q4_K size = 8.00 MiB -> 2.25 MiB
+[ 186/ 292] blk.20.attn_norm.weight              - [  4096,      1,      1,      1], type =    f32, size = 0.02 MiB
+[ 187/ 292] blk.20.attn_output.weight            - [  4096,   4096,      1,      1], type =    f16, converting to    q4_K size = 32.00 MiB -> 9.00 MiB
+[ 188/ 292] blk.20.attn_q.weight                 - [  4096,   4096,      1,      1], type =    f16, converting to    q4_K size = 32.00 MiB -> 9.00 MiB
+[ 189/ 292] blk.20.attn_v.weight                 - [  4096,   1024,      1,      1], type =    f16, converting to    q4_K size = 8.00 MiB -> 2.25 MiB
+[ 190/ 292] blk.20.ffn_down.weight               - [ 14336,   4096,      1,      1], type =    f16, converting to    q4_K size = 112.00 MiB -> 31.50 MiB
+[ 191/ 292] blk.20.ffn_gate.weight               - [  4096,  14336,      1,      1], type =    f16, converting to    q4_K size = 112.00 MiB -> 31.50 MiB
+[ 192/ 292] blk.20.ffn_norm.weight               - [  4096,      1,      1,      1], type =    f32, size = 0.02 MiB
+[ 193/ 292] blk.20.ffn_up.weight                 - [  4096,  14336,      1,      1], type =    f16, converting to    q4_K size = 112.00 MiB -> 31.50 MiB
+[ 194/ 292] blk.21.attn_k.weight                 - [  4096,   1024,      1,      1], type =    f16, converting to    q4_K size = 8.00 MiB -> 2.25 MiB
+[ 195/ 292] blk.21.attn_norm.weight              - [  4096,      1,      1,      1], type =    f32, size = 0.02 MiB
+[ 196/ 292] blk.21.attn_output.weight            - [  4096,   4096,      1,      1], type =    f16, converting to    q4_K size = 32.00 MiB -> 9.00 MiB
+[ 197/ 292] blk.21.attn_q.weight                 - [  4096,   4096,      1,      1], type =    f16, converting to    q4_K size = 32.00 MiB -> 9.00 MiB
+[ 198/ 292] blk.21.attn_v.weight                 - [  4096,   1024,      1,      1], type =    f16, converting to    q6_K size = 8.00 MiB -> 3.28 MiB
+[ 199/ 292] blk.21.ffn_down.weight               - [ 14336,   4096,      1,      1], type =    f16, converting to    q6_K size = 112.00 MiB -> 45.94 MiB
+[ 200/ 292] blk.21.ffn_gate.weight               - [  4096,  14336,      1,      1], type =    f16, converting to    q4_K size = 112.00 MiB -> 31.50 MiB
+[ 201/ 292] blk.21.ffn_norm.weight               - [  4096,      1,      1,      1], type =    f32, size = 0.02 MiB
+[ 202/ 292] blk.21.ffn_up.weight                 - [  4096,  14336,      1,      1], type =    f16, converting to    q4_K size = 112.00 MiB -> 31.50 MiB
+[ 203/ 292] blk.22.attn_k.weight                 - [  4096,   1024,      1,      1], type =    f16, converting to    q4_K size = 8.00 MiB -> 2.25 MiB
+[ 204/ 292] blk.22.attn_norm.weight              - [  4096,      1,      1,      1], type =    f32, size = 0.02 MiB
+[ 205/ 292] blk.22.attn_output.weight            - [  4096,   4096,      1,      1], type =    f16, converting to    q4_K size = 32.00 MiB -> 9.00 MiB
+[ 206/ 292] blk.22.attn_q.weight                 - [  4096,   4096,      1,      1], type =    f16, converting to    q4_K size = 32.00 MiB -> 9.00 MiB
+[ 207/ 292] blk.22.attn_v.weight                 - [  4096,   1024,      1,      1], type =    f16, converting to    q4_K size = 8.00 MiB -> 2.25 MiB
+[ 208/ 292] blk.22.ffn_down.weight               - [ 14336,   4096,      1,      1], type =    f16, converting to    q4_K size = 112.00 MiB -> 31.50 MiB
+[ 209/ 292] blk.22.ffn_gate.weight               - [  4096,  14336,      1,      1], type =    f16, converting to    q4_K size = 112.00 MiB -> 31.50 MiB
+[ 210/ 292] blk.22.ffn_norm.weight               - [  4096,      1,      1,      1], type =    f32, size = 0.02 MiB
+[ 211/ 292] blk.22.ffn_up.weight                 - [  4096,  14336,      1,      1], type =    f16, converting to    q4_K size = 112.00 MiB -> 31.50 MiB
+[ 212/ 292] blk.23.attn_k.weight                 - [  4096,   1024,      1,      1], type =    f16, converting to    q4_K size = 8.00 MiB -> 2.25 MiB
+[ 213/ 292] blk.23.attn_norm.weight              - [  4096,      1,      1,      1], type =    f32, size = 0.02 MiB
+[ 214/ 292] blk.23.attn_output.weight            - [  4096,   4096,      1,      1], type =    f16, converting to    q4_K size = 32.00 MiB -> 9.00 MiB
+[ 215/ 292] blk.23.attn_q.weight                 - [  4096,   4096,      1,      1], type =    f16, converting to    q4_K size = 32.00 MiB -> 9.00 MiB
+[ 216/ 292] blk.23.attn_v.weight                 - [  4096,   1024,      1,      1], type =    f16, converting to    q4_K size = 8.00 MiB -> 2.25 MiB
+[ 217/ 292] blk.23.ffn_down.weight               - [ 14336,   4096,      1,      1], type =    f16, converting to    q4_K size = 112.00 MiB -> 31.50 MiB
+[ 218/ 292] blk.23.ffn_gate.weight               - [  4096,  14336,      1,      1], type =    f16, converting to    q4_K size = 112.00 MiB -> 31.50 MiB
+[ 219/ 292] blk.23.ffn_norm.weight               - [  4096,      1,      1,      1], type =    f32, size = 0.02 MiB
+[ 220/ 292] blk.23.ffn_up.weight                 - [  4096,  14336,      1,      1], type =    f16, converting to    q4_K size = 112.00 MiB -> 31.50 MiB
+[ 221/ 292] blk.24.attn_k.weight                 - [  4096,   1024,      1,      1], type =    f16, converting to    q4_K size = 8.00 MiB -> 2.25 MiB
+[ 222/ 292] blk.24.attn_norm.weight              - [  4096,      1,      1,      1], type =    f32, size = 0.02 MiB
+[ 223/ 292] blk.24.attn_output.weight            - [  4096,   4096,      1,      1], type =    f16, converting to    q4_K size = 32.00 MiB -> 9.00 MiB
+[ 224/ 292] blk.24.attn_q.weight                 - [  4096,   4096,      1,      1], type =    f16, converting to    q4_K size = 32.00 MiB -> 9.00 MiB
+[ 225/ 292] blk.24.attn_v.weight                 - [  4096,   1024,      1,      1], type =    f16, converting to    q6_K size = 8.00 MiB -> 3.28 MiB
+[ 226/ 292] blk.24.ffn_down.weight               - [ 14336,   4096,      1,      1], type =    f16, converting to    q6_K size = 112.00 MiB -> 45.94 MiB
+[ 227/ 292] blk.24.ffn_gate.weight               - [  4096,  14336,      1,      1], type =    f16, converting to    q4_K size = 112.00 MiB -> 31.50 MiB
+[ 228/ 292] blk.24.ffn_norm.weight               - [  4096,      1,      1,      1], type =    f32, size = 0.02 MiB
+[ 229/ 292] blk.24.ffn_up.weight                 - [  4096,  14336,      1,      1], type =    f16, converting to    q4_K size = 112.00 MiB -> 31.50 MiB
+[ 230/ 292] blk.25.attn_k.weight                 - [  4096,   1024,      1,      1], type =    f16, converting to    q4_K size = 8.00 MiB -> 2.25 MiB
+[ 231/ 292] blk.25.attn_norm.weight              - [  4096,      1,      1,      1], type =    f32, size = 0.02 MiB
+[ 232/ 292] blk.25.attn_output.weight            - [  4096,   4096,      1,      1], type =    f16, converting to    q4_K size = 32.00 MiB -> 9.00 MiB
+[ 233/ 292] blk.25.attn_q.weight                 - [  4096,   4096,      1,      1], type =    f16, converting to    q4_K size = 32.00 MiB -> 9.00 MiB
+[ 234/ 292] blk.25.attn_v.weight                 - [  4096,   1024,      1,      1], type =    f16, converting to    q4_K size = 8.00 MiB -> 2.25 MiB
+[ 235/ 292] blk.25.ffn_down.weight               - [ 14336,   4096,      1,      1], type =    f16, converting to    q4_K size = 112.00 MiB -> 31.50 MiB
+[ 236/ 292] blk.25.ffn_gate.weight               - [  4096,  14336,      1,      1], type =    f16, converting to    q4_K size = 112.00 MiB -> 31.50 MiB
+[ 237/ 292] blk.25.ffn_norm.weight               - [  4096,      1,      1,      1], type =    f32, size = 0.02 MiB
+[ 238/ 292] blk.25.ffn_up.weight                 - [  4096,  14336,      1,      1], type =    f16, converting to    q4_K size = 112.00 MiB -> 31.50 MiB
+[ 239/ 292] blk.26.attn_k.weight                 - [  4096,   1024,      1,      1], type =    f16, converting to    q4_K size = 8.00 MiB -> 2.25 MiB
+[ 240/ 292] blk.26.attn_norm.weight              - [  4096,      1,      1,      1], type =    f32, size = 0.02 MiB
+[ 241/ 292] blk.26.attn_output.weight            - [  4096,   4096,      1,      1], type =    f16, converting to    q4_K size = 32.00 MiB -> 9.00 MiB
+[ 242/ 292] blk.26.attn_q.weight                 - [  4096,   4096,      1,      1], type =    f16, converting to    q4_K size = 32.00 MiB -> 9.00 MiB
+[ 243/ 292] blk.26.attn_v.weight                 - [  4096,   1024,      1,      1], type =    f16, converting to    q4_K size = 8.00 MiB -> 2.25 MiB
+[ 244/ 292] blk.26.ffn_down.weight               - [ 14336,   4096,      1,      1], type =    f16, converting to    q4_K size = 112.00 MiB -> 31.50 MiB
+[ 245/ 292] blk.26.ffn_gate.weight               - [  4096,  14336,      1,      1], type =    f16, converting to    q4_K size = 112.00 MiB -> 31.50 MiB
+[ 246/ 292] blk.26.ffn_norm.weight               - [  4096,      1,      1,      1], type =    f32, size = 0.02 MiB
+[ 247/ 292] blk.26.ffn_up.weight                 - [  4096,  14336,      1,      1], type =    f16, converting to    q4_K size = 112.00 MiB -> 31.50 MiB
+[ 248/ 292] blk.27.attn_k.weight                 - [  4096,   1024,      1,      1], type =    f16, converting to    q4_K size = 8.00 MiB -> 2.25 MiB
+[ 249/ 292] blk.27.attn_norm.weight              - [  4096,      1,      1,      1], type =    f32, size = 0.02 MiB
+[ 250/ 292] blk.27.attn_output.weight            - [  4096,   4096,      1,      1], type =    f16, converting to    q4_K size = 32.00 MiB -> 9.00 MiB
+[ 251/ 292] blk.27.attn_q.weight                 - [  4096,   4096,      1,      1], type =    f16, converting to    q4_K size = 32.00 MiB -> 9.00 MiB
+[ 252/ 292] blk.27.attn_v.weight                 - [  4096,   1024,      1,      1], type =    f16, converting to    q6_K size = 8.00 MiB -> 3.28 MiB
+[ 253/ 292] blk.27.ffn_down.weight               - [ 14336,   4096,      1,      1], type =    f16, converting to    q6_K size = 112.00 MiB -> 45.94 MiB
+[ 254/ 292] blk.27.ffn_gate.weight               - [  4096,  14336,      1,      1], type =    f16, converting to    q4_K size = 112.00 MiB -> 31.50 MiB
+[ 255/ 292] blk.27.ffn_norm.weight               - [  4096,      1,      1,      1], type =    f32, size = 0.02 MiB
+[ 256/ 292] blk.27.ffn_up.weight                 - [  4096,  14336,      1,      1], type =    f16, converting to    q4_K size = 112.00 MiB -> 31.50 MiB
+[ 257/ 292] blk.28.attn_k.weight                 - [  4096,   1024,      1,      1], type =    f16, converting to    q4_K size = 8.00 MiB -> 2.25 MiB
+[ 258/ 292] blk.28.attn_norm.weight              - [  4096,      1,      1,      1], type =    f32, size = 0.02 MiB
+[ 259/ 292] blk.28.attn_output.weight            - [  4096,   4096,      1,      1], type =    f16, converting to    q4_K size = 32.00 MiB -> 9.00 MiB
+[ 260/ 292] blk.28.attn_q.weight                 - [  4096,   4096,      1,      1], type =    f16, converting to    q4_K size = 32.00 MiB -> 9.00 MiB
+[ 261/ 292] blk.28.attn_v.weight                 - [  4096,   1024,      1,      1], type =    f16, converting to    q6_K size = 8.00 MiB -> 3.28 MiB
+[ 262/ 292] blk.28.ffn_down.weight               - [ 14336,   4096,      1,      1], type =    f16, converting to    q6_K size = 112.00 MiB -> 45.94 MiB
+[ 263/ 292] blk.28.ffn_gate.weight               - [  4096,  14336,      1,      1], type =    f16, converting to    q4_K size = 112.00 MiB -> 31.50 MiB
+[ 264/ 292] blk.28.ffn_norm.weight               - [  4096,      1,      1,      1], type =    f32, size = 0.02 MiB
+[ 265/ 292] blk.28.ffn_up.weight                 - [  4096,  14336,      1,      1], type =    f16, converting to    q4_K size = 112.00 MiB -> 31.50 MiB
+[ 266/ 292] blk.29.attn_k.weight                 - [  4096,   1024,      1,      1], type =    f16, converting to    q4_K size = 8.00 MiB -> 2.25 MiB
+[ 267/ 292] blk.29.attn_norm.weight              - [  4096,      1,      1,      1], type =    f32, size = 0.02 MiB
+[ 268/ 292] blk.29.attn_output.weight            - [  4096,   4096,      1,      1], type =    f16, converting to    q4_K size = 32.00 MiB -> 9.00 MiB
+[ 269/ 292] blk.29.attn_q.weight                 - [  4096,   4096,      1,      1], type =    f16, converting to    q4_K size = 32.00 MiB -> 9.00 MiB
+[ 270/ 292] blk.29.attn_v.weight                 - [  4096,   1024,      1,      1], type =    f16, converting to    q6_K size = 8.00 MiB -> 3.28 MiB
+[ 271/ 292] blk.29.ffn_down.weight               - [ 14336,   4096,      1,      1], type =    f16, converting to    q6_K size = 112.00 MiB -> 45.94 MiB
+[ 272/ 292] blk.29.ffn_gate.weight               - [  4096,  14336,      1,      1], type =    f16, converting to    q4_K size = 112.00 MiB -> 31.50 MiB
+[ 273/ 292] blk.29.ffn_norm.weight               - [  4096,      1,      1,      1], type =    f32, size = 0.02 MiB
+[ 274/ 292] blk.29.ffn_up.weight                 - [  4096,  14336,      1,      1], type =    f16, converting to    q4_K size = 112.00 MiB -> 31.50 MiB
+[ 275/ 292] blk.30.attn_k.weight                 - [  4096,   1024,      1,      1], type =    f16, converting to    q4_K size = 8.00 MiB -> 2.25 MiB
+[ 276/ 292] blk.30.attn_norm.weight              - [  4096,      1,      1,      1], type =    f32, size = 0.02 MiB
+[ 277/ 292] blk.30.attn_output.weight            - [  4096,   4096,      1,      1], type =    f16, converting to    q4_K size = 32.00 MiB -> 9.00 MiB
+[ 278/ 292] blk.30.attn_q.weight                 - [  4096,   4096,      1,      1], type =    f16, converting to    q4_K size = 32.00 MiB -> 9.00 MiB
+[ 279/ 292] blk.30.attn_v.weight                 - [  4096,   1024,      1,      1], type =    f16, converting to    q6_K size = 8.00 MiB -> 3.28 MiB
+[ 280/ 292] blk.30.ffn_down.weight               - [ 14336,   4096,      1,      1], type =    f16, converting to    q6_K size = 112.00 MiB -> 45.94 MiB
+[ 281/ 292] blk.30.ffn_gate.weight               - [  4096,  14336,      1,      1], type =    f16, converting to    q4_K size = 112.00 MiB -> 31.50 MiB
+[ 282/ 292] blk.30.ffn_norm.weight               - [  4096,      1,      1,      1], type =    f32, size = 0.02 MiB
+[ 283/ 292] blk.30.ffn_up.weight                 - [  4096,  14336,      1,      1], type =    f16, converting to    q4_K size = 112.00 MiB -> 31.50 MiB
+[ 284/ 292] blk.31.attn_k.weight                 - [  4096,   1024,      1,      1], type =    f16, converting to    q4_K size = 8.00 MiB -> 2.25 MiB
+[ 285/ 292] blk.31.attn_norm.weight              - [  4096,      1,      1,      1], type =    f32, size = 0.02 MiB
+[ 286/ 292] blk.31.attn_output.weight            - [  4096,   4096,      1,      1], type =    f16, converting to    q4_K size = 32.00 MiB -> 9.00 MiB
+[ 287/ 292] blk.31.attn_q.weight                 - [  4096,   4096,      1,      1], type =    f16, converting to    q4_K size = 32.00 MiB -> 9.00 MiB
+[ 288/ 292] blk.31.attn_v.weight                 - [  4096,   1024,      1,      1], type =    f16, converting to    q6_K size = 8.00 MiB -> 3.28 MiB
+[ 289/ 292] blk.31.ffn_down.weight               - [ 14336,   4096,      1,      1], type =    f16, converting to    q6_K size = 112.00 MiB -> 45.94 MiB
+[ 290/ 292] blk.31.ffn_gate.weight               - [  4096,  14336,      1,      1], type =    f16, converting to    q4_K size = 112.00 MiB -> 31.50 MiB
+[ 291/ 292] blk.31.ffn_norm.weight               - [  4096,      1,      1,      1], type =    f32, size = 0.02 MiB
+[ 292/ 292] blk.31.ffn_up.weight                 - [  4096,  14336,      1,      1], type =    f16, converting to    q4_K size = 112.00 MiB -> 31.50 MiB
+llama_model_quantize_impl: model size  = 15317.02 MiB (16.0005 BPW)
+llama_model_quantize_impl: quant size  =  4685.30 MiB ( 4.8944 BPW)
+
+llama_quantize: quantize time = 89448.25 ms
+llama_quantize:    total time = 89448.25 ms
+q4 gguf -> C:\botfarm\training\out\gguf-q4_gguf\Llama-3.1-8B.Q4_K_M.gguf

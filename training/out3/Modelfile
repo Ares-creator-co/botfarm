@@ -1,0 +1,17 @@
+FROM C:/botfarm/training/out3/gguf-q4_gguf/Llama-3.1-8B.Q4_K_M.gguf
+
+# Template EXACTLY matches the training chat template in train_lora_v3.py
+# (same as out2; system message is emitted as a user turn, as trained).
+TEMPLATE """<start_of_turn>user
+{{ .System }}<end_of_turn>
+<start_of_turn>user
+{{ .Prompt }}<end_of_turn>
+<start_of_turn>model
+{{ .Response }}<end_of_turn>"""
+
+PARAMETER stop "<end_of_turn>"
+PARAMETER stop "<start_of_turn>"
+PARAMETER temperature 0.9
+PARAMETER repeat_penalty 1.18
+PARAMETER top_p 0.88
+PARAMETER num_ctx 4096

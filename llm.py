@@ -63,6 +63,42 @@ def get_llm(provider: str | None = None) -> LLM:
     return OpenAICompatLLM()
 
 
+import re
+
+_PROMPT_PATTERNS = [
+    re.compile(r"^write a (?:short\s+)?(?:comment|review|post title|post|reply)\b[.::]? ?", re.I),
+    re.compile(r"\bYou are replying in a Reddit thread titled ['\"“][^'\"”]*['\"”]\.?\s*", re.I),
+    re.compile(r"\bYou are replying in (?:a|the) [^.]*\.\s*", re.I),
+    re.compile(r"\bSound natural, UK casual\.?\s*", re.I),
+    re.compile(r"\bReply with only (?:the )?[a-z ]+\.\s*", re.I),
+    re.compile(r"\bLength:\s*\d+-\d+\s*characters\.?\s*", re.I),
+    re.compile(r"\s*\((?:balanced, uncertain|positive but believable[^)]*|mildly critical[^)]*)\)", re.I),
+    re.compile(r"\b(?:hype|trash|neutral) stance\b\.?\s*", re.I),
+    re.compile(r"\bUK casual tone\b\.?\s*", re.I),
+]
+
+
+def sanitize(raw: str, kind: str = "comment") -> str:
+    """Strip prompt echoes, formatting artifacts and degenerate output."""
+    text = raw.strip()
+    for pat in _PROMPT_PATTERNS:
+        text = pat.sub("", text)
+    lines = [ln.strip() for ln in text.splitlines()]
+    text = " ".join(ln for ln in lines if ln)
+    text = text.strip(" '\"")
+    # collapse consecutive repeated words (4+) and repeated bigram loops
+    words = text.split()
+    out: list[str] = []
+    for w in words:
+        if len(out) >= 3 and out[-1] == out[-2] == out[-3] == w:
+            continue
+        if (len(out) >= 6 and out[-1] == out[-3] and out[-2] == out[-4]
+                and out[-3] == out[-5] and out[-4] == out[-6]):
+            continue
+        out.append(w)
+    return " ".join(out)
+
+
 _LENGTHS = {"short": (15, 60), "medium": (40, 140), "long": (100, 320)}
 
 
@@ -92,4 +128,4 @@ def compose(persona, topic: str, *, kind: str = "comment", extra: str = "",
     llm = get_llm()
     raw = llm.complete(prompt, system=system, max_tokens=hi // 2 + 60,
                        temperature=0.95)
-    return humanize_text(raw, persona, rng=rng)
+    return humanize_text(sanitize(raw, kind), persona, rng=rng)

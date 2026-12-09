@@ -122,5 +122,357 @@
     "ok": false,
     "detail": "error: Page.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"#user_login input[name='user']\")\n",
     "timestamp": "2026-12-05T20:30:51.978626+00:00"
+  },
+  {
+    "email": "njhyfredw625@gmail.com",
+    "platform": "gmail",
+    "ok": false,
+    "detail": "error: b'[ALERT] Invalid credentials (Failure)'",
+    "source": "imap",
+    "timestamp": "2026-12-08T20:19:56.151144+00:00"
+  },
+  {
+    "email": "njimiko10@gmail.com",
+    "platform": "gmail",
+    "ok": false,
+    "detail": "error: b'[ALERT] Invalid credentials (Failure)'",
+    "source": "imap",
+    "timestamp": "2026-12-08T20:19:59.224158+00:00"
+  },
+  {
+    "email": "njiopmaui8@gmail.com",
+    "platform": "gmail",
+    "ok": false,
+    "detail": "error: b'[ALERT] Invalid credentials (Failure)'",
+    "source": "imap",
+    "timestamp": "2026-12-08T20:20:00.186141+00:00"
+  },
+  {
+    "email": "njkioresw@gmail.com",
+    "platform": "gmail",
+    "ok": false,
+    "detail": "error: b'[ALERT] Invalid credentials (Failure)'",
+    "source": "imap",
+    "timestamp": "2026-12-08T20:20:01.289109+00:00"
+  },
+  {
+    "email": "maxnash6612@gmail.com",
+    "platform": "gmail",
+    "ok": false,
+    "detail": "error:TimeoutError:Page.fill: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"input[type=email]\")\n",
+    "source": "browser-totp",
+    "timestamp": "2026-12-09T14:18:06.702509+00:00"
+  },
+  {
+    "email": "maxnash6653@gmail.com",
+    "platform": "gmail",
+    "ok": false,
+    "detail": "error:TargetClosedError:Page.fill: Target page, context or browser has been closed\nCall log:\n  - waiting for locator(\"input[",
+    "source": "browser-totp",
+    "timestamp": "2026-12-09T14:18:37.988417+00:00"
+  },
+  {
+    "email": "maxnash6836@gmail.com",
+    "platform": "gmail",
+    "ok": false,
+    "detail": "error:TimeoutError:Page.fill: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"input[type=email]\")\n",
+    "source": "browser-totp",
+    "timestamp": "2026-12-09T14:19:13.963455+00:00"
+  },
+  {
+    "email": "maxnash6876@gmail.com",
+    "platform": "gmail",
+    "ok": false,
+    "detail": "error:TimeoutError:Page.fill: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"input[type=email]\")\n",
+    "source": "browser-totp",
+    "timestamp": "2026-12-09T14:19:49.535882+00:00"
+  },
+  {
+    "email": "maxnash6924@gmail.com",
+    "platform": "gmail",
+    "ok": false,
+    "detail": "error:TimeoutError:Page.fill: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"input[type=email]\")\n",
+    "source": "browser-totp",
+    "timestamp": "2026-12-09T14:20:25.192370+00:00"
+  },
+  {
+    "email": "maxnash6612@gmail.com",
+    "platform": "gmail",
+    "ok": false,
+    "detail": "CAPTCHA-before-password | https://accounts.google.com/v3/signin/challenge/recaptcha?TL=ACai2WBWCNs042flrpPJFB81HS5t6ZCqLNPribhXZ42BmrJg6s6U9HFhO0DN_CpW&checkConnection=youtube%3A149&checkedDomains=youtube&cid=1&continue=https%3A%2F%2Fmail.google.com&dsh=S1996984827%3A1796826157912005&flowEntry=ServiceLogin&flowName=GlifWebSignIn&pstMsg=1",
+    "source": "browser-totp",
+    "timestamp": "2026-12-09T14:22:48.488380+00:00"
+  },
+  {
+    "email": "maxnash6653@gmail.com",
+    "platform": "gmail",
+    "ok": false,
+    "detail": "CAPTCHA-before-password | https://accounts.google.com/v3/signin/challenge/recaptcha?TL=ACai2WANpCBC89vLYMoh4ODY3G_r_bn4z1MRcnw8EqQ8-gAsld-3txLn0AmO1D3j&checkConnection=youtube%3A153&checkedDomains=youtube&cid=1&continue=https%3A%2F%2Fmail.google.com&dsh=S-1590503071%3A1796826172423046&flowEntry=ServiceLogin&flowName=GlifWebSignIn&pstMsg=1",
+    "source": "browser-totp",
+    "timestamp": "2026-12-09T14:23:02.569520+00:00"
+  },
+  {
+    "email": "maxnash6836@gmail.com",
+    "platform": "gmail",
+    "ok": false,
+    "detail": "not-logged-in: loading sign in to continue to gmail email or phone forgot email? not your computer? use guest mode to sign in privately. learn more about u | https://accounts.google.com/v3/signin/identifier?continue=https://mail.google.com/mail/u/0/&emr=1&followup=https://mail.google.com/mail/u/0/&osid=1&passive=1209600&service=mail&flowName=GlifWebSignIn&flowEntry=ServiceLogin&dsh=S-1692492821:1796826205795096",
+    "source": "browser-totp",
+    "timestamp": "2026-12-09T14:23:31.805232+00:00"
+  },
+  {
+    "email": "maxnash6876@gmail.com",
+    "platform": "gmail",
+    "ok": false,
+    "detail": "CAPTCHA-before-password | https://accounts.google.com/v3/signin/challenge/recaptcha?TL=ACai2WAAYnUt4UYZes9XewvSGxQJlti1G9muKgRbvXWvAnlg2PPggOYT0THHwqXg&checkConnection=youtube%3A181&checkedDomains=youtube&cid=1&continue=https%3A%2F%2Fmail.google.com&dsh=S-1590503071%3A1796826215717060&flowEntry=ServiceLogin&flowName=GlifWebSignIn&pstMsg=1",
+    "source": "browser-totp",
+    "timestamp": "2026-12-09T14:23:45.810626+00:00"
+  },
+  {
+    "email": "maxnash6924@gmail.com",
+    "platform": "gmail",
+    "ok": false,
+    "detail": "CAPTCHA-before-password | https://accounts.google.com/v3/signin/challenge/recaptcha?TL=ACai2WDzIkRK5bMP65Qg91zmyVWAYiIOiUYfSLZrOlipN7yT8Q-b5x1Y7F0ZwPEn&checkConnection=youtube%3A62&checkedDomains=youtube&cid=1&continue=https%3A%2F%2Fmail.google.com&dsh=S-133383302%3A1796826229729270&flowEntry=ServiceLogin&flowName=GlifWebSignIn&pstMsg=1",
+    "source": "browser-totp",
+    "timestamp": "2026-12-09T14:23:59.874444+00:00"
+  },
+  {
+    "email": "maxnash6612@gmail.com",
+    "platform": "gmail",
+    "ok": false,
+    "detail": "not-logged-in: loading sign in to continue to gmail email or phone forgot email? not your computer? use guest mode to sign in privately. learn mo | https://accounts.google.com/v3/signin/identifier?continue=https://mail.google.com/mail/u/0/&emr=1&followup=https://mail.google.com/mail/u/0/&osid=1&passive=1209600&service=mail&flowName=GlifWebSignIn&flowEntry=ServiceLogin&dsh=S-1979147463:1796826336015838",
+    "source": "browser-totp",
+    "timestamp": "2026-12-09T14:25:42.239609+00:00"
+  },
+  {
+    "email": "maxnash6653@gmail.com",
+    "platform": "gmail",
+    "ok": false,
+    "detail": "CAPTCHA stuck | https://accounts.google.com/v3/signin/challenge/recaptcha?TL=ACai2WAbDEuO06I83wlXS_Fk4w6FORB7wgVJgUmTYggX_6gDiBsVyXiP1j9X7o4W&checkConnection=youtube%3A60&checkedDomains=youtube&cid=1&continue=https%3A%2F%2Fmail.google.com&dsh=S-1891885933%3A1796826345234410&flowEntry=ServiceLogin&flowName=GlifWebSignIn&pstMsg=1",
+    "source": "browser-totp",
+    "timestamp": "2026-12-09T14:26:16.174857+00:00"
+  },
+  {
+    "email": "maxnash6836@gmail.com",
+    "platform": "gmail",
+    "ok": false,
+    "detail": "not-logged-in: loading sign in to continue to gmail email or phone forgot email? not your computer? use guest mode to sign in privately. learn mo | https://accounts.google.com/v3/signin/identifier?continue=https://mail.google.com/mail/u/0/&emr=1&followup=https://mail.google.com/mail/u/0/&osid=1&passive=1209600&service=mail&flowName=GlifWebSignIn&flowEntry=ServiceLogin&dsh=S-1979147463:1796826398830327",
+    "source": "browser-totp",
+    "timestamp": "2026-12-09T14:26:44.648032+00:00"
+  },
+  {
+    "email": "maxnash6876@gmail.com",
+    "platform": "gmail",
+    "ok": false,
+    "detail": "not-logged-in: loading sign in to continue to gmail email or phone forgot email? not your computer? use guest mode to sign in privately. learn mo | https://accounts.google.com/v3/signin/identifier?continue=https://mail.google.com/mail/u/0/&emr=1&followup=https://mail.google.com/mail/u/0/&osid=1&passive=1209600&service=mail&flowName=GlifWebSignIn&flowEntry=ServiceLogin&dsh=S1360538289:1796826444027393",
+    "source": "browser-totp",
+    "timestamp": "2026-12-09T14:27:29.897741+00:00"
+  },
+  {
+    "email": "maxnash6924@gmail.com",
+    "platform": "gmail",
+    "ok": false,
+    "detail": "CAPTCHA stuck | https://accounts.google.com/v3/signin/challenge/recaptcha?TL=ACai2WAokWhSEDuOSV44G_ASooQ1JBJh6KZt1IsP8xO-ggsJF_grquSqHkPqktvi&checkConnection=youtube%3A77&checkedDomains=youtube&cid=1&continue=https%3A%2F%2Fmail.google.com&dsh=S-415502100%3A1796826452914858&flowEntry=ServiceLogin&flowName=GlifWebSignIn&pstMsg=1",
+    "source": "browser-totp",
+    "timestamp": "2026-12-09T14:28:03.808417+00:00"
+  },
+  {
+    "email": "maxnash6612@gmail.com",
+    "platform": "gmail",
+    "ok": false,
+    "detail": "error: TargetClosedError: Page.wait_for_timeout: Target page, context or browser has been closed",
+    "source": "browser-totp",
+    "timestamp": "2026-12-09T14:35:28.139536+00:00"
+  },
+  {
+    "email": "maxnash6653@gmail.com",
+    "platform": "gmail",
+    "ok": false,
+    "detail": "error: TargetClosedError: Page.wait_for_timeout: Target page, context or browser has been closed",
+    "source": "browser-totp",
+    "timestamp": "2026-12-09T14:35:37.337789+00:00"
+  },
+  {
+    "email": "maxnash6836@gmail.com",
+    "platform": "gmail",
+    "ok": false,
+    "detail": "no password box (https://accounts.google.com/v3/signin/identifier?continue=https://mail.google.co) | https://accounts.google.com/v3/signin/identifier?continue=https://mail.google.com&flowName=GlifWebSignIn&flowEntry=ServiceLogin&dsh=S-1657816658:1796826940389032",
+    "source": "browser-totp",
+    "timestamp": "2026-12-09T14:35:49.848082+00:00"
+  },
+  {
+    "email": "maxnash6876@gmail.com",
+    "platform": "gmail",
+    "ok": false,
+    "detail": "WRONG PASSWORD (or locked): Too many failed attempts   English (United States) 2-Step Verification To help keep your a | https://accounts.google.com/v3/signin/challenge/totp?TL=ACai2WDKZnzXel0-kRsC9pqOpfmiOqp2AkMTA7ilakr3JNEw-Lfu-qmX6t58NeaN&checkConnection=youtube%3A160&checkedDomains=youtube&cid=4&continue=https%3A%2F%2Fmail.google.com&dsh=S-1606631260%3A1796826952962776&flowEntry=ServiceLogin&flowName=GlifWebSignIn&pstMsg=1",
+    "source": "browser-totp",
+    "timestamp": "2026-12-09T14:36:20.091062+00:00"
+  },
+  {
+    "email": "maxnash6924@gmail.com",
+    "platform": "gmail",
+    "ok": false,
+    "detail": "WRONG PASSWORD (or locked): Too many failed attempts   English (United States) 2-Step Verification To help keep your a | https://accounts.google.com/v3/signin/challenge/totp?TL=ACai2WDNO30Tnb41lsxSj3rO88S5FtBPPmlSEg37ub1B534qum_kMIf6sssnsTU6&checkConnection=youtube%3A150&checkedDomains=youtube&cid=3&continue=https%3A%2F%2Fmail.google.com&dsh=S-1692492821%3A1796826983134445&flowEntry=ServiceLogin&flowName=GlifWebSignIn&pstMsg=1",
+    "source": "browser-totp",
+    "timestamp": "2026-12-09T14:38:05.590072+00:00"
+  },
+  {
+    "email": "maxnash6612@gmail.com",
+    "platform": "gmail",
+    "ok": false,
+    "detail": "password not accepted | https://accounts.google.com/v3/signin/challenge/pwd?TL=ACai2WAQ9zIs5UCTeZL50SHjPoaEr3fwdGVHD3bOy7n3J6j4ifwq1IG-fEB8ItA4&checkConnection=youtube%3A217&checkedDomains=youtube&cid=2&continue=https%3A%2F%2Fmail.google.com&dsh=S-1157394033%3A1796827159715273&flowEntry=ServiceLogin&flowName=GlifWebSignIn&pstMsg=1",
+    "source": "browser-totp",
+    "timestamp": "2026-12-09T14:39:48.629638+00:00"
+  },
+  {
+    "email": "maxnash6653@gmail.com",
+    "platform": "gmail",
+    "ok": false,
+    "detail": "CAPTCHA stuck | https://accounts.google.com/v3/signin/challenge/recaptcha?TL=ACai2WCXuK5ukv0ki6CjVA_xmWyO22j-IRMfkFsIXg4VKSrH9dU6tdfAPyjBYmMr&checkConnection=youtube%3A155&checkedDomains=youtube&cid=1&continue=https%3A%2F%2Fmail.google.com&dsh=S825175281%3A1796827191643456&flowEntry=ServiceLogin&flowName=GlifWebSignIn&pstMsg=1",
+    "source": "browser-totp",
+    "timestamp": "2026-12-09T14:41:29.775099+00:00"
+  },
+  {
+    "email": "maxnash6836@gmail.com",
+    "platform": "gmail",
+    "ok": false,
+    "detail": "no password box (https://accounts.google.com/v3/signin/identifier?continue=https://mail) | https://accounts.google.com/v3/signin/identifier?continue=https://mail.google.com&flowName=GlifWebSignIn&flowEntry=ServiceLogin&dsh=S1462866088:1796827292817898",
+    "source": "browser-totp",
+    "timestamp": "2026-12-09T14:41:49.999893+00:00"
+  },
+  {
+    "email": "maxnash6876@gmail.com",
+    "platform": "gmail",
+    "ok": false,
+    "detail": "error: Error: Page.evaluate: SyntaxError",
+    "source": "browser-totp",
+    "timestamp": "2026-12-09T14:42:21.892250+00:00"
+  },
+  {
+    "email": "maxnash6924@gmail.com",
+    "platform": "gmail",
+    "ok": false,
+    "detail": "error: Error: Page.evaluate: SyntaxError",
+    "source": "browser-totp",
+    "timestamp": "2026-12-09T14:42:53.813414+00:00"
+  },
+  {
+    "email": "maxnash6612@gmail.com",
+    "platform": "gmail",
+    "ok": false,
+    "detail": "error: Error: BrowserType.connect_over_cdp: connect ECONNREFUSED 127.0.0.1:9225\nCall log:\n  - <ws prepar",
+    "source": "browser-totp",
+    "timestamp": "2026-12-09T14:43:02.896812+00:00"
+  },
+  {
+    "email": "maxnash6653@gmail.com",
+    "platform": "gmail",
+    "ok": false,
+    "detail": "error: Error: BrowserType.connect_over_cdp: connect ECONNREFUSED 127.0.0.1:9226\nCall log:\n  - <ws prepar",
+    "source": "browser-totp",
+    "timestamp": "2026-12-09T14:43:04.902245+00:00"
+  },
+  {
+    "email": "maxnash6836@gmail.com",
+    "platform": "gmail",
+    "ok": false,
+    "detail": "error: Error: BrowserType.connect_over_cdp: connect ECONNREFUSED 127.0.0.1:9227\nCall log:\n  - <ws prepar",
+    "source": "browser-totp",
+    "timestamp": "2026-12-09T14:43:06.911945+00:00"
+  },
+  {
+    "email": "maxnash6876@gmail.com",
+    "platform": "gmail",
+    "ok": false,
+    "detail": "error: Error: BrowserType.connect_over_cdp: connect ECONNREFUSED 127.0.0.1:9228\nCall log:\n  - <ws prepar",
+    "source": "browser-totp",
+    "timestamp": "2026-12-09T14:43:08.926995+00:00"
+  },
+  {
+    "email": "maxnash6924@gmail.com",
+    "platform": "gmail",
+    "ok": false,
+    "detail": "error: Error: BrowserType.connect_over_cdp: connect ECONNREFUSED 127.0.0.1:9229\nCall log:\n  - <ws prepar",
+    "source": "browser-totp",
+    "timestamp": "2026-12-09T14:43:10.934584+00:00"
+  },
+  {
+    "email": "maxnash6612@gmail.com",
+    "platform": "gmail",
+    "ok": false,
+    "detail": "at TOTP but no input (https://accounts.google.com/v3/signin/identifier?continue=ht) | https://accounts.google.com/v3/signin/identifier?continue=https://mail.google.com&flowName=GlifWebSignIn&flowEntry=ServiceLogin&dsh=S-1606631260:1796827443724726",
+    "source": "browser-totp",
+    "timestamp": "2026-12-09T14:44:16.965462+00:00"
+  },
+  {
+    "email": "maxnash6653@gmail.com",
+    "platform": "gmail",
+    "ok": false,
+    "detail": "at TOTP but no input (https://accounts.google.com/v3/signin/identifier?continue=ht) | https://accounts.google.com/v3/signin/identifier?continue=https://mail.google.com&flowName=GlifWebSignIn&flowEntry=ServiceLogin&dsh=S354373968:1796827460086981",
+    "source": "browser-totp",
+    "timestamp": "2026-12-09T14:44:33.178853+00:00"
+  },
+  {
+    "email": "maxnash6836@gmail.com",
+    "platform": "gmail",
+    "ok": false,
+    "detail": "at TOTP but no input (https://accounts.google.com/v3/signin/identifier?continue=ht) | https://accounts.google.com/v3/signin/identifier?continue=https://mail.google.com&flowName=GlifWebSignIn&flowEntry=ServiceLogin&dsh=S672676503:1796827476189059",
+    "source": "browser-totp",
+    "timestamp": "2026-12-09T14:44:49.226739+00:00"
+  },
+  {
+    "email": "maxnash6876@gmail.com",
+    "platform": "gmail",
+    "ok": false,
+    "detail": "at TOTP but no input (https://accounts.google.com/v3/signin/identifier?continue=ht) | https://accounts.google.com/v3/signin/identifier?continue=https://mail.google.com&flowName=GlifWebSignIn&flowEntry=ServiceLogin&dsh=S51425701:1796827492248558",
+    "source": "browser-totp",
+    "timestamp": "2026-12-09T14:45:09.105848+00:00"
+  },
+  {
+    "email": "maxnash6924@gmail.com",
+    "platform": "gmail",
+    "ok": false,
+    "detail": "at TOTP but no input (https://accounts.google.com/v3/signin/identifier?continue=ht) | https://accounts.google.com/v3/signin/identifier?continue=https://mail.google.com&flowName=GlifWebSignIn&flowEntry=ServiceLogin&dsh=S-1324681006:1796827512143548",
+    "source": "browser-totp",
+    "timestamp": "2026-12-09T14:45:25.176321+00:00"
+  },
+  {
+    "email": "maxnash6612@gmail.com",
+    "platform": "gmail",
+    "ok": false,
+    "detail": "not-logged-in: loading sign in to continue to gmail email or phone forgot email? not your computer? use guest mode to sign in | https://accounts.google.com/v3/signin/identifier?continue=https://mail.google.com/mail/u/0/&emr=1&followup=https://mail.google.com/mail/u/0/&osid=1&passive=1209600&service=mail&flowName=GlifWebSignIn&flowEntry=ServiceLogin&dsh=S-133383302:1796827597581342",
+    "source": "browser-totp",
+    "timestamp": "2026-12-09T14:46:43.644728+00:00"
+  },
+  {
+    "email": "maxnash6653@gmail.com",
+    "platform": "gmail",
+    "ok": false,
+    "detail": "not-logged-in: workspace.google.com uses cookies to deliver and enhance the quality of its services and to analyze traffic. i | https://workspace.google.com/intl/en-US/gmail/",
+    "source": "browser-totp",
+    "timestamp": "2026-12-09T14:47:06.700613+00:00"
+  },
+  {
+    "email": "maxnash6836@gmail.com",
+    "platform": "gmail",
+    "ok": false,
+    "detail": "not-logged-in: loading sign in to continue to gmail email or phone forgot email? not your computer? use guest mode to sign in | https://accounts.google.com/v3/signin/identifier?continue=https://mail.google.com/mail/u/0/&emr=1&followup=https://mail.google.com/mail/u/0/&osid=1&passive=1209600&service=mail&flowName=GlifWebSignIn&flowEntry=ServiceLogin&dsh=S-1692492821:1796827643785158",
+    "source": "browser-totp",
+    "timestamp": "2026-12-09T14:47:29.649446+00:00"
+  },
+  {
+    "email": "maxnash6876@gmail.com",
+    "platform": "gmail",
+    "ok": false,
+    "detail": "not-logged-in: loading sign in to continue to gmail email or phone forgot email? not your computer? use guest mode to sign in | https://accounts.google.com/v3/signin/identifier?continue=https://mail.google.com/mail/u/0/&emr=1&followup=https://mail.google.com/mail/u/0/&osid=1&passive=1209600&service=mail&flowName=GlifWebSignIn&flowEntry=ServiceLogin&dsh=S-935580616:1796827666720508",
+    "source": "browser-totp",
+    "timestamp": "2026-12-09T14:47:52.615940+00:00"
+  },
+  {
+    "email": "maxnash6924@gmail.com",
+    "platform": "gmail",
+    "ok": false,
+    "detail": "not-logged-in: loading sign in to continue to gmail email or phone forgot email? not your computer? use guest mode to sign in | https://accounts.google.com/v3/signin/identifier?continue=https://mail.google.com/mail/u/0/&emr=1&followup=https://mail.google.com/mail/u/0/&osid=1&passive=1209600&service=mail&flowName=GlifWebSignIn&flowEntry=ServiceLogin&dsh=S1228634996:1796827689645903",
+    "source": "browser-totp",
+    "timestamp": "2026-12-09T14:48:15.597712+00:00"
   }
 ]

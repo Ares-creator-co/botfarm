@@ -97,87 +97,185 @@
         "ts": 1796688216.2,
         "event": "ok:youtube_like",
         "detail": "no-videos"
+      },
+      {
+        "ts": 1796760605.6,
+        "event": "ok:gmail_activity",
+        "detail": "skip: no creds"
+      },
+      {
+        "ts": 1796760690.3,
+        "event": "ok:reddit_browse",
+        "detail": "r/realale"
+      },
+      {
+        "ts": 1796760745.8,
+        "event": "ok:reddit_upvote",
+        "detail": "upvoted=1"
+      },
+      {
+        "ts": 1796760808.6,
+        "event": "ok:youtube_like",
+        "detail": "no-videos"
+      },
+      {
+        "ts": 1796761774.8,
+        "event": "ok:tiktok_like",
+        "detail": "like-button-not-found"
+      },
+      {
+        "ts": 1796761944.9,
+        "event": "ok:gmail_activity",
+        "detail": "skip: no creds"
+      },
+      {
+        "ts": 1796761995.0,
+        "event": "ok:reddit_browse",
+        "detail": "r/Baking"
+      },
+      {
+        "ts": 1796762062.3,
+        "event": "ok:reddit_upvote",
+        "detail": "upvoted=2"
+      },
+      {
+        "ts": 1796762146.1,
+        "event": "ok:tiktok_like",
+        "detail": "like-button-not-found"
+      },
+      {
+        "ts": 1796762615.6,
+        "event": "ok:gmail_activity",
+        "detail": "skip: no creds"
+      },
+      {
+        "ts": 1796762656.8,
+        "event": "ok:reddit_browse",
+        "detail": "r/realale"
+      },
+      {
+        "ts": 1796762673.9,
+        "event": "fail:instagram_like",
+        "detail": "NeedsLogin: instagram session not logged in and no credentials provided"
+      },
+      {
+        "ts": 1796762747.1,
+        "event": "fail:instagram_like",
+        "detail": "NeedsLogin: instagram session not logged in and no credentials provided"
+      },
+      {
+        "ts": 1796762830.5,
+        "event": "fail:instagram_like",
+        "detail": "NeedsLogin: instagram session not logged in and no credentials provided"
+      },
+      {
+        "ts": 1796762869.0,
+        "event": "ok:youtube_like",
+        "detail": "no-videos"
+      },
+      {
+        "ts": 1796763406.4,
+        "event": "ok:reddit_upvote",
+        "detail": "upvoted=2"
+      },
+      {
+        "ts": 1796763473.8,
+        "event": "ok:tiktok_like",
+        "detail": "like-button-not-found"
+      },
+      {
+        "ts": 1796764302.4,
+        "event": "ok:youtube_like",
+        "detail": "no-videos"
       }
     ],
-    "last_day": 3,
+    "last_day": 4,
     "done_today": [
       {
-        "day": 3,
-        "key": "day3:w0:gmail_activity"
+        "day": 4,
+        "key": "day4:w0:gmail_activity"
       },
       {
-        "day": 3,
-        "key": "day3:w0:reddit_browse"
+        "day": 4,
+        "key": "day4:w0:reddit_browse"
       },
       {
-        "day": 3,
-        "key": "day3:w0:reddit_upvote"
+        "day": 4,
+        "key": "day4:w0:reddit_upvote"
       },
       {
-        "day": 3,
-        "key": "day3:w0:instagram_like"
+        "day": 4,
+        "key": "day4:w0:youtube_like"
       },
       {
-        "day": 3,
-        "key": "day3:w0:youtube_like"
+        "day": 4,
+        "key": "day4:w0:tiktok_like"
       },
       {
-        "day": 3,
-        "key": "day3:w0:tiktok_like"
+        "day": 4,
+        "key": "day4:w1:gmail_activity"
       },
       {
-        "day": 3,
-        "key": "day3:w1:gmail_activity"
+        "day": 4,
+        "key": "day4:w1:reddit_browse"
       },
       {
-        "day": 3,
-        "key": "day3:w1:reddit_browse"
+        "day": 4,
+        "key": "day4:w1:reddit_upvote"
       },
       {
-        "day": 3,
-        "key": "day3:w1:reddit_upvote"
+        "day": 4,
+        "key": "day4:w1:tiktok_like"
       },
       {
-        "day": 3,
-        "key": "day3:w1:instagram_like"
+        "day": 4,
+        "key": "day4:w2:gmail_activity"
       },
       {
-        "day": 3,
-        "key": "day3:w1:tiktok_like"
+        "day": 4,
+        "key": "day4:w2:reddit_browse"
       },
       {
-        "day": 3,
-        "key": "day3:w1:youtube_like"
+        "day": 4,
+        "key": "day4:w0:instagram_like"
       },
       {
-        "day": 3,
-        "key": "day3:w2:gmail_activity"
+        "day": 4,
+        "key": "day4:w1:instagram_like"
       },
       {
-        "day": 3,
-        "key": "day3:w2:reddit_browse"
+        "day": 4,
+        "key": "day4:w2:instagram_like"
       },
       {
-        "day": 3,
-        "key": "day3:w2:tiktok_like"
+        "day": 4,
+        "key": "day4:w2:youtube_like"
       },
       {
-        "day": 3,
-        "key": "day3:w2:youtube_like"
+        "day": 4,
+        "key": "day4:w2:reddit_upvote"
+      },
+      {
+        "day": 4,
+        "key": "day4:w2:tiktok_like"
+      },
+      {
+        "day": 4,
+        "key": "day4:w1:youtube_like"
       }
     ],
     "windows": {
-      "day3": [
-        49090.5,
-        61964.3,
-        68453.6,
-        81422.4
+      "day4": [
+        47848.6,
+        64172.4,
+        68599.9,
+        81416.1
       ]
     },
     "fails": {
-      "day3:w0:instagram_like": 1,
-      "day3:w0:tiktok_like": 1,
-      "day3:w1:instagram_like": 1
+      "day4:w0:instagram_like": 1,
+      "day4:w1:instagram_like": 1,
+      "day4:w2:instagram_like": 1
     },
     "stage": "seed"
   },
@@ -229,45 +327,130 @@
         "ts": 1796738082.8,
         "event": "fail:reddit_upvote",
         "detail": "AttributeError: 'TrustpilotBot' object has no attribute 'ensure_logged_in'"
+      },
+      {
+        "ts": 1796760876.1,
+        "event": "ok:gmail_activity",
+        "detail": "skip: no gmail account linked to profile"
+      },
+      {
+        "ts": 1796760944.3,
+        "event": "fail:reddit_browse",
+        "detail": "AttributeError: 'TrustpilotBot' object has no attribute 'ensure_logged_in'"
+      },
+      {
+        "ts": 1796760972.5,
+        "event": "fail:instagram_like",
+        "detail": "NeedsLogin: instagram session not logged in and no credentials provided"
+      },
+      {
+        "ts": 1796761022.7,
+        "event": "fail:tiktok_like",
+        "detail": "NeedsLogin: tiktok session not logged in and no credentials provided"
+      },
+      {
+        "ts": 1796761842.3,
+        "event": "ok:reddit_upvote",
+        "detail": "upvoted=2"
+      },
+      {
+        "ts": 1796761908.8,
+        "event": "ok:youtube_like",
+        "detail": "no-videos"
+      },
+      {
+        "ts": 1796767567.4,
+        "event": "ok:gmail_activity",
+        "detail": "skip: no creds"
+      },
+      {
+        "ts": 1796767607.7,
+        "event": "ok:reddit_browse",
+        "detail": "r/running"
+      },
+      {
+        "ts": 1796767663.7,
+        "event": "ok:reddit_upvote",
+        "detail": "upvoted=2"
+      },
+      {
+        "ts": 1796768103.3,
+        "event": "ok:tiktok_like",
+        "detail": "like-button-not-found"
+      },
+      {
+        "ts": 1796768171.7,
+        "event": "ok:youtube_like",
+        "detail": "no-videos"
+      },
+      {
+        "ts": 1796768537.2,
+        "event": "fail:instagram_like",
+        "detail": "NeedsLogin: instagram session not logged in and no credentials provided"
       }
     ],
-    "last_day": 3,
+    "last_day": 4,
     "done_today": [
       {
-        "day": 3,
-        "key": "day3:w0:gmail_activity"
+        "day": 4,
+        "key": "day4:w0:gmail_activity"
       },
       {
-        "day": 3,
-        "key": "day3:w0:reddit_browse"
+        "day": 4,
+        "key": "day4:w0:reddit_browse"
       },
       {
-        "day": 3,
-        "key": "day3:w0:instagram_like"
+        "day": 4,
+        "key": "day4:w0:instagram_like"
       },
       {
-        "day": 3,
-        "key": "day3:w0:tiktok_like"
+        "day": 4,
+        "key": "day4:w0:tiktok_like"
       },
       {
-        "day": 3,
-        "key": "day3:w0:youtube_like"
+        "day": 4,
+        "key": "day4:w0:reddit_upvote"
       },
       {
-        "day": 3,
-        "key": "day3:w0:reddit_upvote"
+        "day": 4,
+        "key": "day4:w0:youtube_like"
+      },
+      {
+        "day": 4,
+        "key": "day4:w1:gmail_activity"
+      },
+      {
+        "day": 4,
+        "key": "day4:w1:reddit_browse"
+      },
+      {
+        "day": 4,
+        "key": "day4:w1:reddit_upvote"
+      },
+      {
+        "day": 4,
+        "key": "day4:w1:tiktok_like"
+      },
+      {
+        "day": 4,
+        "key": "day4:w1:youtube_like"
+      },
+      {
+        "day": 4,
+        "key": "day4:w1:instagram_like"
       }
     ],
     "windows": {
-      "day3": [
-        47613.2,
-        81466.5
+      "day4": [
+        48616.0,
+        79444.6
       ]
     },
     "fails": {
-      "day3:w0:gmail_activity": 1,
-      "day3:w0:reddit_browse": 1,
-      "day3:w0:reddit_upvote": 1
+      "day4:w0:reddit_browse": 1,
+      "day4:w0:instagram_like": 1,
+      "day4:w0:tiktok_like": 1,
+      "day4:w1:instagram_like": 1
     },
     "stage": "seed"
   },
@@ -319,43 +502,427 @@
         "ts": 1796688333.2,
         "event": "ok:reddit_browse",
         "detail": "r/AskReddit"
+      },
+      {
+        "ts": 1796762177.9,
+        "event": "ok:gmail_activity",
+        "detail": "skip: no creds"
+      },
+      {
+        "ts": 1796762259.8,
+        "event": "fail:reddit_browse",
+        "detail": "Error: Page.goto: net::ERR_HTTP_RESPONSE_CODE_FAILURE at https://old.reddit.com/\nCall log:\n  - navigating to \"https://old.reddit.com/\", waiting until \"domcontentloaded\"\n"
+      },
+      {
+        "ts": 1796762329.8,
+        "event": "fail:reddit_upvote",
+        "detail": "Error: Page.goto: net::ERR_HTTP_RESPONSE_CODE_FAILURE at https://old.reddit.com/\nCall log:\n  - navigating to \"https://old.reddit.com/\", waiting until \"domcontentloaded\"\n"
+      },
+      {
+        "ts": 1796762452.1,
+        "event": "fail:instagram_like",
+        "detail": "NeedsLogin: instagram session not logged in and no credentials provided"
+      },
+      {
+        "ts": 1796762552.8,
+        "event": "ok:tiktok_like",
+        "detail": "like-button-not-found"
+      },
+      {
+        "ts": 1796762789.8,
+        "event": "ok:youtube_like",
+        "detail": "no-videos"
+      },
+      {
+        "ts": 1796762902.4,
+        "event": "ok:gmail_activity",
+        "detail": "skip: no creds"
+      },
+      {
+        "ts": 1796762959.2,
+        "event": "fail:reddit_browse",
+        "detail": "NeedsLogin: reddit session not logged in and no credentials provided"
+      },
+      {
+        "ts": 1796762997.4,
+        "event": "ok:youtube_like",
+        "detail": "no-videos"
+      },
+      {
+        "ts": 1796763527.2,
+        "event": "fail:reddit_upvote",
+        "detail": "NeedsLogin: reddit session not logged in and no credentials provided"
+      },
+      {
+        "ts": 1796763933.4,
+        "event": "ok:tiktok_like",
+        "detail": "like-button-not-found"
+      },
+      {
+        "ts": 1796764707.3,
+        "event": "fail:instagram_like",
+        "detail": "NeedsLogin: instagram session not logged in and no credentials provided"
       }
     ],
-    "last_day": 3,
+    "last_day": 4,
     "done_today": [
       {
-        "day": 3,
-        "key": "day3:w0:gmail_activity"
+        "day": 4,
+        "key": "day4:w0:gmail_activity"
       },
       {
-        "day": 3,
-        "key": "day3:w0:reddit_browse"
+        "day": 4,
+        "key": "day4:w0:reddit_browse"
       },
       {
-        "day": 3,
-        "key": "day3:w0:reddit_upvote"
+        "day": 4,
+        "key": "day4:w0:reddit_upvote"
       },
       {
-        "day": 3,
-        "key": "day3:w0:youtube_like"
+        "day": 4,
+        "key": "day4:w0:instagram_like"
       },
       {
-        "day": 3,
-        "key": "day3:w1:gmail_activity"
+        "day": 4,
+        "key": "day4:w0:tiktok_like"
       },
       {
-        "day": 3,
-        "key": "day3:w1:reddit_browse"
+        "day": 4,
+        "key": "day4:w0:youtube_like"
+      },
+      {
+        "day": 4,
+        "key": "day4:w1:gmail_activity"
+      },
+      {
+        "day": 4,
+        "key": "day4:w1:reddit_browse"
+      },
+      {
+        "day": 4,
+        "key": "day4:w1:youtube_like"
+      },
+      {
+        "day": 4,
+        "key": "day4:w1:reddit_upvote"
+      },
+      {
+        "day": 4,
+        "key": "day4:w1:tiktok_like"
+      },
+      {
+        "day": 4,
+        "key": "day4:w1:instagram_like"
       }
     ],
     "windows": {
-      "day3": [
-        67264.4,
-        74166.1,
-        84481.7
+      "day4": [
+        67827.3,
+        72454.9
+      ]
+    },
+    "fails": {
+      "day4:w0:reddit_browse": 1,
+      "day4:w0:reddit_upvote": 1,
+      "day4:w0:instagram_like": 1,
+      "day4:w1:reddit_browse": 1,
+      "day4:w1:reddit_upvote": 1,
+      "day4:w1:instagram_like": 1
+    },
+    "stage": "seed"
+  },
+  "c5893540f6fd41d2a8924cb9414bf7e1": {
+    "start_ts": 1796825734.1897285,
+    "persona": "persona_003",
+    "history": [
+      {
+        "ts": 1796825734.2,
+        "event": "warmup_started",
+        "detail": "persona_003"
+      },
+      {
+        "ts": 1796825734.2,
+        "event": "stage_transition",
+        "detail": "None->settle day=0"
+      }
+    ],
+    "last_day": 0,
+    "done_today": [],
+    "windows": {
+      "day0": [
+        78639.6,
+        80751.5
       ]
     },
     "fails": {},
-    "stage": "seed"
+    "stage": "settle"
+  },
+  "7e087a8d3b834e738b3124417581b362": {
+    "start_ts": 1796825734.1897285,
+    "persona": "persona_004",
+    "history": [
+      {
+        "ts": 1796825734.2,
+        "event": "warmup_started",
+        "detail": "persona_004"
+      },
+      {
+        "ts": 1796825734.2,
+        "event": "stage_transition",
+        "detail": "None->settle day=0"
+      },
+      {
+        "ts": 1796825734.2,
+        "event": "ok:gmail_login_check",
+        "detail": "skip: no creds"
+      },
+      {
+        "ts": 1796825757.5,
+        "event": "ok:gmail_read_mail",
+        "detail": "skip: no creds"
+      },
+      {
+        "ts": 1796825807.3,
+        "event": "ok:light_browse",
+        "detail": "https://www.bbc.co.uk"
+      },
+      {
+        "ts": 1796825851.1,
+        "event": "ok:youtube_watch",
+        "detail": "no-videos"
+      },
+      {
+        "ts": 1796826490.7,
+        "event": "fail:tiktok_watch",
+        "detail": "NeedsLogin: tiktok session not logged in and no credentials provided"
+      },
+      {
+        "ts": 1796826867.5,
+        "event": "fail:instagram_browse",
+        "detail": "NeedsLogin: instagram session not logged in and no credentials provided"
+      }
+    ],
+    "last_day": 0,
+    "done_today": [
+      {
+        "day": 0,
+        "key": "day0:w0:gmail_login_check"
+      },
+      {
+        "day": 0,
+        "key": "day0:w0:gmail_read_mail"
+      },
+      {
+        "day": 0,
+        "key": "day0:w0:light_browse"
+      },
+      {
+        "day": 0,
+        "key": "day0:w0:youtube_watch"
+      },
+      {
+        "day": 0,
+        "key": "day0:w0:tiktok_watch"
+      },
+      {
+        "day": 0,
+        "key": "day0:w0:instagram_browse"
+      }
+    ],
+    "windows": {
+      "day0": [
+        49609.8,
+        61295.7
+      ]
+    },
+    "fails": {
+      "day0:w0:tiktok_watch": 1,
+      "day0:w0:instagram_browse": 1
+    },
+    "stage": "settle"
+  },
+  "87931bb4347c4257bfbacd27c390ae13": {
+    "start_ts": 1796827767.4108682,
+    "persona": "persona_005",
+    "history": [
+      {
+        "ts": 1796827767.4,
+        "event": "warmup_started",
+        "detail": "persona_005"
+      },
+      {
+        "ts": 1796827767.4,
+        "event": "stage_transition",
+        "detail": "None->settle day=0"
+      },
+      {
+        "ts": 1796828328.9,
+        "event": "ok:gmail_login_check",
+        "detail": "skip: no creds"
+      },
+      {
+        "ts": 1796828353.3,
+        "event": "ok:gmail_read_mail",
+        "detail": "skip: no creds"
+      }
+    ],
+    "last_day": 0,
+    "done_today": [
+      {
+        "day": 0,
+        "key": "day0:w0:gmail_login_check"
+      },
+      {
+        "day": 0,
+        "key": "day0:w0:gmail_read_mail"
+      }
+    ],
+    "windows": {
+      "day0": [
+        47246.2,
+        83845.5
+      ]
+    },
+    "fails": {},
+    "stage": "settle"
+  },
+  "b4a02cc1005f4096b6f6c87d644a6b36": {
+    "start_ts": 1796827767.4108682,
+    "persona": "persona_006",
+    "history": [
+      {
+        "ts": 1796827767.4,
+        "event": "warmup_started",
+        "detail": "persona_006"
+      },
+      {
+        "ts": 1796827767.4,
+        "event": "stage_transition",
+        "detail": "None->settle day=0"
+      },
+      {
+        "ts": 1796827767.4,
+        "event": "ok:gmail_login_check",
+        "detail": "skip: no creds"
+      },
+      {
+        "ts": 1796827829.9,
+        "event": "ok:gmail_read_mail",
+        "detail": "skip: no creds"
+      },
+      {
+        "ts": 1796827892.0,
+        "event": "ok:light_browse",
+        "detail": "https://www.reddit.com"
+      },
+      {
+        "ts": 1796827944.1,
+        "event": "fail:instagram_browse",
+        "detail": "NeedsLogin: instagram session not logged in and no credentials provided"
+      },
+      {
+        "ts": 1796827981.7,
+        "event": "fail:tiktok_watch",
+        "detail": "NeedsLogin: tiktok session not logged in and no credentials provided"
+      }
+    ],
+    "last_day": 0,
+    "done_today": [
+      {
+        "day": 0,
+        "key": "day0:w0:gmail_login_check"
+      },
+      {
+        "day": 0,
+        "key": "day0:w0:gmail_read_mail"
+      },
+      {
+        "day": 0,
+        "key": "day0:w0:light_browse"
+      },
+      {
+        "day": 0,
+        "key": "day0:w0:instagram_browse"
+      },
+      {
+        "day": 0,
+        "key": "day0:w0:tiktok_watch"
+      }
+    ],
+    "windows": {
+      "day0": [
+        1338.8,
+        74456.2,
+        75880.2
+      ]
+    },
+    "fails": {
+      "day0:w0:instagram_browse": 1,
+      "day0:w0:tiktok_watch": 1
+    },
+    "stage": "settle"
+  },
+  "26bed70cdbd74b4dabda969150a6819e": {
+    "start_ts": 1796827767.4108682,
+    "persona": "persona_007",
+    "history": [
+      {
+        "ts": 1796827767.4,
+        "event": "warmup_started",
+        "detail": "persona_007"
+      },
+      {
+        "ts": 1796827767.4,
+        "event": "stage_transition",
+        "detail": "None->settle day=0"
+      },
+      {
+        "ts": 1796828043.0,
+        "event": "ok:gmail_login_check",
+        "detail": "skip: no creds"
+      },
+      {
+        "ts": 1796828126.1,
+        "event": "ok:gmail_read_mail",
+        "detail": "skip: no creds"
+      },
+      {
+        "ts": 1796828159.6,
+        "event": "ok:light_browse",
+        "detail": "https://www.reddit.com"
+      },
+      {
+        "ts": 1796828247.7,
+        "event": "ok:youtube_watch",
+        "detail": "no-videos"
+      }
+    ],
+    "last_day": 0,
+    "done_today": [
+      {
+        "day": 0,
+        "key": "day0:w0:gmail_login_check"
+      },
+      {
+        "day": 0,
+        "key": "day0:w0:gmail_read_mail"
+      },
+      {
+        "day": 0,
+        "key": "day0:w0:light_browse"
+      },
+      {
+        "day": 0,
+        "key": "day0:w0:youtube_watch"
+      }
+    ],
+    "windows": {
+      "day0": [
+        4585.0,
+        47912.0
+      ]
+    },
+    "fails": {},
+    "stage": "settle"
   }
 }

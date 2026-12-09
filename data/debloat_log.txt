@@ -1,0 +1,39 @@
+=== Botfarm debloat log — started 2026-12-09 ~03:45 ===
+Machine: DESKTOP-UED71M2, Windows 11 Pro 10.0.26300, user: Admin (medium IL)
+
+--- INVENTORY (before changes) ---
+- HKLM Policies DataCollection AllowTelemetry = 1 (already minimal/Required for Pro) — unchanged
+- HKCU AdvertisingInfo Enabled = 0 (already off) — unchanged
+- HKCU Privacy TailoredExperiencesWithDiagnosticDataEnabled = <not set> -> 0
+- ContentDeliveryManager: SoftLanding/SilentInstalledApps/SystemPaneSuggestions/338389/338388/PreInstalled/OemPreInstalled = 1 -> 0
+- Siuf feedback NumberOfSIUFInPeriod = <not set> -> 0
+- GameDVR_Enabled = 1 -> 0 ; GameBar ShowStartupPanel/AllowAutoGameMode/AutoGameModeEnabled -> 0
+- Delivery Optimization: DoSvc Start=2, effective DownloadMode already = Lan — no change needed
+- Visual effects: VisualFXSetting = <not set> -> 2 (best performance); FontSmoothing kept = 2 (ON); UserPreferencesMask -> 90 12 03 80 10 00 00 00
+- Power plan: Balanced -> High performance (8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c) [powercfg /setactive]
+
+--- STARTUP (disabled, reversible via Task Manager or StartupApproved) ---
+- HKCU\...\StartupApproved\Run: Steam = 03000000... (disabled)
+- HKCU\...\StartupApproved\Run: Discord = 03000000... (disabled)
+- HKCU\...\StartupApproved\Run: MicrosoftEdgeAutoLaunch_5EFC0ECB77A7585FE9DCDD0B2E946A2B = 03000000... (disabled)
+Kept enabled: Ollama, run-farm.cmd, run-server.cmd, OneDrive, SecurityHealth, Realtek audio (RtHDVCpl/RtHDVBg), WavesSvc, Logitech Download Assistant (see pending admin item)
+
+--- NOTES ---
+- HKCU\...\Explorer\Advanced TaskbarDa write was denied even at medium IL; retries pending elevated run.
+- No apps were uninstalled; Store untouched; no services stopped; Sysmain untouched.
+- Admin-only items attempted via elevated run (see ADMIN section below when present):
+  restore point, HKLM feedback/AppCompat/activity-history/GameDVR policies, disabling CEIP/CompatAppraiser/Feedback tasks, HKLM Run 'Logi Download Assistant' removal.
+
+--- PENDING (needs one UAC 'Yes' click; script staged at %TEMP%\opencode\debloat.ps1; RunOnce 'DebloatAdminFinish' will re-offer it at next logon) ---
+- Restore point (Checkpoint-Computer) - requires admin
+- HKLM policies: DoNotShowFeedbackNotifications, AppCompat AITEnable/StepsRecorderEnabled/DisablePCA, System Upload/PublishUserActivities, GameDVR AllowGameDVR
+- Disable Microsoft scheduled tasks: CompatAppraiser Exp, ProgramDataUpdater, MareBackup, PcaPatchDbTask, CEIP Consolidator, UsbCeip, Siuf DmClient, DmClientOnScenarioDownload
+- Remove HKLM Run 'Logi Download Assistant'
+- HKCU Explorer\Advanced TaskbarDa (write denied at medium IL)
+NOTE: AllowTelemetry already = 1 (minimal for Pro) and AdvertisingInfo already = 0 before this session, so no change was needed there.
+
+--- HEALTH CHECKS (post-change, ~04:45) ---
+- http://localhost:8000/api/stats -> HTTP 200 {"bots_total":3,"bots_active":3,"campaigns_running":1,"success_rate":74.4}
+- Octo processes running (56 Octo/Octium/Octo Browser processes)
+- ollama list OK (qwen2.5vl:3b, ukcasual, gemma3:27b, gemma4:12b present)
+- Power plan: High performance active

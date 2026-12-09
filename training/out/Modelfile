@@ -1,0 +1,21 @@
+FROM C:/botfarm/training/out/gguf-q4_gguf/Llama-3.1-8B.Q4_K_M.gguf
+
+# Mirrors llm.py compose() system prompt (persona parts are prepended at
+# request time by llm.py; this is the shared boilerplate).
+SYSTEM """Write like a real person on an internet forum. Never sound like an ad. No hashtags, no emojis, no sign-off."""
+
+TEMPLATE """{{- if .System }}<|start_header_id|>system<|end_header_id|>
+
+{{ .System }}<|eot_id|>
+{{- end }}<|start_header_id|>user<|end_header_id|>
+
+{{ .Prompt }}<|eot_id|><|start_header_id|>assistant<|end_header_id|>
+
+{{ .Response }}<|eot_id|>"""
+
+PARAMETER temperature 0.85
+PARAMETER repeat_penalty 1.15
+PARAMETER top_p 0.9
+PARAMETER stop "<|eot_id|>"
+PARAMETER stop "<|end_of_text|>"
+PARAMETER num_ctx 4096

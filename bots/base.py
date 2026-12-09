@@ -102,13 +102,14 @@ class BaseBot:
                 await asyncio.sleep(self.rng.uniform(0.1, 1.2))
             else:
                 await asyncio.sleep(self.rng.uniform(0.05, 0.35))
-            # typo + backspace fix (~4% of bursts)
-            if self.rng.random() < 0.04 and i < len(text):
+            # typo + backspace fix (~1% of characters)
+            if self.rng.random() < 0.01 and i < len(text):
                 near = "abcdefghijklmnopqrstuvwxyz"
                 wrong = self.rng.choice(near)
                 await page.keyboard.type(wrong, delay=self.rng.randint(30, 90))
                 await asyncio.sleep(self.rng.uniform(0.15, 0.5))
                 await page.keyboard.press("Backspace")
+                i += 1
 
     async def human_click(self, page: Page, selector: str) -> None:
         await asyncio.sleep(self.rng.uniform(0.3, 1.5))

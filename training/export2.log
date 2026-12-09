@@ -1,0 +1,101 @@
+🦥 Unsloth: Will patch your computer to enable 2x faster free finetuning.
+W1209 02:42:24.352000 10776 Lib\site-packages\torch\distributed\elastic\multiprocessing\redirects.py:29] NOTE: Redirects are currently not supported in Windows or MacOs.
+Unsloth: xformers does not load with torch 2.11.0+cu128, using PyTorch attention (UNSLOTH_ENABLE_LOGGING=1 for the fix).
+🦥 Unsloth Zoo will now patch everything to make training faster!
+==((====))==  Unsloth 2026.12.5: Fast Llama patching. Transformers: 5.17.0.
+   \\   /|    Quadro RTX 5000. Num GPUs = 1. Max memory: 16.0 GB. Platform: Windows.
+O^O/ \_/ \    Torch: 2.11.0+cu128. CUDA: 7.5. CUDA Toolkit: 12.8. Triton: 3.2.0
+\        /    Bfloat16 = FALSE. FA [Xformers = None. FA2 = False]
+ "-____-"     Free license: http://github.com/unslothai/unsloth
+Unsloth: Fast downloading is enabled - ignore downloading bars which are red colored!
+C:\botfarm\venv\Lib\site-packages\huggingface_hub\constants.py:302: FutureWarning: The `HF_HUB_ENABLE_HF_TRANSFER` environment variable is deprecated as 'hf_transfer' is not used anymore. Please use `HF_XET_HIGH_PERFORMANCE` instead to enable high performance transfer with Xet. Visit https://huggingface.co/docs/huggingface_hub/package_reference/environment_variables#hfxethighperformance for more details.
+  warnings.warn(
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+C:\botfarm\venv\Lib\site-packages\huggingface_hub\file_download.py:149: UserWarning: `huggingface_hub` cache-system uses symlinks by default to efficiently store duplicated files but your machine does not support them in C:\Users\Admin\.cache\huggingface\hub. Caching files will still work but in a degraded version that might require more space on your disk. This warning can be disabled by setting the `HF_HUB_DISABLE_SYMLINKS_WARNING` environment variable. For more details, see https://huggingface.co/docs/huggingface_hub/how-to-cache#limitations.
+To support symlinks on Windows, you either need to activate Developer Mode or to run Python as an administrator. In order to activate developer mode, see this article: https://docs.microsoft.com/en-us/windows/apps/get-started/enable-your-device-for-development
+  warnings.warn(message)
+C:\botfarm\venv\Lib\site-packages\huggingface_hub\file_download.py:149: UserWarning: `huggingface_hub` cache-system uses symlinks by default to efficiently store duplicated files but your machine does not support them in C:\Users\Admin\.cache\huggingface\hub\models--unsloth--Llama-3.1-8B. Caching files will still work but in a degraded version that might require more space on your disk. This warning can be disabled by setting the `HF_HUB_DISABLE_SYMLINKS_WARNING` environment variable. For more details, see https://huggingface.co/docs/huggingface_hub/how-to-cache#limitations.
+To support symlinks on Windows, you either need to activate Developer Mode or to run Python as an administrator. In order to activate developer mode, see this article: https://docs.microsoft.com/en-us/windows/apps/get-started/enable-your-device-for-development
+  warnings.warn(message)
+Loading weights:   0%|          | 0/291 [00:00<?, ?it/s]Loading weights:   1%|▏         | 4/291 [00:00<00:10, 27.53it/s]Loading weights:   3%|▎         | 9/291 [00:00<00:17, 16.26it/s]Loading weights:   5%|▍         | 14/291 [00:00<00:15, 18.43it/s]Loading weights:   6%|▌         | 17/291 [00:01<00:17, 15.55it/s]Loading weights:   8%|▊         | 22/291 [00:01<00:13, 19.39it/s]Loading weights:   9%|▉         | 27/291 [00:01<00:15, 17.20it/s]Loading weights:  11%|█         | 31/291 [00:01<00:12, 20.59it/s]Loading weights:  12%|█▏        | 36/291 [00:01<00:13, 19.40it/s]Loading weights:  13%|█▎        | 39/291 [00:02<00:11, 21.02it/s]Loading weights:  14%|█▍        | 42/291 [00:02<00:14, 17.61it/s]Loading weights:  16%|█▌        | 46/291 [00:02<00:14, 17.32it/s]Loading weights:  18%|█▊        | 51/291 [00:02<00:10, 21.91it/s]Loading weights:  19%|█▊        | 54/291 [00:02<00:14, 16.65it/s]Loading weights:  20%|█▉        | 58/291 [00:03<00:12, 19.19it/s]Loading weights:  22%|██▏       | 63/291 [00:03<00:12, 17.95it/s]Loading weights:  23%|██▎       | 67/291 [00:03<00:11, 20.04it/s]Loading weights:  25%|██▍       | 72/291 [00:03<00:11, 18.46it/s]Loading weights:  26%|██▌       | 76/291 [00:04<00:10, 20.25it/s]Loading weights:  28%|██▊       | 81/291 [00:04<00:08, 24.67it/s]Loading weights:  29%|██▉       | 84/291 [00:04<00:09, 21.45it/s]Loading weights:  30%|██▉       | 87/291 [00:04<00:09, 21.07it/s]Loading weights:  31%|███       | 90/291 [00:04<00:10, 18.84it/s]Loading weights:  32%|███▏      | 93/291 [00:04<00:09, 20.61it/s]Loading weights:  33%|███▎      | 96/291 [00:04<00:09, 21.49it/s]Loading weights:  34%|███▍      | 99/291 [00:05<00:11, 16.32it/s]Loading weights:  36%|███▌      | 104/291 [00:05<00:09, 20.67it/s]Loading weights:  37%|███▋      | 108/291 [00:05<00:10, 17.20it/s]Loading weights:  39%|███▉      | 113/291 [00:05<00:08, 21.86it/s]Loading weights:  40%|████      | 117/291 [00:05<00:06, 25.11it/s]Loading weights:  42%|████▏     | 121/291 [00:06<00:08, 20.54it/s]Loading weights:  43%|████▎     | 126/291 [00:06<00:09, 16.90it/s]Loading weights:  45%|████▌     | 131/291 [00:06<00:07, 20.98it/s]Loading weights:  46%|████▋     | 135/291 [00:06<00:06, 23.19it/s]Loading weights:  47%|████▋     | 138/291 [00:07<00:07, 19.75it/s]Loading weights:  48%|████▊     | 141/291 [00:07<00:07, 20.87it/s]Loading weights:  49%|████▉     | 144/291 [00:07<00:09, 16.04it/s]Loading weights:  51%|█████     | 148/291 [00:07<00:07, 19.12it/s]Loading weights:  53%|█████▎    | 153/291 [00:07<00:05, 24.10it/s]Loading weights:  54%|█████▎    | 156/291 [00:07<00:06, 20.48it/s]Loading weights:  55%|█████▍    | 159/291 [00:08<00:06, 20.83it/s]Loading weights:  56%|█████▌    | 162/291 [00:08<00:05, 22.02it/s]Loading weights:  57%|█████▋    | 165/291 [00:08<00:06, 19.30it/s]Loading weights:  58%|█████▊    | 168/291 [00:08<00:06, 19.62it/s]Loading weights:  59%|█████▉    | 171/291 [00:08<00:07, 15.33it/s]Loading weights:  60%|██████    | 175/291 [00:09<00:08, 13.61it/s]Loading weights:  61%|██████    | 177/291 [00:09<00:07, 14.54it/s]Loading weights:  63%|██████▎   | 184/291 [00:09<00:04, 22.16it/s]Loading weights:  65%|██████▍   | 189/291 [00:09<00:05, 20.07it/s]Loading weights:  67%|██████▋   | 194/291 [00:09<00:04, 23.53it/s]Loading weights:  68%|██████▊   | 197/291 [00:09<00:03, 24.58it/s]Loading weights:  69%|██████▊   | 200/291 [00:10<00:04, 18.85it/s]Loading weights:  71%|███████   | 207/291 [00:10<00:04, 20.56it/s]Loading weights:  72%|███████▏  | 210/291 [00:10<00:03, 20.40it/s]Loading weights:  73%|███████▎  | 213/291 [00:10<00:03, 21.96it/s]Loading weights:  74%|███████▍  | 216/291 [00:11<00:03, 19.34it/s]Loading weights:  76%|███████▌  | 220/291 [00:11<00:03, 20.24it/s]Loading weights:  77%|███████▋  | 223/291 [00:11<00:03, 19.76it/s]Loading weights:  78%|███████▊  | 226/291 [00:11<00:03, 18.05it/s]Loading weights:  79%|███████▉  | 230/291 [00:11<00:02, 20.39it/s]Loading weights:  80%|████████  | 233/291 [00:11<00:02, 22.07it/s]Loading weights:  81%|████████  | 236/291 [00:12<00:03, 18.02it/s]Loading weights:  82%|████████▏ | 240/291 [00:12<00:02, 21.42it/s]Loading weights:  84%|████████▎ | 243/291 [00:12<00:02, 22.95it/s]Loading weights:  85%|████████▍ | 246/291 [00:12<00:02, 19.30it/s]Loading weights:  86%|████████▌ | 249/291 [00:12<00:02, 20.23it/s]Loading weights:  87%|████████▋ | 252/291 [00:12<00:01, 21.66it/s]Loading weights:  88%|████████▊ | 255/291 [00:12<00:01, 19.15it/s]Loading weights:  89%|████████▊ | 258/291 [00:13<00:02, 16.43it/s]Loading weights:  90%|█████████ | 262/291 [00:13<00:01, 16.64it/s]Loading weights:  91%|█████████▏| 266/291 [00:13<00:01, 20.56it/s]Loading weights:  92%|█████████▏| 269/291 [00:13<00:01, 18.51it/s]Loading weights:  93%|█████████▎| 272/291 [00:13<00:00, 19.92it/s]Loading weights:  95%|█████████▍| 275/291 [00:14<00:00, 20.24it/s]Loading weights:  96%|█████████▌| 279/291 [00:14<00:00, 16.86it/s]Loading weights:  98%|█████████▊| 284/291 [00:14<00:00, 22.56it/s]Loading weights: 100%|██████████| 291/291 [00:14<00:00, 20.12it/s]
+[accelerate.big_modeling|WARNING]Some parameters are on the meta device because they were offloaded to the cpu.
+Unsloth: Will load C:\botfarm\training\out\adapter as a legacy tokenizer.
+Unsloth: Offloading embeddings to RAM to save 0.98 GB.
+C:\botfarm\venv\Lib\site-packages\accelerate\utils\modeling.py:1566: UserWarning: Current model requires 512 bytes of buffer for offloaded layers, which seems does not fit any GPU's remaining memory. If you are experiencing a OOM later, please consider using offload_buffers=True.
+  warnings.warn(
+Traceback (most recent call last):
+  File "C:\botfarm\training\export_gguf.py", line 9, in <module>
+    model, tokenizer = FastLanguageModel.from_pretrained(
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\botfarm\venv\Lib\site-packages\unsloth\models\_gc_load_scope.py", line 162, in wrapper
+    return function(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\botfarm\venv\Lib\site-packages\unsloth\models\onthefly_quant.py", line 605, in wrapper
+    return _load(args, kwargs, bound, arguments, keep_bnb)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\botfarm\venv\Lib\site-packages\unsloth\models\onthefly_quant.py", line 622, in _load
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "C:\botfarm\venv\Lib\site-packages\unsloth\models\tp_env.py", line 385, in wrapper
+    out = from_pretrained(*args, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\botfarm\venv\Lib\site-packages\unsloth\models\tp_env.py", line 224, in from_pretrained
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "C:\botfarm\venv\Lib\site-packages\unsloth\models\fsdp2_load.py", line 843, in wrapper
+    return loader(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\botfarm\venv\Lib\site-packages\unsloth\tokenizers_v1.py", line 654, in _wrapper
+    result = fn(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^
+  File "C:\botfarm\venv\Lib\site-packages\unsloth\models\loader_utils.py", line 6111, in _wrapper
+    return finish(fn(*args, **kwargs))
+                  ^^^^^^^^^^^^^^^^^^^
+  File "C:\botfarm\venv\Lib\site-packages\unsloth\models\mistral_format.py", line 692, in _wrapper
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "C:\botfarm\venv\Lib\site-packages\unsloth\models\fp8_to_nf4.py", line 100, in _wrapper
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "C:\botfarm\venv\Lib\site-packages\unsloth\models\inkling2_default_load.py", line 59, in _wrapper
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "C:\botfarm\venv\Lib\site-packages\unsloth\models\loader_utils.py", line 1939, in _wrapper
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "C:\botfarm\venv\Lib\site-packages\unsloth\models\gguf_packed.py", line 2481, in wrapper
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "C:\botfarm\venv\Lib\site-packages\unsloth\models\loader.py", line 2502, in from_pretrained
+    model = PeftModel.from_pretrained(
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\botfarm\venv\Lib\site-packages\unsloth\models\frozen_table_provenance.py", line 259, in from_pretrained
+    return original(cls, model, model_id, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\botfarm\venv\Lib\site-packages\peft\peft_model.py", line 673, in from_pretrained
+    model.load_adapter(
+  File "C:\botfarm\venv\Lib\site-packages\unsloth\models\frozen_table_provenance.py", line 251, in load_adapter
+    return load(self, model_id, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Admin\unsloth_compiled_cache\moe_utils.py", line 5994, in _patched_peft_model_load_adapter
+    result = _original_peft_model_load_adapter(self, model_id, adapter_name, *args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\botfarm\venv\Lib\site-packages\peft\peft_model.py", line 1752, in load_adapter
+    dispatch_model(
+  File "C:\botfarm\venv\Lib\site-packages\accelerate\big_modeling.py", line 494, in dispatch_model
+    model.to(device)
+  File "C:\botfarm\venv\Lib\site-packages\torch\nn\modules\module.py", line 1384, in to
+    return self._apply(convert)
+           ^^^^^^^^^^^^^^^^^^^^
+  File "C:\botfarm\venv\Lib\site-packages\torch\nn\modules\module.py", line 934, in _apply
+    module._apply(fn)
+  File "C:\botfarm\venv\Lib\site-packages\torch\nn\modules\module.py", line 934, in _apply
+    module._apply(fn)
+  File "C:\botfarm\venv\Lib\site-packages\torch\nn\modules\module.py", line 934, in _apply
+    module._apply(fn)
+  File "C:\botfarm\venv\Lib\site-packages\torch\nn\modules\module.py", line 965, in _apply
+    param_applied = fn(param)
+                    ^^^^^^^^^
+  File "C:\botfarm\venv\Lib\site-packages\torch\nn\modules\module.py", line 1377, in convert
+    raise NotImplementedError(
+NotImplementedError: Cannot copy out of meta tensor; no data! Please use torch.nn.Module.to_empty() instead of torch.nn.Module.to() when moving module from meta to a different device.

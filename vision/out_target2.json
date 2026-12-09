@@ -1,0 +1,240 @@
+{
+  "screenshot": "data\\shots\\35bc7c9bbf1147e6be67214b36121df2.png",
+  "size": [
+    1869,
+    839
+  ],
+  "detector": "OmniParser-v2 icon_detect (YOLO)",
+  "detector_ms": 2713.5,
+  "num_elements": 14,
+  "elements": [
+    {
+      "id": 0,
+      "label": "icon",
+      "conf": 0.895,
+      "bbox": [
+        1584,
+        741,
+        1812,
+        813
+      ],
+      "center": [
+        1698,
+        777
+      ]
+    },
+    {
+      "id": 1,
+      "label": "icon",
+      "conf": 0.8,
+      "bbox": [
+        1655,
+        27,
+        1825,
+        81
+      ],
+      "center": [
+        1740,
+        54
+      ],
+      "matched_by": "vlm answered: '1'"
+    },
+    {
+      "id": 2,
+      "label": "icon",
+      "conf": 0.74,
+      "bbox": [
+        1154,
+        772,
+        1362,
+        839
+      ],
+      "center": [
+        1258,
+        805
+      ]
+    },
+    {
+      "id": 3,
+      "label": "icon",
+      "conf": 0.728,
+      "bbox": [
+        944,
+        771,
+        1148,
+        839
+      ],
+      "center": [
+        1046,
+        805
+      ]
+    },
+    {
+      "id": 4,
+      "label": "icon",
+      "conf": 0.702,
+      "bbox": [
+        724,
+        772,
+        929,
+        839
+      ],
+      "center": [
+        826,
+        805
+      ]
+    },
+    {
+      "id": 5,
+      "label": "icon",
+      "conf": 0.682,
+      "bbox": [
+        33,
+        759,
+        73,
+        796
+      ],
+      "center": [
+        53,
+        777
+      ]
+    },
+    {
+      "id": 6,
+      "label": "icon",
+      "conf": 0.603,
+      "bbox": [
+        17,
+        24,
+        236,
+        85
+      ],
+      "center": [
+        126,
+        54
+      ]
+    },
+    {
+      "id": 7,
+      "label": "icon",
+      "conf": 0.567,
+      "bbox": [
+        76,
+        759,
+        113,
+        795
+      ],
+      "center": [
+        94,
+        777
+      ]
+    },
+    {
+      "id": 8,
+      "label": "icon",
+      "conf": 0.462,
+      "bbox": [
+        481,
+        706,
+        620,
+        738
+      ],
+      "center": [
+        550,
+        722
+      ]
+    },
+    {
+      "id": 9,
+      "label": "icon",
+      "conf": 0.462,
+      "bbox": [
+        115,
+        759,
+        153,
+        796
+      ],
+      "center": [
+        134,
+        777
+      ]
+    },
+    {
+      "id": 10,
+      "label": "icon",
+      "conf": 0.446,
+      "bbox": [
+        1845,
+        0,
+        1869,
+        26
+      ],
+      "center": [
+        1857,
+        13
+      ]
+    },
+    {
+      "id": 11,
+      "label": "icon",
+      "conf": 0.419,
+      "bbox": [
+        196,
+        759,
+        235,
+        796
+      ],
+      "center": [
+        215,
+        777
+      ]
+    },
+    {
+      "id": 12,
+      "label": "icon",
+      "conf": 0.385,
+      "bbox": [
+        156,
+        759,
+        194,
+        796
+      ],
+      "center": [
+        175,
+        777
+      ]
+    },
+    {
+      "id": 13,
+      "label": "icon",
+      "conf": 0.338,
+      "bbox": [
+        1786,
+        668,
+        1815,
+        702
+      ],
+      "center": [
+        1800,
+        685
+      ]
+    }
+  ],
+  "target": {
+    "id": 1,
+    "label": "icon",
+    "conf": 0.8,
+    "bbox": [
+      1655,
+      27,
+      1825,
+      81
+    ],
+    "center": [
+      1740,
+      54
+    ],
+    "matched_by": "vlm answered: '1'"
+  },
+  "total_ms": 5168.6
+}

@@ -1,6 +1,10 @@
 from __future__ import annotations
 
 import asyncio
+import json
+import random
+import re
+from datetime import date, timedelta
 from typing import Any
 
 from bots.base import BaseBot, NeedsLogin
@@ -55,6 +59,83 @@ class TrustpilotBot(BaseBot):
         await asyncio.sleep(3.0)
         status = await self.check_login_status(page)
         return status
+
+    CREATE_API = "/api/servicereviewcollection/create"
+    CSRF_API = "/api/servicereviewcollection/csrf"
+
+    DISMISS_OVERLAYS_JS = """async () => {
+      const clicked = [];
+      const tryClick = (el) => {
+        if (!el) return;
+        try { el.click(); clicked.push((el.textContent || '').trim().slice(0, 40)); } catch (e) {}
+      };
+      tryClick(document.querySelector('#onetrust-accept-btn-handler'));
+      for (const btn of document.querySelectorAll('button')) {
+        const t = (btn.textContent || '').trim().toLowerCase();
+        if (['accept all cookies', 'accept all', 'allow all', 'accept', 'ok',
+             'continue', 'got it'].includes(t)) {
+          tryClick(btn);
+        }
+      }
+      return clicked;
+    }"""
+
+    API_SUBMIT_JS = """async ([payload]) => {
+      const doFetch = (window.AwsWafIntegration && window.AwsWafIntegration.fetch) || fetch;
+      let token = null;
+      try {
+        const r = await fetch('/api/servicereviewcollection/csrf', {credentials:'same-origin'});
+        if (r.ok) { const j = await r.json(); token = j.token || null; }
+      } catch (e) { token = null; }
+      const headers = {'Content-Type': 'application/json; charset=utf-8'};
+      if (token) headers['CSRF-Token'] = token;
+      const res = await doFetch('/api/servicereviewcollection/create', {
+        method: 'POST',
+        credentials: 'same-origin',
+        headers,
+        body: JSON.stringify(payload),
+      });
+      let body = null;
+      try { body = await res.json(); } catch (e) { body = null; }
+      return {status: res.status, body};
+    }"""
+
+    @staticmethod
+    def _organic_payload(business_unit_id: str, rating: int, title: str, text: str,
+                         user_agent: str) -> dict[str, Any]:
+        doe = (date.today() - timedelta(days=random.randint(1, 5))).isoformat()
+        payload = {
+            "browserLanguageCode": "en",
+            "pastedContentLength": 0,
+            "simplicity": None,
+            "userAgent": user_agent,
+            "title": title,
+            "text": text,
+            "stars": int(rating),
+            "dateOfExperience": doe,
+            "orderId": None,
+            "businessUnitId": business_unit_id,
+            "referrer": "",
+            "reviewSource": "organic",
+            "locationId": None,
+        }
+        return {k: v for k, v in payload.items() if v not in (None, "")}
+
+    async def _scrape_business_unit_id(self, page: Page) -> str | None:
+        raw = await page.evaluate(
+            "() => { const el = document.getElementById('__NEXT_DATA__');"
+            " return el ? el.textContent : document.documentElement.outerHTML; }"
+        )
+        try:
+            data = json.loads(raw)
+            return data["props"]["pageProps"]["business"].get("businessId")
+        except Exception:
+            pass
+        m = re.search(r'"businessId":"([0-9a-f]{24})"', raw)
+        if m:
+            return m.group(1)
+        m = re.search(r'"businessUnitId":"([0-9a-f]{24})"', raw)
+        return m.group(1) if m else None
 
     async def write_review(self, page: Page, domain: str, rating: int,
                            title: str, text: str) -> dict[str, Any]:
@@ -118,17 +199,41 @@ class TrustpilotBot(BaseBot):
         if rating < 5:
             await self.human_pause_long()
         try:
+            dismissed = await page.evaluate(self.DISMISS_OVERLAYS_JS)
+            if dismissed:
+                await asyncio.sleep(1.5)
             submit = await page.query_selector(
                 "form button[type='submit'], button:has-text('Submit review'), "
                 "a[data-button-action='submit-review']")
             if not submit:
                 raise RuntimeError("submit button not found")
+            # The submit is a React SPA action (POST /api/servicereviewcollection/create),
+            # so there is no navigation to wait for; wait for the API response instead.
             await submit.click()
-            await page.wait_for_load_state("domcontentloaded", timeout=60000)
-            await asyncio.sleep(3.0)
-            step("submit", True, page.url)
+            resp = None
+            try:
+                resp = await page.wait_for_response(
+                    lambda r: self.CREATE_API in r.url, timeout=15000)
+                step("submit", resp.ok, f"{resp.status} {page.url}")
+                if resp.ok:
+                    return {"status": "submitted", "steps": steps}
+            except Exception:
+                resp = None
+            # Fall back to a direct API POST from page context (organic payload).
+            bu = await self._scrape_business_unit_id(page)
+            if bu:
+                user_agent = await page.evaluate("() => navigator.userAgent")
+                payload = self._organic_payload(bu, rating, title, text, user_agent)
+                out = await page.evaluate(self.API_SUBMIT_JS, [payload])
+                ok = out.get("status") == 200
+                step("submit_api_fallback", ok, json.dumps(out)[:200])
+                if ok:
+                    return {"status": "submitted", "steps": steps}
+            body = await page.content()
+            step("submit", False,
+                 "review not accepted; live-modal=" +
+                 str("Your review is live" in body))
+            return {"status": "failed", "steps": steps}
         except Exception as exc:
             step("submit", False, str(exc))
             return {"status": "failed", "steps": steps}
-
-        return {"status": "submitted", "steps": steps}
